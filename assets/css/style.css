@@ -167,6 +167,7 @@ h1 .spec-code { font-size: 0.6em; }
 
 /* ---------- Buttons ---------- */
 .button {
+  margin: 0 0.5rem 0.5rem 0;
   display: inline-block;
   font-family: var(--font);
   font-weight: 700;
