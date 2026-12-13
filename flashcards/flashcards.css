@@ -1,0 +1,64 @@
+/* Flash cards: shared styles for the prototypes (uses the variables in assets/css/style.css) */
+
+/* Card faces. Image cards hold the question on the left half and the answer
+   on the right half, so each face shows one half of the image. */
+.fc-face { background: #fff; color: #1b2a2e; border-radius: 12px; overflow: hidden; aspect-ratio: 900 / 792; width: 100%; }
+.fc-img img { display: block; width: 200%; height: 100%; max-width: none; }
+.fc-img.a img { transform: translateX(-50%); }
+.fc-text { display: grid; place-items: center; padding: 1.5rem; font-size: 1.15rem; line-height: 1.5; }
+.fc-text ul { margin: 0; padding-left: 1.2rem; }
+.fc-text p { margin: 0 0 0.5rem; max-width: none; }
+
+.fc-label {
+  display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 0.15rem 0.6rem; margin-bottom: 0.4rem; color: var(--slate);
+}
+.fc-label.q { background: var(--blue-text); }
+.fc-label.a { background: var(--teal); }
+
+/* Buttons (same look as the animations) */
+.btn {
+  font: inherit; text-transform: uppercase; letter-spacing: 0.02em; font-size: 0.95rem; font-weight: 600;
+  padding: 0.5rem 0.9rem; border-radius: 0; border: 1px solid var(--orange); background: transparent;
+  color: #fff; cursor: pointer; min-height: 44px;
+}
+.btn:hover { background: var(--brand-tint); }
+.btn.primary { background: var(--orange-btn); border-color: var(--orange-btn); border-radius: 999px; padding-inline: 1.6rem; }
+.btn.primary:hover { background: #a04609; border-color: #a04609; }
+.btn.good { border-color: var(--teal); }
+.btn.good:hover { background: #1f5a53; }
+.btn.bad { border-color: #ff9b8f; }
+.btn.bad:hover { background: #5a2a26; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+kbd { font-family: var(--mono); font-size: 0.8em; border: 1px solid var(--border); padding: 0 0.3rem; color: var(--muted); }
+
+.panel { background: var(--surface); border: 1px solid var(--border); padding: 1rem 1.25rem; }
+.panel > h2:first-child { margin-top: 0; font-size: 1.05rem; }
+
+/* Deck picker */
+.fc-picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 1rem; }
+.fc-comp { border: 1px solid var(--border); border-top: 5px solid var(--c01); margin: 0; padding: 0.5rem 1rem 0.75rem; min-width: 0; }
+.fc-comp.c02 { border-top-color: var(--c02); }
+.fc-comp legend { font-weight: 700; padding: 0 0.4rem; }
+.fc-topic-h { margin: 0.6rem 0 0.2rem; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+.fc-topic-h .spec-code { font-size: 0.75rem; }
+.c02 .spec-code { background: var(--orange); color: #fff; }
+.fc-topic ul { list-style: none; margin: 0; padding: 0 0 0 1.6rem; }
+.fc-topic li { max-width: none; }
+.fc-picker label { display: flex; gap: 0.5rem; align-items: baseline; cursor: pointer; padding: 0.15rem 0; }
+.fc-picker input { width: 1.1rem; height: 1.1rem; accent-color: var(--orange); flex: none; align-self: center; }
+.fc-deck-id { font-weight: 700; color: var(--teal); min-width: 3.4em; }
+.fc-count { margin-left: auto; font-size: 0.8rem; color: var(--muted); }
+
+.fc-progress { height: 8px; background: var(--slate-3); margin: 0.5rem 0 1rem; }
+.fc-progress > div { height: 100%; background: var(--teal); transition: width 0.3s; }
+.fc-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; color: var(--muted); font-size: 0.9rem; }
+.fc-meta strong { color: #fff; }
+
+.proto-note { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--teal); padding: 0.4rem 0.8rem; background: var(--surface); }
+
+@media print {
+  .fc-face { border: 1px solid #999; }
+  .btn, .fc-picker, .proto-note { display: none !important; }
+}
