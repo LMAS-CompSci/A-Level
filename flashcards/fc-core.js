@@ -28,7 +28,9 @@ const FC = (() => {
   function face(card, side, base, eager) {
     if (card.img) {
       const label = `${side === 'q' ? 'Question' : 'Answer'}: ${card.deck.id} card ${card.n}`;
-      return `<div class="fc-face fc-img ${side}"><img src="${esc(base + card.img)}" alt="${esc(label)}" ${eager ? '' : 'loading="lazy"'} decoding="async"></div>`;
+      // Optional sprite sheets: several cards stacked in one image, one card per row.
+      const sheet = card.rows ? ` style="height:${card.rows * 100}%;transform:translate(${side === 'a' ? -50 : 0}%,${-card.row / card.rows * 100}%)"` : '';
+      return `<div class="fc-face fc-img ${side}"><img src="${esc(base + card.img)}" alt="${esc(label)}"${sheet} ${eager ? '' : 'loading="lazy"'} decoding="async"></div>`;
     }
     return `<div class="fc-face fc-text ${side}"><div>${text(side === 'q' ? card.q : card.a)}</div></div>`;
   }
