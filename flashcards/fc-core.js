@@ -17,7 +17,7 @@ const FC = (() => {
 
   // Text answers: lines starting "- " become bullets, `code` becomes code.
   function text(s) {
-    const lines = esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').split('\n');
+    const lines = esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').split('\n');
     let html = '', inList = false;
     for (const l of lines) {
       if (l.startsWith('- ')) { if (!inList) { html += '<ul>'; inList = true; } html += `<li>${l.slice(2)}</li>`; }
@@ -48,7 +48,9 @@ const FC = (() => {
     viewer.classList.remove('zoomed');
     viewer.querySelector('.fc-v-zoom').textContent = 'Zoom in';
     viewer.querySelector('.fc-v-title').innerHTML = `<span class="fc-label ${side}">${side === 'q' ? 'Question' : 'Answer'}</span> <span class="fc-deck-id">${esc(card.deck.id)}</span> ${esc(card.deck.title)} · card ${card.n}`;
-    viewer.querySelector('.fc-v-body').innerHTML = face(card, side, loadedBase, true);
+    const words = card.img && (side === 'q' ? card.qt : card.at);
+    viewer.querySelector('.fc-v-body').innerHTML = face(card, side, loadedBase, true) +
+      (words ? `<details class="fc-v-text"><summary>Text version</summary><div>${text(words)}</div></details>` : '');
     viewer.showModal();
     viewer.querySelector('.fc-v-close').focus();
   }
@@ -66,7 +68,10 @@ const FC = (() => {
       const label = `${side === 'q' ? 'Question' : 'Answer'}: ${card.deck.id} card ${card.n}`;
       // Optional sprite sheets: several cards stacked in one image, one card per row.
       const sheet = card.rows ? ` style="height:${card.rows * 100}%;transform:translate(${side === 'a' ? -50 : 0}%,${-card.row / card.rows * 100}%)"` : '';
-      return `<div class="fc-face fc-img ${side}"><img src="${esc(base + card.img)}" alt="${esc(label)}"${sheet} ${eager ? '' : 'loading="lazy"'} decoding="async">${enlargeBtn(card, side)}</div>`;
+      // Text version (if the deck has one) is read out by screen readers instead of the image label
+      const words = side === 'q' ? card.qt : card.at;
+      const sr = words ? `<div class="fc-visually-hidden">${label}. ${text(words)}</div>` : '';
+      return `<div class="fc-face fc-img ${side}"><img src="${esc(base + card.img)}" alt="${words ? '' : esc(label)}"${sheet} ${eager ? '' : 'loading="lazy"'} decoding="async">${sr}${enlargeBtn(card, side)}</div>`;
     }
     return `<div class="fc-face fc-text ${side}"><div>${text(side === 'q' ? card.q : card.a)}</div>${enlargeBtn(card, side)}</div>`;
   }
@@ -261,5 +266,5 @@ const FC = (() => {
     el.innerHTML = `<ul>${MODES.map(([id, name, desc]) => `<li><a href="${base}${id}/index.html"${id === current ? ' aria-current="page"' : ''}><strong>${name}</strong><span>${desc}</span></a></li>`).join('')}</ul>`;
   }
 
-  return { esc, load, face, enlarge, shuffle, store, groups, picker, COMPONENTS, progress, saveProgress, box, record, setDecks, exportCode, readCode, summary, saveLoad, modes };
+  return { esc, text, load, face, enlarge, shuffle, store, groups, picker, COMPONENTS, progress, saveProgress, box, record, setDecks, exportCode, readCode, summary, saveLoad, modes };
 })();

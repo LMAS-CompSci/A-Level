@@ -34,3 +34,8 @@ is there. No data leaves the student's computer.
 
 A card can also be plain text instead of an image: `{ "q": "Question", "a": "Answer" }`.
 In text answers, lines that start with `- ` become bullet points.
+
+Image cards also carry a text version, `"qt"` and `"at"`, taken from the deck text file. It is not
+shown on the card. Screen readers read it, Browse searches it, and the enlarged view offers it as
+selectable "Text version". Where a card's answer is a diagram or code, the text says
+"[diagram or code: see the card]". `**bold**` in text becomes bold.
