@@ -23,7 +23,7 @@
   </div>
 </header>
 <main id="main" class="wrap">
-  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Flash cards</a></li><li aria-current="page">Prototype A: flip and test</li></ol></nav>
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Flash cards</a></li><li aria-current="page">Flip and test</li></ol></nav>
 <style>
   .stage { max-width: 760px; margin: 0 auto; }
   .flip { perspective: 1600px; cursor: pointer; width: min(100%, max(300px, calc((100svh - 210px) * 900 / 792))); margin: 0 auto; }
@@ -43,9 +43,9 @@
   [hidden] { display: none !important; }
 </style>
 
-  <h1>Flash cards</h1>
+  <h1>Flash cards: flip and test</h1>
   <p class="lead">Choose the decks you want to revise. You will see one question at a time: say your answer out loud or jot it down, then flip the card and be honest about whether you knew it.</p>
-  <p class="proto-note">Prototype A: one card at a time with a 3D flip. Cards you did not know come back at the end of the round.</p>
+  <nav class="fc-modes" id="modes" aria-label="Ways to use the flash cards"></nav>
 
   <section id="setup" class="panel" aria-labelledby="setup-h">
     <h2 id="setup-h">Choose your decks</h2>
@@ -94,6 +94,11 @@
     </div>
   </section>
 
+
+  <details class="panel fc-save no-print" id="save-panel">
+    <summary>Save or load your progress</summary>
+    <div id="save"></div>
+  </details>
 <script src="../fc-core.js"></script>
 <script>
 {
@@ -101,10 +106,12 @@
   const BASE = '../';
   let decks = [], chosen = [], queue = [], seen = 0, firstTry = new Map(), missed = new Set(), total = 0, flipped = false;
 
+  FC.modes($('modes'), 'flip', BASE);
+  FC.saveLoad($('save'), () => location.reload());
   FC.load(BASE).then(d => {
     decks = d;
-    FC.picker($('picker'), decks, FC.store.get('a:decks', []), ids => {
-      chosen = ids; FC.store.set('a:decks', ids);
+    FC.picker($('picker'), decks, FC.progress().decks, ids => {
+      chosen = ids; FC.setDecks(ids);
       const n = decks.filter(x => ids.includes(x.id)).reduce((s, x) => s + x.cards.length, 0);
       $('sel-count').textContent = ids.length ? `${ids.length} deck${ids.length > 1 ? 's' : ''}, ${n} cards` : 'Tick at least one deck';
       $('start').disabled = !ids.length;
@@ -145,7 +152,7 @@
   function rate(knew) {
     if (!flipped) return;
     const c = queue.shift();
-    if (!firstTry.has(c.key)) { firstTry.set(c.key, knew); seen++; }
+    if (!firstTry.has(c.key)) { firstTry.set(c.key, knew); seen++; FC.record(c, knew); }
     if (!knew) { missed.add(c); queue.push(c); }
     next();
   }

@@ -23,7 +23,7 @@
   </div>
 </header>
 <main id="main" class="wrap">
-  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Flash cards</a></li><li aria-current="page">Prototype C: revision boxes</li></ol></nav>
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Flash cards</a></li><li aria-current="page">Revision boxes</li></ol></nav>
 <style>
   .mini { display: flex; width: 70px; height: 8px; background: var(--slate-3); flex: none; align-self: center; margin-left: 0.5rem; }
   .mini i, .stack i { display: block; height: 100%; }
@@ -46,8 +46,8 @@
 </style>
 
   <h1>Flash cards: revision boxes</h1>
-  <p class="lead">Every card lives in a box. Cards you get right move up a box and come round less often. Cards you get wrong go back to box 1 and come round again soon. Your boxes are saved on this device, so you can see your progress build up over the year.</p>
-  <p class="proto-note">Prototype C: spaced practice (a Leitner system). Progress is kept in this browser only, so it resets on a different computer.</p>
+  <p class="lead">Every card lives in a box. Cards you get right move up a box and come round less often. Cards you get wrong go back to box 1 and come round again soon. Flip and test moves cards between the boxes too. Your boxes are saved in this browser: use “Save or load your progress” at the bottom of the page to take them to another computer.</p>
+  <nav class="fc-modes" id="modes" aria-label="Ways to use the flash cards"></nav>
 
   <section id="setup" class="panel" aria-labelledby="setup-h">
     <h2 id="setup-h">Your progress</h2>
@@ -91,22 +91,29 @@
     <div class="btn-row"><button class="btn primary" id="more" type="button">Another session</button><button class="btn" id="back" type="button">See my progress</button></div>
   </section>
 
+
+  <details class="panel fc-save no-print" id="save-panel">
+    <summary>Save or load your progress</summary>
+    <div id="save"></div>
+  </details>
 <script src="../fc-core.js"></script>
 <script>
 {
   const $ = id => document.getElementById(id);
   const BASE = '../';
   const NAMES = ['Not seen yet', 'Box 1: learning', 'Box 2: nearly there', 'Box 3: secure'];
-  let decks = [], chosen = [], boxes = FC.store.get('c:boxes', {}), queue = [], i = 0, ups = 0, downs = 0, shown = false, pick;
+  let decks = [], chosen = [], queue = [], i = 0, ups = 0, downs = 0, shown = false, pick;
 
-  const box = c => (boxes[c.key] || [0])[0];
+  const box = FC.box;
   const counts = cards => cards.reduce((a, c) => (a[box(c)]++, a), [0, 0, 0, 0]);
   const mini = d => { const k = counts(d.cards), n = d.cards.length; return `<span class="mini" title="${k[3]} secure of ${n}">${[3, 2, 1].map(b => `<i class="b${b}" style="width:${k[b] / n * 100}%"></i>`).join('')}</span>`; };
 
+  FC.modes($('modes'), 'boxes', BASE);
+  const sl = FC.saveLoad($('save'), () => { if (decks.length) { drawSetup(); show('setup'); } });
   FC.load(BASE).then(d => { decks = d; drawSetup(); }).catch(e => { $('picker').textContent = e.message; });
 
   function drawSetup() {
-    pick = FC.picker($('picker'), decks, FC.store.get('c:decks', []), ids => { chosen = ids; FC.store.set('c:decks', ids); $('start').disabled = !ids.length; totals(); }, mini);
+    pick = FC.picker($('picker'), decks, FC.progress().decks, ids => { chosen = ids; FC.setDecks(ids); $('start').disabled = !ids.length; totals(); }, mini);
   }
   function totals() {
     const scope = chosen.length ? decks.filter(d => chosen.includes(d.id)) : decks;
@@ -121,7 +128,7 @@
     // Lowest box first (new cards after box 1), then the longest since last seen.
     const rank = c => { const b = box(c); return b === 0 ? 1.5 : b; };
     const pool = FC.shuffle(decks.filter(d => chosen.includes(d.id)).flatMap(d => d.cards))
-      .sort((a, b) => rank(a) - rank(b) || ((boxes[a.key] || [0, 0])[1] - (boxes[b.key] || [0, 0])[1]));
+      .sort((a, b) => { const bx = FC.progress().boxes; return rank(a) - rank(b) || ((bx[a.key] || [0, 0])[1] - (bx[b.key] || [0, 0])[1]); });
     queue = FC.shuffle(pool.slice(0, +$('limit').value)); i = 0; ups = 0; downs = 0;
     show('study'); card(); setTimeout(() => scrollTo(0, $('study').offsetTop - 8), 30);
   }
@@ -140,9 +147,9 @@
   function rate(ok) {
     if (!shown) return;
     const c = queue[i], b = box(c);
-    boxes[c.key] = [ok ? Math.min(Math.max(b, 1) + 1, 3) : 1, Date.now()];
+    FC.record(c, ok);
     ok ? ups++ : downs++;
-    FC.store.set('c:boxes', boxes); i++; card();
+    i++; card();
   }
   function finish() {
     $('summary').textContent = `${ups} card${ups === 1 ? '' : 's'} moved up a box and ${downs} went back to box 1. The cards in box 1 will come up first next time.`;
@@ -150,13 +157,13 @@
   }
 
   $('start').onclick = start; $('more').onclick = start;
-  $('back').onclick = () => { drawSetup(); show('setup'); };
+  $('back').onclick = () => { drawSetup(); sl.refresh(); show('setup'); };
   $('quit').onclick = finish;
   $('reveal').onclick = reveal;
   $('yes').onclick = () => rate(true); $('no').onclick = () => rate(false);
   $('reset').onclick = () => { $('confirm').hidden = false; $('reset-no').focus(); };
   $('reset-no').onclick = () => { $('confirm').hidden = true; };
-  $('reset-yes').onclick = () => { boxes = {}; FC.store.set('c:boxes', boxes); $('confirm').hidden = true; drawSetup(); };
+  $('reset-yes').onclick = () => { const p = FC.progress(); p.boxes = {}; FC.saveProgress(p); sl.refresh(); $('confirm').hidden = true; drawSetup(); };
   document.addEventListener('keydown', e => {
     if ($('study').hidden || e.target.tagName === 'SELECT') return;
     if (e.key === ' ' && !shown) { e.preventDefault(); reveal(); }

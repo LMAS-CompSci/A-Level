@@ -25,21 +25,29 @@
 <main id="main" class="wrap">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li aria-current="page">Flash cards</li></ol></nav>
   <h1>Flash cards</h1>
-  <p class="lead">Revision flash cards for every part of the H446 specification: 27 decks and 536 cards. Three ways of using them are being trialled. Try each one and see which works best.</p>
+  <p class="lead">Revision flash cards for every part of the H446 specification: 27 decks and 536 cards. Choose the way you want to revise. Your progress is shared between all three.</p>
   <ul class="card-grid">
     <li class="card c01">
-      <h2><a class="card-link" href="prototype-a/index.html">A: Flip and test</a></h2>
+      <h2><a class="card-link" href="flip/index.html">Flip and test</a></h2>
       <p>Tick the decks you want, then work through one card at a time. Flip the card, say whether you knew it, and the ones you missed come back at the end.</p>
     </li>
     <li class="card c02">
-      <h2><a class="card-link" href="prototype-b/index.html">B: Browse decks</a></h2>
+      <h2><a class="card-link" href="browse/index.html">Browse decks</a></h2>
       <p>Open any deck and see every question with its answer covered. Uncover answers one by one or all at once, shuffle, or print a deck.</p>
     </li>
     <li class="card nea">
-      <h2><a class="card-link" href="prototype-c/index.html">C: Revision boxes</a></h2>
-      <p>Spaced practice. Cards you know move up through three boxes and come round less often; cards you miss come back first. Progress is saved in your browser.</p>
+      <h2><a class="card-link" href="boxes/index.html">Revision boxes</a></h2>
+      <p>Spaced practice. Cards you know move up through three boxes and come round less often; cards you miss come back first.</p>
     </li>
   </ul>
+
+  <details class="panel fc-save no-print" id="save-panel" open>
+    <summary>Save or load your progress</summary>
+    <div id="save"></div>
+  </details>
+
+<script src="fc-core.js"></script>
+<script>FC.saveLoad(document.getElementById('save'));</script>
 
 </main>
 <footer class="site-footer">

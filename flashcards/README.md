@@ -1,12 +1,22 @@
-# Flash cards (prototypes)
+# Flash cards
 
-Three trial versions of an interactive flash card resource. Nothing here is linked from the
-main menu yet: once one design is chosen, it will be tidied up and linked from the home page
-and the topic pages.
+Interactive revision flash cards. Students choose one of three modes, which share the same
+progress:
 
-- `prototype-a/`: flip and test (one card at a time, 3D flip, missed cards come back)
-- `prototype-b/`: browse decks (whole deck on one page, answers covered until clicked, print)
-- `prototype-c/`: revision boxes (Leitner spaced practice, progress saved in the browser)
+- `flip/`: flip and test (one card at a time, 3D flip, missed cards come back)
+- `browse/`: browse decks (whole deck on one page, answers covered until clicked, print)
+- `boxes/`: revision boxes (Leitner spaced practice)
+
+## Progress and save codes
+
+Progress is kept in the browser's localStorage under `fc:progress`:
+`{ "decks": [chosen deck ids], "boxes": { "1.4.1#3": [box 1-3, last seen in ms] }, "deck": "last deck browsed" }`.
+Card keys are `<deck id>#<card number>`, so keep card numbers stable when editing a deck
+(add new cards at the end) or saved progress will point at the wrong cards.
+
+Students can export progress as a save code (`H446FC-` followed by Base64 JSON with one digit per
+card for each deck, e.g. `{"v":2,"b":{"1.4.1":"0120003"}}`) or a .txt file holding the same code, and load it on another computer, either replacing or combining with what
+is there. No data leaves the student's computer.
 
 ## Cards and decks
 

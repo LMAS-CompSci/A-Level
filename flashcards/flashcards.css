@@ -62,3 +62,33 @@ kbd { font-family: var(--mono); font-size: 0.8em; border: 1px solid var(--border
   .fc-face { border: 1px solid #999; }
   .btn, .fc-picker, .proto-note { display: none !important; }
 }
+
+/* Mode switcher */
+.fc-modes ul { list-style: none; margin: 0.5rem 0 1.25rem; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+@media (max-width: 640px) { .fc-modes ul { grid-template-columns: minmax(0, 1fr); } }
+.fc-modes li { max-width: none; }
+.fc-modes a { display: block; height: 100%; padding: 0.6rem 0.9rem; background: var(--surface); border: 1px solid var(--border); border-bottom: 4px solid var(--border); color: #fff; text-decoration: none; }
+.fc-modes a:hover { border-bottom-color: var(--teal); }
+.fc-modes a[aria-current="page"] { border-bottom-color: var(--orange); background: var(--brand-tint); }
+.fc-modes strong { display: block; }
+.fc-modes span { display: block; font-size: 0.82rem; color: var(--muted); }
+
+/* Save and load progress */
+.fc-save { margin-top: 2rem; }
+.fc-save > summary { cursor: pointer; font-weight: 700; color: var(--teal); min-height: 44px; display: flex; align-items: center; }
+.fc-save > summary:focus-visible { outline: 3px solid var(--focus); }
+.fc-sl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+@media (max-width: 760px) { .fc-sl { grid-template-columns: minmax(0, 1fr); } }
+.fc-sl h3 { margin: 0 0 0.5rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--orange-text); }
+.fc-sl textarea { width: 100%; font-family: var(--mono); font-size: 0.85rem; padding: 0.5rem; background: var(--slate); color: #fff; border: 2px solid var(--border); margin: 0.3rem 0 0.5rem; resize: vertical; word-break: break-all; }
+.fc-sl-label { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 0.6rem; }
+.fc-sl-sum { font-weight: 700; margin-top: 0; }
+.fc-sl-confirm { border: 1px solid var(--orange); padding: 0.6rem 0.9rem; margin-top: 0.75rem; }
+.fc-sl-confirm p { margin-top: 0; }
+.fc-sl-msg { min-height: 1.5em; color: var(--teal); margin-bottom: 0; }
+.fc-sl-msg.bad { color: #ff9b8f; }
+.fc-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+label.btn { display: inline-flex; align-items: center; }
+label.btn:has(+ input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.boxtag { font-size: 0.75rem; padding: 0.05rem 0.45rem; color: var(--slate); font-weight: 700; background: var(--slate-3); }
+.boxtag.b1 { background: var(--orange); color: #fff; } .boxtag.b2 { background: var(--blue-text); } .boxtag.b3 { background: var(--teal); }

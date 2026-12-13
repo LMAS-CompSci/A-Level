@@ -23,7 +23,7 @@
   </div>
 </header>
 <main id="main" class="wrap">
-  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Flash cards</a></li><li aria-current="page">Prototype B: browse decks</li></ol></nav>
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Flash cards</a></li><li aria-current="page">Browse decks</li></ol></nav>
 <style>
   .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 1.5rem; align-items: start; margin-top: 1rem; }
   @media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } .side { position: static !important; max-height: 45vh !important; } }
@@ -59,9 +59,9 @@
   }
 </style>
 
-  <h1>Flash card decks</h1>
+  <h1>Flash cards: browse decks</h1>
   <p class="lead">Browse every deck by specification point. Each question sits next to its answer, which stays covered until you click it, so you can test yourself as you scroll.</p>
-  <p class="proto-note">Prototype B: browse a whole deck at once. Click an answer to uncover it (click again to cover it), uncover them all, shuffle, or print a deck on A4.</p>
+  <nav class="fc-modes" id="modes" aria-label="Ways to use the flash cards"></nav>
 
   <div class="layout">
     <nav class="panel side" id="side" aria-label="Decks"><p>Loading decks…</p></nav>
@@ -78,6 +78,11 @@
     </section>
   </div>
 
+
+  <details class="panel fc-save no-print" id="save-panel">
+    <summary>Save or load your progress</summary>
+    <div id="save"></div>
+  </details>
 <script src="../fc-core.js"></script>
 <script>
 {
@@ -85,18 +90,20 @@
   const BASE = '../';
   let decks = [], current = null, order = [], allOpen = false;
 
+  FC.modes($('modes'), 'browse', BASE);
+  FC.saveLoad($('save'), () => { if (current) draw(); });
   FC.load(BASE).then(d => {
     decks = d;
     $('side').innerHTML = FC.groups(decks).map(c => c.topics.map(t => `
       <h2><span class="spec-code" ${c.id === '02' ? 'style="background:var(--orange);color:#fff"' : ''}>${t.id}</span>${FC.esc(t.title)}</h2>
       <ul>${t.decks.map(x => `<li><button type="button" data-id="${FC.esc(x.id)}"><span class="fc-deck-id">${FC.esc(x.id)}</span> ${FC.esc(x.title)} <span class="fc-count">${x.cards.length}</span></button></li>`).join('')}</ul>`).join('')).join('');
-    const start = decodeURIComponent(location.hash.slice(1)) || FC.store.get('b:deck', decks[0].id);
+    const start = decodeURIComponent(location.hash.slice(1)) || (FC.progress().deck || decks[0].id);
     open(decks.find(x => x.id === start) || decks[0]);
   }).catch(e => { $('side').textContent = e.message; });
 
   function open(deck) {
     current = deck; order = deck.cards.slice(); allOpen = false;
-    FC.store.set('b:deck', deck.id);
+    { const p = FC.progress(); p.deck = deck.id; FC.saveProgress(p); }
     history.replaceState(null, '', '#' + encodeURIComponent(deck.id));
     $('side').querySelectorAll('button').forEach(b => b.setAttribute('aria-current', b.dataset.id === deck.id));
     $('deck-h').innerHTML = `<span class="spec-code" ${deck.component === '02' ? 'style="background:var(--orange);color:#fff"' : ''}>${FC.esc(deck.id)}</span>${FC.esc(deck.title)}`;
@@ -106,7 +113,7 @@
     $('toggle').textContent = allOpen ? 'Cover all answers' : 'Show all answers';
     $('cards').innerHTML = order.map(c => `
       <li>
-        <p class="num">Card ${c.n} of ${current.cards.length}</p>
+        <p class="num">Card ${c.n} of ${current.cards.length} ${FC.box(c) ? `<span class="boxtag b${FC.box(c)}">Box ${FC.box(c)}</span>` : ''}</p>
         <div class="pair">
           <div><span class="fc-label q">Question</span>${FC.face(c, 'q', BASE)}</div>
           <div><span class="fc-label a">Answer</span><div class="ans ${allOpen ? 'open' : ''}">${FC.face(c, 'a', BASE)}
