@@ -11,8 +11,7 @@ so it works directly on GitHub Pages.
 | `index.html` | Home page |
 | `component-01/` | Computer systems (spec section 1.1 to 1.5), one page per topic |
 | `component-02/` | Algorithms and programming (spec section 2.1 to 2.3), one page per topic |
-| `programming-project/` | Component 03/04 NEA guidance |
-| `animations/` | Interactive animations, one folder each (for example `animations/bubble-sort/`) |
+| `animations/` | Interactive animations, one folder each (for example `animations/bubble-sort/`). Students reach them from the topic pages, not from the menu. |
 | `files/` | Downloadable resources, one subfolder per spec point |
 | `assets/css/style.css` | Shared styles for every page |
 
@@ -34,7 +33,8 @@ so it works directly on GitHub Pages.
 ## Adding an animation
 
 Copy the `animations/bubble-sort/` folder, rename it, and change the HTML and JavaScript.
-Then add a card for it in `animations/index.html` and a link in the matching topic page.
+Then link to it from the "Resources" list of the matching topic page, using the `Animation` tag.
+In the animation's breadcrumbs, point back to its component and topic page.
 Each animation works out every step in advance, so the step back button is always exact.
 
 ## Turning on GitHub Pages
