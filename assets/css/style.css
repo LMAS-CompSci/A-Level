@@ -1,7 +1,8 @@
 /* ==========================================================
    A-Level Computer Science resources — shared stylesheet
-   House style based on Leeds Mathematics School (lmas.ac.uk):
-   dark slate backgrounds, orange and blue accents, Gotham-style type.
+   Computer Science department identity. It echoes the school's house
+   style (slate backgrounds, Gotham-style type, orange buttons) but uses
+   its own teal accent and department logo.
    Plain CSS, no build step. Works on GitHub Pages.
    ========================================================== */
 
@@ -22,6 +23,7 @@
   --orange-btn: #b9520f;   /* darker orange for buttons with white text */
   --blue: #4698cb;         /* school blue: large headings, bands */
   --blue-text: #6cb4e0;    /* lighter blue for links on slate */
+  --teal: #35c2b0;         /* department accent */
 
   /* Roles */
   --bg: var(--slate);
@@ -75,8 +77,8 @@ a:hover { color: var(--brand-dark); }
 
 /* ---------- Header and navigation ---------- */
 .site-header {
-  background: var(--slate-2);
-  border-bottom: 5px solid var(--orange);
+  background: var(--slate-dark);
+  border-bottom: 4px solid var(--teal);
 }
 .site-header .wrap {
   display: flex;
@@ -95,14 +97,12 @@ a:hover { color: var(--brand-dark); }
   text-decoration: none;
   line-height: 1.25;
 }
-.site-title img { height: 44px; width: auto; display: block; }
+.site-title img { height: 46px; width: 46px; display: block; }
 .site-title .site-name {
-  border-left: 1px solid var(--slate-3);
-  padding-left: 1rem;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 1.1rem;
 }
-.site-title .site-name span { display: block; font-weight: 400; font-size: 0.8rem; color: var(--muted); }
+.site-title .site-name span { display: block; font-weight: 500; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); }
 .site-title:hover { color: #fff; }
 .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem; }
 .site-nav a {
@@ -114,21 +114,21 @@ a:hover { color: var(--brand-dark); }
   padding: 0.45rem 0.8rem;
   border-bottom: 3px solid transparent;
 }
-.site-nav a:hover { color: var(--blue-text); }
-.site-nav a[aria-current="page"] { border-bottom-color: var(--orange); }
+.site-nav a:hover { color: var(--teal); }
+.site-nav a[aria-current="page"] { border-bottom-color: var(--teal); }
 
 /* ---------- Breadcrumbs ---------- */
 .breadcrumbs { font-size: 0.85rem; color: var(--muted); margin: 1.5rem 0 0; }
 .breadcrumbs ol { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; }
-.breadcrumbs li + li::before { content: "›"; margin: 0 0.5rem; color: var(--orange-text); }
+.breadcrumbs li + li::before { content: "›"; margin: 0 0.5rem; color: var(--teal); }
 
 /* ---------- Main content ---------- */
 main { padding: 1.5rem 0 3.5rem; }
 main.home { padding-top: 0; }
 input[type="range"] { accent-color: var(--orange); }
 h1, h2, h3 { line-height: 1.25; font-weight: 700; }
-h1 { font-size: 2.3rem; margin: 0.5rem 0 0.75rem; color: var(--orange); }
-h2 { font-size: 1.6rem; margin-top: 2.5rem; color: var(--blue); text-transform: uppercase; letter-spacing: 0.01em; }
+h1 { font-size: 2.3rem; margin: 0.5rem 0 0.75rem; color: #fff; }
+h2 { font-size: 1.5rem; margin-top: 2.5rem; color: var(--teal); text-transform: uppercase; letter-spacing: 0.03em; }
 h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
 .lead { font-size: 1.1rem; color: var(--muted); max-width: 70ch; }
 p, li { max-width: 75ch; }
@@ -149,15 +149,21 @@ code { font-family: var(--mono); font-size: 0.92em; }
 .nea .spec-code { background: var(--nea); color: var(--slate); }
 h1 .spec-code { font-size: 0.6em; }
 
-/* ---------- Bands (like the blue banner on the school site) ---------- */
+/* ---------- Home page band ---------- */
 .band {
-  background: var(--blue);
-  color: var(--slate);
-  margin-top: 0;
+  background-color: var(--slate-2);
+  /* faint grid, like squared paper or a circuit board */
+  background-image:
+    linear-gradient(rgba(53, 194, 176, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(53, 194, 176, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border-bottom: 1px solid var(--border);
 }
-.band .wrap { padding-top: 2.5rem; padding-bottom: 2.5rem; text-align: center; }
-.band h1 { color: var(--slate); margin: 0 0 0.75rem; font-size: 2.4rem; }
-.band p { color: var(--slate); font-size: 1.15rem; margin: 0 auto 1.5rem; max-width: 60ch; font-weight: 500; }
+.band .wrap { padding-top: 3rem; padding-bottom: 3rem; }
+.band .eyebrow { font-family: var(--mono); color: var(--teal); margin: 0 0 0.5rem; font-size: 1rem; }
+.band .eyebrow::after { content: "_"; color: var(--orange); }
+.band h1 { margin: 0 0 0.75rem; font-size: 2.6rem; }
+.band p { color: var(--muted); font-size: 1.15rem; margin: 0 0 1.5rem; max-width: 60ch; font-weight: 500; }
 
 /* ---------- Buttons ---------- */
 .button {
@@ -208,8 +214,8 @@ h1 .spec-code { font-size: 0.6em; }
 .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
 .card a.card-link { text-decoration: none; color: #fff; }
 .card a.card-link::after { content: ""; position: absolute; inset: 0; }
-.card:hover { border-color: var(--orange); border-top-color: var(--orange); }
-.card:hover a.card-link { color: var(--orange-text); }
+.card:hover { border-color: var(--teal); }
+.card:hover a.card-link { color: var(--teal); }
 .card:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
 .card a.card-link:focus-visible { outline: none; }
 
@@ -255,13 +261,13 @@ h1 .spec-code { font-size: 0.6em; }
 /* ---------- Footer ---------- */
 .site-footer {
   background: var(--slate-dark);
-  border-top: 5px solid var(--orange);
+  border-top: 4px solid var(--teal);
   color: var(--muted);
   font-size: 0.85rem;
   padding: 1.75rem 0 2.25rem;
 }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; }
-.site-footer img { height: 36px; width: auto; display: block; }
+.site-footer img { height: 40px; width: auto; display: block; }
 .site-footer p { margin: 0; }
 
 /* ---------- Reduced motion ---------- */
@@ -273,7 +279,7 @@ h1 .spec-code { font-size: 0.6em; }
 @media (max-width: 600px) {
   h1 { font-size: 1.8rem; }
   .band h1 { font-size: 1.8rem; }
-  .site-title .site-name { display: none; }
+  .site-title .site-name { font-size: 1rem; }
 }
 
 /* ---------- Print (A4) ---------- */
@@ -283,6 +289,7 @@ h1 .spec-code { font-size: 0.6em; }
   .site-header, .site-nav, .skip-link, .site-footer, .no-print { display: none !important; }
   h1, h2, .subtopic h3 { color: #000; }
   .band, .band h1, .band p { background: #fff; color: #000; }
+  .band .eyebrow { color: #000; }
   .card, .subtopic { background: #fff; border-color: #999; break-inside: avoid; }
   .card p, .lead, .empty { color: #333; }
   a, .card a.card-link { color: #000; }

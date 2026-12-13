@@ -49,10 +49,15 @@ Pages use semantic headings, a skip link, visible keyboard focus, text colours c
 and reduced motion. Animation colours are always paired with a text label or symbol, and the
 current step is announced to screen readers. Pages print on A4.
 
-## House style
+## Look and feel
 
-The site follows the Leeds Mathematics School house style: dark slate backgrounds,
-school orange (`#d96019`) and blue (`#4698cb`), and the school logo in the header and footer.
-The school uses Gotham, a paid font, so the site uses Montserrat (free, SIL Open Font Licence,
-stored in `assets/fonts`) as a close match. All colours are set as variables at the top of
-`assets/css/style.css`.
+The site has its own Computer Science department identity. It echoes the school's house style
+(dark slate backgrounds, orange buttons and a Gotham-style typeface) but adds a teal department
+accent (`#35c2b0`) and its own logo.
+
+- `assets/img/cs-logo.svg` is the square logo mark (a `>_` command prompt), used in the header.
+- `assets/img/cs-logo-full.svg` is the mark with the words "Computer Science Department", used in
+  the footer. You can also use it on worksheets and slides.
+
+The site uses Montserrat (free, SIL Open Font Licence, stored in `assets/fonts`) as a close match
+for Gotham. All colours are set as variables at the top of `assets/css/style.css`.
