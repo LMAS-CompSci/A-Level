@@ -211,6 +211,7 @@ h1 .spec-code { font-size: 0.6em; }
 .card.c01 { border-top-color: var(--c01); }
 .card.c02 { border-top-color: var(--c02); }
 .card.nea { border-top-color: var(--nea); }
+.card.fc { border-top-color: var(--teal); }
 .card h2, .card h3 { margin: 0.2rem 0 0.5rem; font-size: 1.1rem; text-transform: none; letter-spacing: 0; color: #fff; }
 .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
 .card a.card-link { text-decoration: none; color: #fff; }
@@ -250,6 +251,7 @@ h1 .spec-code { font-size: 0.6em; }
   color: var(--slate);
 }
 .resource-list .tag.anim { background: var(--orange); color: #fff; }
+.resource-list .tag.fc { background: var(--teal); color: var(--slate); }
 .empty { color: var(--muted); font-style: italic; }
 
 .note {
@@ -278,6 +280,11 @@ h1 .spec-code { font-size: 0.6em; }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 600px) {
+  .site-header .wrap { padding-top: 0.7rem; padding-bottom: 0.5rem; gap: 0.4rem; }
+  .site-title img { height: 38px; width: 38px; }
+  .site-nav { width: 100%; }
+  .site-nav ul { gap: 0; justify-content: space-between; }
+  .site-nav a { padding: 0.55rem 0.35rem; font-size: 0.9rem; }
   h1 { font-size: 1.8rem; }
   .band h1 { font-size: 1.8rem; }
   .site-title .site-name { font-size: 1rem; }

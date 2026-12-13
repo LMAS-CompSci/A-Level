@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flash cards: browse decks | A-Level Computer Science resources</title>
+<meta name="claude:search" content="Interactive revision flash cards for OCR A-level Computer Science (H446). Students pick decks by specification point, see a question and reveal the answer. Dark slate department style with orange buttons.">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../flashcards.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../index.html"><img src="../../assets/img/cs-logo.svg" alt="" width="46" height="46"><span class="site-name">Computer Science<span>A-Level resources · OCR H446</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../component-01/index.html">Component 01</a></li>
+      <li><a href="../../component-02/index.html">Component 02</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Flash cards</a></li><li aria-current="page">Browse decks</li></ol></nav>
+<style>
+  .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 1.5rem; align-items: start; margin-top: 1rem; }
+  @media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } .side { position: static !important; max-height: 45vh !important; } }
+  .side { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; padding: 0.75rem; }
+  .panel.side h2 { font-size: 0.8rem; text-transform: none; letter-spacing: 0; margin: 0.9rem 0 0.3rem; color: var(--muted); }
+  .side h2:first-child { margin-top: 0; }
+  .side ul { list-style: none; margin: 0; padding: 0; }
+  .side li { max-width: none; }
+  .side button { all: unset; box-sizing: border-box; display: flex; gap: 0.5rem; width: 100%; padding: 0.4rem 0.5rem; cursor: pointer; font-size: 0.92rem; border-left: 4px solid transparent; }
+  .side button:hover { background: var(--brand-tint); }
+  .side button:focus-visible { outline: 3px solid var(--focus); }
+  .side button[aria-current="true"] { background: var(--brand-tint); border-left-color: var(--orange); font-weight: 700; }
+  .side .fc-count { margin-left: auto; }
+  .head { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; justify-content: space-between; }
+  .head h2 { margin: 0; text-transform: none; letter-spacing: 0; color: #fff; font-size: 1.6rem; }
+  .cards { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 1.25rem; }
+  .cards > li { max-width: none; background: var(--surface); border: 1px solid var(--border); padding: 0.75rem; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  @media (max-width: 640px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+  .num { font-size: 0.8rem; color: var(--muted); margin: 0 0 0.4rem; }
+  .ans { position: relative; }
+  .cover { position: absolute; inset: 0; border: 0; border-radius: 12px; cursor: pointer; font: inherit; color: #fff; font-weight: 700; font-size: 1rem;
+    background: repeating-linear-gradient(45deg, #2f4a50 0 14px, #2a4348 14px 28px); display: grid; place-items: center; transition: opacity 0.25s; }
+  .cover span { border: 1px solid var(--orange); padding: 0.55rem 1.2rem; text-transform: uppercase; letter-spacing: 0.03em; background: var(--slate); }
+  .cover:hover span { background: var(--orange-btn); }
+  .ans.open .cover { opacity: 0; pointer-events: none; }
+  .empty-msg { color: var(--muted); }
+  [hidden] { display: none !important; }
+  @media print {
+    .layout { display: block; } .side, .head .btn-row, .search, .cover { display: none !important; }
+    .cards > li { break-inside: avoid; background: #fff; border-color: #999; }
+    .head h2 { color: #000; }
+  }
+</style>
+
+  <h1>Flash cards: browse decks</h1>
+  <p class="lead">Browse every deck by specification point. Each question sits next to its answer, which stays covered until you click it, so you can test yourself as you scroll.</p>
+  <nav class="fc-modes" id="modes" aria-label="Ways to use the flash cards"></nav>
+
+  <div class="layout">
+    <nav class="panel side" id="side" aria-label="Decks"><p>Loading decks…</p></nav>
+    <section aria-live="polite" aria-labelledby="deck-h">
+      <div class="head">
+        <h2 id="deck-h"></h2>
+        <div class="btn-row">
+          <button class="btn" id="toggle" type="button">Show all answers</button>
+          <button class="btn" id="shuffle" type="button">Shuffle</button>
+          <button class="btn" id="print" type="button">Print</button>
+        </div>
+      </div>
+      <ul class="cards" id="cards"></ul>
+    </section>
+  </div>
+
+
+  <details class="panel fc-save no-print" id="save-panel">
+    <summary>Save or load your progress</summary>
+    <div id="save"></div>
+  </details>
+<script src="../fc-core.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const BASE = '../';
+  let decks = [], current = null, order = [], allOpen = false;
+
+  FC.modes($('modes'), 'browse', BASE);
+  FC.saveLoad($('save'), () => { if (current) draw(); });
+  FC.load(BASE).then(d => {
+    decks = d;
+    $('side').innerHTML = FC.groups(decks).map(c => c.topics.map(t => `
+      <h2><span class="spec-code" ${c.id === '02' ? 'style="background:var(--orange);color:#fff"' : ''}>${t.id}</span>${FC.esc(t.title)}</h2>
+      <ul>${t.decks.map(x => `<li><button type="button" data-id="${FC.esc(x.id)}"><span class="fc-deck-id">${FC.esc(x.id)}</span> ${FC.esc(x.title)} <span class="fc-count">${x.cards.length}</span></button></li>`).join('')}</ul>`).join('')).join('');
+    const start = decodeURIComponent(location.hash.slice(1)) || (FC.progress().deck || decks[0].id);
+    open(decks.find(x => x.id === start) || decks[0]);
+  }).catch(e => { $('side').textContent = e.message; });
+
+  function open(deck) {
+    current = deck; order = deck.cards.slice(); allOpen = false;
+    { const p = FC.progress(); p.deck = deck.id; FC.saveProgress(p); }
+    history.replaceState(null, '', '#' + encodeURIComponent(deck.id));
+    $('side').querySelectorAll('button').forEach(b => b.setAttribute('aria-current', b.dataset.id === deck.id));
+    $('deck-h').innerHTML = `<span class="spec-code" ${deck.component === '02' ? 'style="background:var(--orange);color:#fff"' : ''}>${FC.esc(deck.id)}</span>${FC.esc(deck.title)}`;
+    draw();
+  }
+  function draw() {
+    $('toggle').textContent = allOpen ? 'Cover all answers' : 'Show all answers';
+    $('cards').innerHTML = order.map(c => `
+      <li>
+        <p class="num">Card ${c.n} of ${current.cards.length} ${FC.box(c) ? `<span class="boxtag b${FC.box(c)}">Box ${FC.box(c)}</span>` : ''}</p>
+        <div class="pair">
+          <div><span class="fc-label q">Question</span>${FC.face(c, 'q', BASE)}</div>
+          <div><span class="fc-label a">Answer</span><div class="ans ${allOpen ? 'open' : ''}">${FC.face(c, 'a', BASE)}
+            <button class="cover" type="button" aria-label="Reveal the answer to card ${c.n}"><span>Reveal answer</span></button></div></div>
+        </div>
+      </li>`).join('');
+  }
+
+  $('side').addEventListener('click', e => {
+    const b = e.target.closest('button[data-id]');
+    if (b) { open(decks.find(x => x.id === b.dataset.id)); if (innerWidth <= 900) $('deck-h').scrollIntoView(); }
+  });
+  $('cards').addEventListener('click', e => {
+    const cov = e.target.closest('.cover');
+    if (cov) { cov.parentElement.classList.add('open'); return; }
+    const ans = e.target.closest('.ans.open');
+    if (ans && !allOpen) ans.classList.remove('open');
+  });
+  $('toggle').onclick = () => { allOpen = !allOpen; draw(); };
+  $('shuffle').onclick = () => { order = FC.shuffle(order); draw(); };
+  $('print').onclick = () => { allOpen = true; draw(); try { print(); } catch { } };
+  addEventListener('hashchange', () => { const d = decks.find(x => x.id === decodeURIComponent(location.hash.slice(1))); if (d && d !== current) open(d); });
+}
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/cs-logo-full.svg" alt="Computer Science Department" width="188" height="40">
+    <p>Resources to support the OCR A-level Computer Science specification (H446). Always check the
+    <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
+  </div>
+</footer>
+</body>
+</html>

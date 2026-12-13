@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flash cards | A-Level Computer Science resources</title>
+<meta name="claude:search" content="Interactive revision flash cards for OCR A-level Computer Science (H446). Students pick decks by specification point, see a question and reveal the answer. Dark slate department style with orange buttons.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="flashcards.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../index.html"><img src="../assets/img/cs-logo.svg" alt="" width="46" height="46"><span class="site-name">Computer Science<span>A-Level resources · OCR H446</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../component-01/index.html">Component 01</a></li>
+      <li><a href="../component-02/index.html">Component 02</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li aria-current="page">Flash cards</li></ol></nav>
+  <h1>Flash cards</h1>
+  <p class="lead">Revision flash cards for every part of the H446 specification: 27 decks and 536 cards. Choose the way you want to revise. Your progress is shared between all three.</p>
+  <ul class="card-grid">
+    <li class="card c01">
+      <h2><a class="card-link" href="flip/index.html">Flip and test</a></h2>
+      <p>Tick the decks you want, then work through one card at a time. Flip the card, say whether you knew it, and the ones you missed come back at the end.</p>
+    </li>
+    <li class="card c02">
+      <h2><a class="card-link" href="browse/index.html">Browse decks</a></h2>
+      <p>Open any deck and see every question with its answer covered. Uncover answers one by one or all at once, shuffle, or print a deck.</p>
+    </li>
+    <li class="card nea">
+      <h2><a class="card-link" href="boxes/index.html">Revision boxes</a></h2>
+      <p>Spaced practice. Cards you know move up through three boxes and come round less often; cards you miss come back first.</p>
+    </li>
+  </ul>
+
+  <details class="panel fc-save no-print" id="save-panel" open>
+    <summary>Save or load your progress</summary>
+    <div id="save"></div>
+  </details>
+
+<script src="fc-core.js"></script>
+<script>FC.saveLoad(document.getElementById('save'));</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../assets/img/cs-logo-full.svg" alt="Computer Science Department" width="188" height="40">
+    <p>Resources to support the OCR A-level Computer Science specification (H446). Always check the
+    <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
+  </div>
+</footer>
+</body>
+</html>
