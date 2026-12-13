@@ -45,6 +45,14 @@ The site appears at the address GitHub shows at the top of that page.
 
 ## Accessibility
 
-Pages use semantic headings, a skip link, visible keyboard focus, and support for dark mode
+Pages use semantic headings, a skip link, visible keyboard focus, text colours checked for contrast,
 and reduced motion. Animation colours are always paired with a text label or symbol, and the
 current step is announced to screen readers. Pages print on A4.
+
+## House style
+
+The site follows the Leeds Mathematics School house style: dark slate backgrounds,
+school orange (`#d96019`) and blue (`#4698cb`), and the school logo in the header and footer.
+The school uses Gotham, a paid font, so the site uses Montserrat (free, SIL Open Font Licence,
+stored in `assets/fonts`) as a close match. All colours are set as variables at the top of
+`assets/css/style.css`.
