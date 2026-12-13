@@ -122,8 +122,15 @@ label.btn:has(+ input:focus-visible) { outline: 3px solid var(--focus); outline-
 .fc-v-title { font-size: 0.95rem; }
 .fc-v-title .fc-label { margin: 0 0.4rem 0 0; }
 .fc-v-body { flex: 1; min-height: 0; overflow: auto; display: grid; place-items: center; padding: 0.75rem; }
-.fc-v-body .fc-face { width: min(100%, calc((100dvh - 110px) * 900 / 792)); }
-.fc-viewer.zoomed .fc-v-body { place-items: start; }
+.fc-v-body { display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 0.6rem; }
+.fc-v-body > * { flex-shrink: 0; }
+.fc-v-body .fc-face { width: min(100%, calc((100dvh - 160px) * 900 / 792)); }
+.fc-v-text { width: min(100%, calc((100dvh - 160px) * 900 / 792)); color: #dfe7e8; }
+.fc-v-text summary { cursor: pointer; font-weight: 700; font-size: 0.9rem; color: var(--teal, #35c2b0); width: max-content; padding: 0.3rem 0; }
+.fc-v-text > div { background: rgba(255, 255, 255, 0.06); border-left: 4px solid var(--teal, #35c2b0); padding: 0.5rem 1rem; margin-top: 0.3rem; user-select: text; }
+.fc-v-text p, .fc-v-text li { max-width: none; margin: 0.3rem 0; }
+.fc-viewer.zoomed .fc-v-text { display: none; }
+.fc-viewer.zoomed .fc-v-body { align-items: flex-start; justify-content: flex-start; }
 .fc-viewer.zoomed .fc-v-body .fc-face { width: max(200%, 1400px); max-width: none; }
 .fc-v-body .fc-enlarge { display: none; }
 @media print { .fc-enlarge { display: none; } }

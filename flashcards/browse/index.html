@@ -52,6 +52,11 @@
   .ans.open .cover { opacity: 0; pointer-events: none; }
   .empty-msg { color: var(--muted); }
   [hidden] { display: none !important; }
+  .search { margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; align-items: center; }
+  .search label { font-weight: 700; }
+  .search input { font: inherit; font-size: 1rem; padding: 0.55rem 0.75rem; width: min(100%, 26rem); background: var(--surface); color: #fff; border: 1px solid var(--border); border-radius: 0; }
+  .search input:focus-visible { outline: 3px solid var(--focus); border-color: var(--orange); }
+  .num a { color: inherit; } mark { background: #f3d36b; color: #1f3236; padding: 0 0.1em; }
   @media print {
     .layout { display: block; } .side, .head .btn-row, .search, .cover { display: none !important; }
     .cards > li { break-inside: avoid; background: #fff; border-color: #999; }
@@ -63,6 +68,10 @@
   <p class="lead">Browse every deck by specification point. Each question sits next to its answer, which stays covered until you click it, so you can test yourself as you scroll.</p>
   <nav class="fc-modes" id="modes" aria-label="Ways to use the flash cards"></nav>
 
+  <div class="search" role="search">
+    <label for="q">Search all cards</label>
+    <input type="search" id="q" placeholder="e.g. hashing, RAM, Dijkstra" autocomplete="off">
+  </div>
   <div class="layout">
     <nav class="panel side" id="side" aria-label="Decks"><p>Loading decks…</p></nav>
     <section aria-live="polite" aria-labelledby="deck-h">
@@ -88,7 +97,7 @@
 {
   const $ = id => document.getElementById(id);
   const BASE = '../';
-  let decks = [], current = null, order = [], allOpen = false;
+  let decks = [], current = null, order = [], allOpen = false, query = '';
 
   FC.modes($('modes'), 'browse', BASE);
   FC.saveLoad($('save'), () => { if (current) draw(); });
@@ -102,6 +111,7 @@
   }).catch(e => { $('side').textContent = e.message; });
 
   function open(deck) {
+    if (query) { query = ''; $('q').value = ''; }
     current = deck; order = deck.cards.slice(); allOpen = false;
     { const p = FC.progress(); p.deck = deck.id; FC.saveProgress(p); }
     history.replaceState(null, '', '#' + encodeURIComponent(deck.id));
@@ -111,9 +121,10 @@
   }
   function draw() {
     $('toggle').textContent = allOpen ? 'Cover all answers' : 'Show all answers';
+    if (query && !order.length) { $('cards').innerHTML = '<li class="empty-msg">No cards match. Try a shorter or different word.</li>'; return; }
     $('cards').innerHTML = order.map(c => `
       <li>
-        <p class="num">Card ${c.n} of ${current.cards.length} ${FC.box(c) ? `<span class="boxtag b${FC.box(c)}">Box ${FC.box(c)}</span>` : ''}</p>
+        <p class="num">${query ? `<a href="#${FC.esc(c.deck.id)}"><span class="fc-deck-id">${FC.esc(c.deck.id)}</span> ${FC.esc(c.deck.title)}</a> · card ${c.n}` : `Card ${c.n} of ${current.cards.length}`} ${FC.box(c) ? `<span class="boxtag b${FC.box(c)}">Box ${FC.box(c)}</span>` : ''}</p>
         <div class="pair">
           <div><span class="fc-label q">Question</span>${FC.face(c, 'q', BASE)}</div>
           <div><span class="fc-label a">Answer</span><div class="ans ${allOpen ? 'open' : ''}">${FC.face(c, 'a', BASE)}
@@ -127,15 +138,31 @@
     if (b) { open(decks.find(x => x.id === b.dataset.id)); if (innerWidth <= 900) $('deck-h').scrollIntoView(); }
   });
   $('cards').addEventListener('click', e => {
+    const link = e.target.closest('.num a');
+    if (link) { e.preventDefault(); open(decks.find(x => x.id === link.getAttribute('href').slice(1))); $('deck-h').scrollIntoView(); return; }
     const cov = e.target.closest('.cover');
     if (cov) { cov.parentElement.classList.add('open'); return; }
     const ans = e.target.closest('.ans.open');
     if (ans && !allOpen) ans.classList.remove('open');
   });
+  // Search: matches the text version of every card in every deck
+  const norm = s => (s || '').toLowerCase().replace(/\*\*/g, '');
+  let timer;
+  $('q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 200); });
+  function search() {
+    const q = $('q').value.trim().toLowerCase();
+    if (q.length < 2) { if (query) { query = ''; open(current); } return; }
+    query = q; allOpen = false;
+    const words = q.split(/\s+/);
+    order = decks.flatMap(d => d.cards).filter(c => { const t = norm(c.qt + ' ' + c.at + ' ' + c.deck.title); return words.every(w => t.includes(w)); });
+    $('side').querySelectorAll('button').forEach(b => b.setAttribute('aria-current', false));
+    $('deck-h').textContent = `${order.length} card${order.length === 1 ? '' : 's'} match “${$('q').value.trim()}”`;
+    draw();
+  }
   $('toggle').onclick = () => { allOpen = !allOpen; draw(); };
   $('shuffle').onclick = () => { order = FC.shuffle(order); draw(); };
   $('print').onclick = () => { allOpen = true; draw(); try { print(); } catch { } };
-  addEventListener('hashchange', () => { const d = decks.find(x => x.id === decodeURIComponent(location.hash.slice(1))); if (d && d !== current) open(d); });
+  addEventListener('hashchange', () => { const d = decks.find(x => x.id === decodeURIComponent(location.hash.slice(1))); if (d && (d !== current || query)) open(d); });
 }
 </script>
 
