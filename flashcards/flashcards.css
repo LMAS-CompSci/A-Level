@@ -50,6 +50,20 @@ kbd { font-family: var(--mono); font-size: 0.8em; border: 1px solid var(--border
 .fc-picker input { width: 1.1rem; height: 1.1rem; accent-color: var(--orange); flex: none; align-self: center; }
 .fc-deck-id { font-weight: 700; color: var(--teal); min-width: 3.4em; }
 .fc-count { margin-left: auto; font-size: 0.8rem; color: var(--muted); }
+.fc-deck-name { flex: 1 1 auto; min-width: 0; }
+.fc-picker .fc-count { margin-left: 0; }
+
+/* Phones: bigger tap targets, no keyboard hints */
+@media (max-width: 600px) {
+  .panel { padding-inline: 0.75rem; }
+  .fc-picker label { padding: 0.45rem 0; }
+  .fc-topic li label { display: grid; grid-template-columns: 1.1rem 3em minmax(0, 1fr) auto; column-gap: 0.5rem; row-gap: 0.25rem; align-items: center; }
+  .fc-topic ul { padding-left: 0; }
+  .fc-comp { padding-inline: 0.5rem; }
+  .fc-deck-id { min-width: 3em; }
+  .fc-picker .mini { grid-column: 3 / -1; width: auto !important; margin-left: 0; }
+}
+@media (hover: none) { .hint { display: none; } }
 
 .fc-progress { height: 8px; background: var(--slate-3); margin: 0.5rem 0 1rem; }
 .fc-progress > div { height: 100%; background: var(--teal); transition: width 0.3s; }

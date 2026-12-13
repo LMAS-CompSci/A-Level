@@ -73,7 +73,7 @@ const FC = (() => {
             <p class="fc-topic-h"><label><input type="checkbox" data-topic="${t.id}"> <span class="spec-code">${t.id}</span>${esc(t.title)}</label></p>
             <ul>${t.decks.map(d => `
               <li><label><input type="checkbox" value="${esc(d.id)}" ${sel.has(d.id) ? 'checked' : ''}>
-                <span class="fc-deck-id">${esc(d.id)}</span> ${esc(d.title)} <span class="fc-count">${d.cards.length}</span>${extra ? extra(d) : ''}</label></li>`).join('')}
+                <span class="fc-deck-id">${esc(d.id)}</span> <span class="fc-deck-name">${esc(d.title)}</span> <span class="fc-count">${d.cards.length}</span>${extra ? extra(d) : ''}</label></li>`).join('')}
             </ul>
           </div>`).join('')}
       </fieldset>`).join('');
