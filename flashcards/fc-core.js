@@ -5,11 +5,13 @@
 const FC = (() => {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  const byKey = {}; let loadedBase = '';
   async function load(base) {
     const res = await fetch(base + 'decks.json');
     if (!res.ok) throw new Error('Could not load the decks');
     const data = await res.json();
-    data.decks.forEach(d => d.cards.forEach((c, i) => { c.deck = d; c.n = i + 1; c.key = d.id + '#' + (i + 1); }));
+    data.decks.forEach(d => d.cards.forEach((c, i) => { c.deck = d; c.n = i + 1; c.key = d.id + '#' + (i + 1); byKey[c.key] = c; }));
+    loadedBase = base;
     return data.decks;
   }
 
@@ -24,15 +26,49 @@ const FC = (() => {
     return html + (inList ? '</ul>' : '');
   }
 
+  const enlargeBtn = (card, side) => `<button type="button" class="fc-enlarge" data-key="${esc(card.key)}" data-side="${side}" aria-label="Enlarge the ${side === 'q' ? 'question' : 'answer'}" title="Enlarge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+
+  /* ---------- Full-screen viewer ---------- */
+  let viewer;
+  function enlarge(card, side) {
+    if (!viewer) {
+      viewer = document.createElement('dialog');
+      viewer.className = 'fc-viewer';
+      viewer.setAttribute('aria-label', 'Enlarged flash card');
+      viewer.innerHTML = `<div class="fc-v-bar"><span class="fc-v-title"></span><span class="btn-row"><button type="button" class="btn fc-v-zoom" aria-pressed="false">Zoom in</button><button type="button" class="btn primary fc-v-close">Close</button></span></div><div class="fc-v-body"></div>`;
+      document.body.append(viewer);
+      viewer.querySelector('.fc-v-close').onclick = () => viewer.close();
+      viewer.querySelector('.fc-v-zoom').onclick = e => {
+        const on = viewer.classList.toggle('zoomed');
+        e.currentTarget.textContent = on ? 'Zoom out' : 'Zoom in'; e.currentTarget.setAttribute('aria-pressed', on);
+        const b = viewer.querySelector('.fc-v-body'); b.scrollLeft = on ? (b.scrollWidth - b.clientWidth) / 2 : 0; b.scrollTop = on ? (b.scrollHeight - b.clientHeight) / 2 : 0;
+      };
+      viewer.addEventListener('click', e => { if (e.target === viewer || e.target.classList.contains('fc-v-body')) viewer.close(); });
+    }
+    viewer.classList.remove('zoomed');
+    viewer.querySelector('.fc-v-zoom').textContent = 'Zoom in';
+    viewer.querySelector('.fc-v-title').innerHTML = `<span class="fc-label ${side}">${side === 'q' ? 'Question' : 'Answer'}</span> <span class="fc-deck-id">${esc(card.deck.id)}</span> ${esc(card.deck.title)} · card ${card.n}`;
+    viewer.querySelector('.fc-v-body').innerHTML = face(card, side, loadedBase, true);
+    viewer.showModal();
+    viewer.querySelector('.fc-v-close').focus();
+  }
+  // Capture phase, so clicking the button does not also flip or uncover the card underneath
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('.fc-enlarge');
+    if (!b || b.closest('.fc-viewer')) return;
+    e.preventDefault(); e.stopPropagation();
+    const c = byKey[b.dataset.key]; if (c) enlarge(c, b.dataset.side);
+  }, true);
+
   // side is 'q' or 'a'
   function face(card, side, base, eager) {
     if (card.img) {
       const label = `${side === 'q' ? 'Question' : 'Answer'}: ${card.deck.id} card ${card.n}`;
       // Optional sprite sheets: several cards stacked in one image, one card per row.
       const sheet = card.rows ? ` style="height:${card.rows * 100}%;transform:translate(${side === 'a' ? -50 : 0}%,${-card.row / card.rows * 100}%)"` : '';
-      return `<div class="fc-face fc-img ${side}"><img src="${esc(base + card.img)}" alt="${esc(label)}"${sheet} ${eager ? '' : 'loading="lazy"'} decoding="async"></div>`;
+      return `<div class="fc-face fc-img ${side}"><img src="${esc(base + card.img)}" alt="${esc(label)}"${sheet} ${eager ? '' : 'loading="lazy"'} decoding="async">${enlargeBtn(card, side)}</div>`;
     }
-    return `<div class="fc-face fc-text ${side}"><div>${text(side === 'q' ? card.q : card.a)}</div></div>`;
+    return `<div class="fc-face fc-text ${side}"><div>${text(side === 'q' ? card.q : card.a)}</div>${enlargeBtn(card, side)}</div>`;
   }
 
   function shuffle(a) {
@@ -225,5 +261,5 @@ const FC = (() => {
     el.innerHTML = `<ul>${MODES.map(([id, name, desc]) => `<li><a href="${base}${id}/index.html"${id === current ? ' aria-current="page"' : ''}><strong>${name}</strong><span>${desc}</span></a></li>`).join('')}</ul>`;
   }
 
-  return { esc, load, face, shuffle, store, groups, picker, COMPONENTS, progress, saveProgress, box, record, setDecks, exportCode, readCode, summary, saveLoad, modes };
+  return { esc, load, face, enlarge, shuffle, store, groups, picker, COMPONENTS, progress, saveProgress, box, record, setDecks, exportCode, readCode, summary, saveLoad, modes };
 })();

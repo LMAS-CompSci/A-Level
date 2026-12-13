@@ -186,7 +186,7 @@
     if (flipped && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { e.preventDefault(); rate(dx > 0); }
   });
   document.addEventListener('keydown', e => {
-    if ($('study').hidden || e.target.tagName === 'SELECT') return;
+    if ($('study').hidden || e.target.tagName === 'SELECT' || document.querySelector('.fc-viewer[open]')) return;
     if (e.key === ' ' || (e.key === 'Enter' && e.target === $('flip'))) { e.preventDefault(); flip(); }
     else if (e.key === 'ArrowRight') rate(true);
     else if (e.key === 'ArrowLeft') rate(false);

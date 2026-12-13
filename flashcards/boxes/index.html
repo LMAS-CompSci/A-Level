@@ -165,7 +165,7 @@
   $('reset-no').onclick = () => { $('confirm').hidden = true; };
   $('reset-yes').onclick = () => { const p = FC.progress(); p.boxes = {}; FC.saveProgress(p); sl.refresh(); $('confirm').hidden = true; drawSetup(); };
   document.addEventListener('keydown', e => {
-    if ($('study').hidden || e.target.tagName === 'SELECT') return;
+    if ($('study').hidden || e.target.tagName === 'SELECT' || document.querySelector('.fc-viewer[open]')) return;
     if (e.key === ' ' && !shown) { e.preventDefault(); reveal(); }
     else if (e.key === 'ArrowRight') rate(true);
     else if (e.key === 'ArrowLeft') rate(false);
