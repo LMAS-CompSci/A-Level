@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bubble sort | A-Level Computer Science</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../animation.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../index.html">A-Level Computer Science<span>OCR H446 student resources</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../component-01/index.html">Component 01</a></li>
+      <li><a href="../../component-02/index.html">Component 02</a></li>
+      <li><a href="../../programming-project/index.html">Programming project</a></li>
+      <li><a href="../../animations/index.html" aria-current="page">Animations</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap c02">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../animations/index.html">Animations</a></li><li aria-current="page">Bubble sort</li></ol></nav>
+
+  <h1><span class="spec-code">2.3.1</span> Bubble sort</h1>
+  <p class="lead">Bubble sort works through a list comparing each pair of neighbouring items and swapping them if they are in the wrong order. After each pass, the largest remaining item has "bubbled" to its final place at the end.</p>
+
+  <div class="anim-layout">
+    <section class="panel" aria-labelledby="vis-h">
+      <h2 id="vis-h">Animation</h2>
+
+      <div class="controls" role="group" aria-label="Animation controls">
+        <button type="button" class="btn primary" id="play">Play</button>
+        <button type="button" class="btn" id="back" aria-label="Step back">◀ Step</button>
+        <button type="button" class="btn" id="forward" aria-label="Step forward">Step ▶</button>
+        <button type="button" class="btn" id="reset">Reset</button>
+        <label class="speed" for="speed">Speed
+          <input type="range" id="speed" min="1" max="5" step="1" value="3" aria-valuetext="Medium">
+        </label>
+      </div>
+
+      <div class="stage" id="stage" role="img" aria-label="Bar chart of the list being sorted"></div>
+
+      <ul class="legend" aria-label="Key">
+        <li><span class="swatch unsorted"></span> Not yet sorted</li>
+        <li><span class="swatch compare"></span> Being compared</li>
+        <li><span class="swatch swap"></span> Being swapped</li>
+        <li><span class="swatch sorted"></span> In final place ✓</li>
+      </ul>
+
+      <form class="custom-input no-print" id="custom-form">
+        <div>
+          <label for="custom">Your own list (2 to 12 whole numbers from 1 to 99, separated by commas)</label>
+          <input type="text" id="custom" inputmode="numeric" autocomplete="off" placeholder="e.g. 5, 1, 4, 2, 8" aria-describedby="custom-error">
+        </div>
+        <button type="submit" class="btn">Use my list</button>
+        <button type="button" class="btn" id="random">Random list</button>
+        <p class="input-error" id="custom-error" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="code-h">
+      <h2 id="code-h">What is happening?</h2>
+      <p class="status" id="status" aria-live="polite"></p>
+      <dl class="stats">
+        <div><dt>Pass</dt><dd id="stat-pass">0</dd></div>
+        <div><dt>Comparisons</dt><dd id="stat-comp">0</dd></div>
+        <div><dt>Swaps</dt><dd id="stat-swap">0</dd></div>
+        <div><dt>Step</dt><dd id="stat-step">0</dd></div>
+      </dl>
+      <h2>OCR-style pseudocode</h2>
+      <ol class="code" id="code" aria-label="Bubble sort pseudocode. The current line is highlighted."></ol>
+      <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward, <kbd>R</kbd> reset.</p>
+    </section>
+  </div>
+
+  <section class="subtopic" aria-labelledby="think-h">
+    <h2 id="think-h">Think about it</h2>
+    <ol>
+      <li>Why can we reduce <code>n</code> by one after every pass?</li>
+      <li>What is the purpose of the <code>swapped</code> flag? Try the list <code>1, 2, 3, 4, 5</code>. How many passes does it take?</li>
+      <li>Try <code>9, 8, 7, 6, 5, 4, 3, 2, 1</code>. Count the comparisons. How does this link to the worst-case time complexity of O(n²)?</li>
+      <li>Bubble sort only ever uses one extra variable (<code>temp</code>). What does this tell you about its space complexity?</li>
+    </ol>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Resources to support the OCR A-level Computer Science specification (H446). Always check the
+    <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
+  </div>
+</footer>
+<script src="bubble-sort.js"></script>
+</body>
+</html>

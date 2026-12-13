@@ -1,0 +1,50 @@
+# A-Level Computer Science resources
+
+A simple website of revision resources and interactive animations for students taking
+OCR A-level Computer Science (H446). It is plain HTML, CSS and JavaScript with no build step,
+so it works directly on GitHub Pages.
+
+## How the site is organised
+
+| Folder | What is in it |
+| --- | --- |
+| `index.html` | Home page |
+| `component-01/` | Computer systems (spec section 1.1 to 1.5), one page per topic |
+| `component-02/` | Algorithms and programming (spec section 2.1 to 2.3), one page per topic |
+| `programming-project/` | Component 03/04 NEA guidance |
+| `animations/` | Interactive animations, one folder each (for example `animations/bubble-sort/`) |
+| `files/` | Downloadable resources, one subfolder per spec point |
+| `assets/css/style.css` | Shared styles for every page |
+
+## Adding a resource
+
+1. Upload the file to `files/<spec point>/`, for example `files/1.4.1/twos-complement.pdf`.
+   You can do this on GitHub with **Add file → Upload files**.
+2. Open the matching topic page, for example `component-01/1-4-data-types-structures.html`,
+   and click the pencil icon to edit it.
+3. Find the section for that spec point. In its "Resources" list, replace the
+   `Resources coming soon.` line with a link such as:
+
+   ```html
+   <li><span class="tag">PDF</span><a href="../files/1.4.1/twos-complement.pdf">Two's complement worksheet</a></li>
+   ```
+
+4. Commit the change. GitHub Pages updates within a minute or two.
+
+## Adding an animation
+
+Copy the `animations/bubble-sort/` folder, rename it, and change the HTML and JavaScript.
+Then add a card for it in `animations/index.html` and a link in the matching topic page.
+Each animation works out every step in advance, so the step back button is always exact.
+
+## Turning on GitHub Pages
+
+In the repository go to **Settings → Pages**. Under "Build and deployment" choose
+**Deploy from a branch**, pick the `main` branch and the `/ (root)` folder, then save.
+The site appears at the address GitHub shows at the top of that page.
+
+## Accessibility
+
+Pages use semantic headings, a skip link, visible keyboard focus, and support for dark mode
+and reduced motion. Animation colours are always paired with a text label or symbol, and the
+current step is announced to screen readers. Pages print on A4.
