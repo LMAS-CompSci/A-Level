@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" role="img" aria-labelledby="t">
+  <title id="t">Computer Science Department</title>
+  <rect x="3" y="3" width="58" height="58" rx="12" fill="#273a3e" stroke="#35c2b0" stroke-width="4"/>
+  <polyline points="17,20 29,32 17,44" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="33" y="39.5" width="15" height="5.5" rx="1" fill="#d96019"/>
+  <circle cx="51" cy="13" r="2.6" fill="#35c2b0"/>
+  <text x="76" y="29" font-family="Montserrat, Verdana, Arial, sans-serif" font-size="21" font-weight="700" fill="#ffffff">Computer Science</text>
+  <text x="76" y="51" font-family="Montserrat, Verdana, Arial, sans-serif" font-size="14" font-weight="500" letter-spacing="2.5" fill="#35c2b0">DEPARTMENT</text>
+</svg>
