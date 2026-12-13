@@ -13,6 +13,7 @@ so it works directly on GitHub Pages.
 | `component-02/` | Algorithms and programming (spec section 2.1 to 2.3), one page per topic |
 | `animations/` | Interactive animations, one folder each (for example `animations/bubble-sort/`). Students reach them from the topic pages, not from the menu. |
 | `files/` | Downloadable resources, one subfolder per spec point |
+| `flashcards/` | Interactive flash cards (flip and test, browse decks, revision boxes). Card images are in `flashcards/cards/`, listed in `flashcards/decks.json`. See `flashcards/README.md`. |
 | `assets/css/style.css` | Shared styles for every page |
 
 ## Adding a resource
