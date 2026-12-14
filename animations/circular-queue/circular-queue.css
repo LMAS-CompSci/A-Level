@@ -154,3 +154,9 @@
   .calc { color: #000; }
   .ms li.got i { color: #fff; }
 }
+
+/* Narrow phones: keep the front/rear labels inside their column */
+@media (max-width: 480px) {
+  .mk { font-size: 0.75rem; }
+  .mk span { padding: 3px 4px; }
+}
