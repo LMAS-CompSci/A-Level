@@ -1,0 +1,156 @@
+/* Circular queue animation (1.4.2). Builds on ../animation.css */
+.cq {
+  --cq-fill: var(--blue);
+  --cq-onfill: var(--slate);
+  --cq-empty: var(--slate-dark);
+  --cq-hot: #ffd166;
+  --cq-front: var(--teal);
+  --cq-rear: var(--orange-btn);
+  --cq-wrap: var(--orange-text);
+}
+
+.anim-layout.cq { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+@media (max-width: 860px) { .anim-layout.cq { grid-template-columns: minmax(0, 1fr); } }
+
+/* Exam question */
+.exam-q { margin-top: 1rem; }
+.exam-q p { max-width: 75ch; }
+.exam-q .parts { list-style: none; padding: 0; margin: 0.75rem 0; }
+.exam-q .parts li { display: flex; gap: 0.75rem; padding: 0.5rem 0; border-top: 1px dashed var(--border); max-width: 75ch; }
+.exam-q .part { font-weight: 700; color: var(--blue-text); flex: none; }
+.exam-q .marks { font-weight: 700; white-space: nowrap; }
+.exam-q .source { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.6rem; }
+.exam-q .tip { border-left: 4px solid var(--teal); padding: 0.4rem 0.8rem; background: var(--slate); margin: 0.6rem 0 0; }
+
+/* Operation chips */
+.ops { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
+.op {
+  font: inherit; font-size: 0.85rem; font-family: var(--mono);
+  padding: 0.25rem 0.65rem; min-height: 32px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: none; color: var(--muted); cursor: pointer;
+}
+.op.done { color: var(--text); }
+.op.cur { border-color: var(--teal); background: var(--brand-tint); color: #fff; font-weight: 700; }
+.op:hover { border-color: var(--teal); }
+
+/* View switch */
+.view { display: flex; width: max-content; max-width: 100%; margin: 0 auto 1rem; border: 1px solid var(--teal); }
+.view button {
+  font: inherit; font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.02em;
+  min-height: 44px; padding: 0 1rem; border: 0; background: transparent; color: var(--text); cursor: pointer;
+}
+.view button + button { border-left: 1px solid var(--teal); }
+.view button[aria-pressed="true"] { background: var(--teal); color: var(--slate); }
+
+/* Dial */
+.dial { width: 100%; max-width: 420px; aspect-ratio: 1; margin: 0 auto; display: block; }
+.dial text { font-family: var(--font); }
+.dial .seg { fill: var(--cq-empty); stroke: var(--surface); stroke-width: 2; transition: fill 0.35s; }
+.dial .seg.on { fill: var(--cq-fill); }
+.dial .seg.hot { stroke: var(--cq-hot); stroke-width: 5; }
+.dial .val { fill: var(--cq-onfill); font-size: 28px; font-weight: 700; }
+.dial .ix { fill: var(--muted); font-size: 15px; font-family: var(--mono); }
+.dial .ring { fill: none; stroke: var(--border); stroke-dasharray: 2 6; }
+.dial .hub { fill: var(--text); }
+.dial .wrapnote { fill: var(--cq-wrap); font-size: 15px; font-weight: 700; transition: opacity 0.3s; }
+.hand { transition: transform 0.7s cubic-bezier(.5,.1,.3,1.2); transform-box: view-box; transform-origin: 200px 200px; }
+.tag { transition: transform 0.7s cubic-bezier(.5,.1,.3,1.2); transform-box: fill-box; transform-origin: center; }
+#hF line { stroke: var(--cq-front); } #hF circle { fill: var(--cq-front); } #hF text { fill: var(--slate); }
+#hR line { stroke: var(--cq-rear); }  #hR circle { fill: var(--cq-rear); }  #hR text { fill: #fff; }
+.popin { animation: cq-pop 0.5s ease-out; transform-box: fill-box; transform-origin: center; }
+@keyframes cq-pop { 0% { transform: scale(.3); opacity: 0; } 70% { transform: scale(1.15); } 100% { transform: scale(1); opacity: 1; } }
+
+/* Array strip */
+.strip { position: relative; padding-top: 34px; max-width: 560px; margin: 0.5rem auto 0; }
+.cells { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border: 2px solid var(--border); }
+.cell {
+  height: 58px; display: grid; place-items: center; font-weight: 700; font-size: 1.5rem;
+  border-left: 1px solid var(--border); background: var(--cq-empty); transition: background-color 0.3s;
+}
+.cell:first-child { border-left: 0; }
+.cell.on { background: var(--cq-fill); color: var(--cq-onfill); }
+.cell.hot { outline: 4px solid var(--cq-hot); outline-offset: -4px; }
+.cq-idx { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); text-align: center; color: var(--muted); font-family: var(--mono); font-size: 0.85rem; padding-top: 4px; }
+.mk { position: absolute; top: -2px; width: calc(100% / 6); text-align: center; transition: left 0.6s cubic-bezier(.5,.1,.3,1.2); font-weight: 700; font-size: 0.85rem; line-height: 1; }
+.mk span { display: inline-block; padding: 4px 7px; }
+.mk.f span { background: var(--cq-front); color: var(--slate); }
+.mk.r span { background: var(--cq-rear); color: #fff; }
+.mk.both.f { transform: translateX(-24%); } .mk.both.r { transform: translateX(24%); }
+.cap { text-align: center; color: var(--muted); font-size: 0.9rem; margin: 0.6rem 0 0.9rem; }
+
+.v-straight .dial { display: none; }
+.v-straight .strip { max-width: 680px; margin-top: 1.5rem; padding-top: 40px; }
+.v-straight .cell { height: 96px; font-size: 2.2rem; }
+.v-straight .cq-idx, .v-straight .mk { font-size: 1rem; }
+.v-clock .wrapA { display: none; }
+
+/* MOD wrap arrow under the strip */
+.wrapA { position: relative; height: 58px; margin-top: 4px; opacity: 0; transition: opacity 0.3s; }
+.wrapA.on { opacity: 1; }
+.wrapA .u { position: absolute; left: calc(100% / 12); right: calc(100% / 12); top: 0; height: 22px; border: 3px solid var(--cq-wrap); border-top: 0; border-radius: 0 0 14px 14px; }
+.wrapA .u::before { content: ""; position: absolute; left: -9px; top: -4px; border: 7.5px solid transparent; border-bottom: 11px solid var(--cq-wrap); border-top: 0; }
+.wrapA p { position: absolute; left: 0; right: 0; top: 26px; margin: 0; text-align: center; color: var(--cq-wrap); font-weight: 700; font-size: 0.95rem; }
+
+/* Key */
+.swatch.cq-fill { background: var(--cq-fill); }
+.swatch.cq-empty { background: var(--cq-empty); border-color: var(--border); }
+.swatch.cq-hot { background: var(--cq-empty); border: 3px solid var(--cq-hot); }
+.swatch.cq-front { background: var(--cq-front); }
+.swatch.cq-rear { background: var(--cq-rear); }
+
+/* Trace panel */
+.calc { font-family: var(--mono); font-weight: 700; color: var(--cq-hot); min-height: 1.5em; overflow-wrap: anywhere; margin: 0 0 0.6rem; }
+.calc.bad { animation: cq-shake 0.4s; color: #ff9b8f; }
+@keyframes cq-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.cq .status { min-height: 5.2em; }
+.stats .chg dd { color: var(--orange-text); }
+
+/* Mark scheme */
+.ms { margin-top: 1rem; }
+.ms ul { list-style: none; margin: 0; padding: 0; }
+.ms li { display: flex; gap: 0.6rem; align-items: baseline; padding: 0.35rem 0; border-bottom: 1px dashed var(--border); color: var(--muted); transition: color 0.3s; max-width: none; }
+.ms li:last-child { border-bottom: 0; }
+.ms li i {
+  font-style: normal; flex: none; width: 22px; height: 22px; border: 2px solid var(--border); border-radius: 50%;
+  display: inline-grid; place-items: center; font-size: 0.8rem; font-weight: 700; transform: translateY(4px);
+}
+.ms li.got { color: var(--text); }
+.ms li.got i { background: var(--teal); border-color: var(--teal); color: var(--slate); }
+.ms li.now { font-weight: 700; }
+.tally { font-size: 0.9rem; color: var(--muted); margin: 0.5rem 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cq *, .cq *::before, .cq *::after { animation: none !important; transition: none !important; }
+}
+
+/* A4 print: a snapshot of the current step, both views */
+@media print {
+  .anim-layout.cq { display: block; break-before: page; }
+  .cq .panel + .panel { margin-top: 5mm; }
+  .cq {
+    --cq-fill: #cfe3f2; --cq-onfill: #000; --cq-empty: #fff; --cq-hot: #000;
+    --cq-front: #0b6e62; --cq-rear: #9a4209; --cq-wrap: #9a4209;
+    --surface: #fff; --border: #999; --text: #000; --muted: #333; --slate: #fff;
+  }
+  .cq .panel, .exam-q { background: #fff; border-color: #999; }
+  .exam-q { break-inside: avoid; margin-bottom: 5mm; }
+  .exam-q .tip { background: #fff; border-left-color: #000; }
+  .exam-q .part { color: #000; }
+  .cq .ms, .cq .code, .cq .strip { break-inside: avoid; }
+  .cq .legend { justify-content: center; }
+  .cq .controls, .cq .view { display: none !important; }
+  .dial, .v-straight .dial { display: block; max-width: 55mm; }
+  .strip, .v-straight .strip { max-width: 130mm; padding-top: 34px; }
+  .wrapA { display: none; }
+  .v-straight .cell { height: 14mm; font-size: 16pt; }
+  .v-straight .strip { margin-top: 4mm; }
+  .cq .cell, .dial .seg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .mk span, .swatch, .ms li.got i, .dial .tag circle { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .mk.f span, #hF text { color: #fff; fill: #fff; }
+  .cq .status { background: #fff; color: #000; }
+  .cq .code { background: #fff; }
+  .cq .code li.active { background: #eee; color: #000; border-left-color: #000; font-weight: 700; }
+  .calc { color: #000; }
+  .ms li.got i { color: #fff; }
+}

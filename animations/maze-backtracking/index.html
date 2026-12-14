@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recursive backtracking: solving a maze | A-Level Computer Science resources</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../standalone.css">
+<link rel="stylesheet" href="maze-backtracking.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../index.html"><img src="../../assets/img/cs-logo.svg" alt="" width="46" height="46"><span class="site-name">Computer Science<span>A-Level resources · OCR H446</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../component-01/index.html">Component 01</a></li>
+      <li><a href="../../component-02/index.html">Component 02</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap c02">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-2-problem-solving-programming.html">2.2 Problem solving and programming</a></li><li aria-current="page">Maze backtracking</li></ol></nav>
+
+  <h1><span class="spec-code">2.2.2</span> Recursive backtracking: solving a maze</h1>
+  <p class="lead">Step through <code>solve(0,0)</code> one line at a time. Watch the call stack grow as the path extends, and shrink as the algorithm backtracks.</p>
+
+  <div class="am am-maze">
+  <div class="bar no-print">
+    <button id="reset" title="Back to the start (Home)">Reset</button>
+    <button id="back" title="Previous step (left arrow)">◀ Back</button>
+    <button id="step" title="Next step (right arrow)">Step ▶</button>
+    <button id="play" class="primary" title="Play or pause (space)">Play</button>
+    <label>Speed <select id="speed"><option value="1500">Slow</option><option value="800" selected>Normal</option><option value="350">Fast</option><option value="100">Very fast</option></select></label>
+    <div class="scrub"><input type="range" id="scrub" min="0" value="0" aria-label="Jump to step"><span id="count"></span></div>
+  </div>
+  <div class="panel now" aria-live="polite"><span id="ph"></span><p id="msg"></p></div>
+
+  <div class="g3">
+    <section class="panel mz" id="mzp">
+      <h2>Maze</h2>
+      <div class="maze" id="maze"></div>
+      <div class="legend">
+        <span><i style="border:1.5px solid var(--line)"></i>open</span>
+        <span><i style="background:var(--wall)"></i># wall</span>
+        <span><i style="background:var(--accs);border:1.5px solid var(--acc)"></i>P path</span>
+        <span><i style="background:var(--xbg)"></i>X dead end</span>
+        <span><i style="border:2.5px solid var(--acc)"></i>E exit</span>
+        <span><i style="outline:3px solid var(--probe);outline-offset:-3px"></i>being checked</span>
+      </div>
+      <div class="opts no-print">
+        <select id="order" aria-label="Exploration order">
+          <option value="DRUL">Order: down, right, up, left</option>
+          <option value="RDUL">Order: right, down, up, left</option>
+          <option value="ULDR">Order: up, left, down, right</option>
+        </select>
+        <button id="edit">Edit maze</button>
+        <button id="orig">Original</button>
+      </div>
+      <p id="hint"></p>
+    </section>
+
+
+    <section class="panel sk">
+      <h2>Call stack</h2>
+      <div id="stack"></div>
+      <h2>Output</h2>
+      <pre id="out"></pre>
+      <div class="stats">
+        <div><strong id="sCalls">0</strong>calls made</div>
+        <div><strong id="sDepth">0</strong>stack depth now</div>
+        <div><strong id="sMax">0</strong>max depth</div>
+        <div><strong id="sBt">0</strong>backtracks</div>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel tsec">
+    <h2>Trace table</h2>
+    <p class="tnote" id="tcount"></p>
+    <div class="tw" id="trace"></div>
+  </section>
+
+  <section class="panel cd"><h2>Code</h2><div class="code" id="codebox"><div class="in" id="code"></div></div></section>
+
+  <div class="notes">
+    <section class="panel"><h2>What to point out</h2><ul>
+      <li><strong>Base cases come first.</strong> Off the grid, blocked or already tried, and the exit. Every chain of calls must end at one of them.</li>
+      <li><strong>Choose, explore, backtrack.</strong> Mark the cell, recurse, and undo the mark if nothing works. This is the shape of every backtracking algorithm.</li>
+      <li><strong>The call stack is the path.</strong> Each P cell has a paused frame waiting on the stack. When a frame fails and is popped, its cell becomes X.</li>
+      <li><strong>OR short-circuits.</strong> As soon as one call returns true, the remaining calls on the explore line never run.</li>
+      <li><strong>Marking P before exploring</strong> stops the algorithm bouncing between two cells forever.</li>
+    </ul></section>
+    <section class="panel"><h2>Questions for the class</h2><ol>
+      <li>Before pressing Play, predict which cells end as P and which as X.</li>
+      <li>In the original maze, why is <code>solve(2,2)</code> never called?</li>
+      <li>What happens if the CHOOSE line is removed? Why would the program eventually crash?</li>
+      <li>If BACKTRACK set the cell back to <code>" "</code> instead of <code>"X"</code>, would it still work? What would change?</li>
+      <li>Change the exploration order. Does the route change? Is the route found always the shortest?</li>
+      <li>What is the maximum stack depth here, and what limits it in a much larger maze?</li>
+    </ol></section>
+  </div>
+  </div>
+
+  <p class="no-print"><a href="../../component-02/2-2-problem-solving-programming.html#s2-2-2">Back to 2.2.2 Computational methods</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/cs-logo-full.svg" alt="Computer Science Department" width="188" height="40">
+    <p>Resources to support the OCR A-level Computer Science specification (H446). Always check the
+    <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
+  </div>
+</footer>
+<script src="maze-backtracking.js"></script>
+</body>
+</html>

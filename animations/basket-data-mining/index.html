@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mining the basket data | A-Level Computer Science resources</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../standalone.css">
+<link rel="stylesheet" href="basket-data-mining.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../index.html"><img src="../../assets/img/cs-logo.svg" alt="" width="46" height="46"><span class="site-name">Computer Science<span>A-Level resources · OCR H446</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../component-01/index.html">Component 01</a></li>
+      <li><a href="../../component-02/index.html">Component 02</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap c02">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-2-problem-solving-programming.html">2.2 Problem solving and programming</a></li><li aria-current="page">Mining the basket data</li></ol></nav>
+
+  <h1><span class="spec-code">2.2.2</span> Mining the basket data, one decision at a time</h1>
+  <p class="lead">The program counts which items appear together, then turns the counts into rules.</p>
+
+  <div class="am am-basket">
+  <div class="intro"><p>Pick a rule, predict the counts, then step through the code. Press ✎ beside any basket to change what is in it, or add your own baskets. Each <code>if</code> asks a yes/no question about one basket. Watch the table light up as it answers.</p>
+  <div class="mod" id="mod">You have changed the basket data. The tracer, rule finder and Q3 now use your data. Q1 is still marked against the page 7 data. <button id="rst2" style="margin-left:6px">Back to page 7 data</button></div></div>
+<section class="panel" id="tracer">
+  <h2>Trace the code</h2>
+  <div class="ctrl">
+    <label for="f1">Rule:</label>
+    <select id="f1" aria-label="First item"></select><span class="arrow" aria-hidden="true">→</span>
+    <select id="f2" aria-label="Second item"></select>
+    <button class="primary" id="step">Step ▸</button>
+    <button id="run">Run</button>
+    <button id="end">Jump to end</button>
+    <button id="reset">Reset</button>
+    <span class="sp"><label for="spd">Speed</label><input type="range" id="spd" min="1" max="10" value="5"></span>
+  </div>
+  <div class="pred">
+    <span><b>Predict first.</b> Before you run it, how many baskets…</span>
+    <label>contain <span class="pf">Jam</span>? <input type="text" inputmode="numeric" id="p1" aria-label="Predicted baskets with first item"></label>
+    <label>contain both? <input type="text" inputmode="numeric" id="p2" aria-label="Predicted baskets with both items"></label>
+  </div>
+  <div class="trace">
+    <div>
+      <table class="bk"><thead><tr><th>Basket</th><th>Items</th><th><span style="position:absolute;left:-9999px">Edit</span></th></tr></thead><tbody id="bk"></tbody></table>
+      <button id="addb">+ Add a basket</button>
+      <div class="key"><span><i style="background:var(--blue)"></i>has <span class="pf">Jam</span></span><span><i style="background:var(--peach)"></i>has both</span><span><i></i><s>neither</s> skipped</span></div>
+    </div>
+    <div class="code">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="t-ocr" aria-selected="true">OCR pseudocode</button>
+        <button role="tab" id="t-py" aria-selected="false">Python</button>
+      </div>
+      <div class="lines"><ol id="code"></ol></div>
+      <details class="helper"><summary id="hsum">How does contains() work?</summary><pre id="help"></pre></details>
+    </div>
+    <div class="state">
+      <div class="dec" id="dec" aria-live="polite"></div>
+      <div class="vars">
+        <div class="var" id="v0"><span>i</span><b id="vi">–</b></div>
+        <div class="var" id="v1"><span id="n1">countFirst</span><b id="vf">–</b></div>
+        <div class="var" id="v2"><span id="n2">countBoth</span><b id="vb">–</b></div>
+      </div>
+      <h3>Decision log</h3>
+      <ul class="log" id="log"></ul>
+      <p class="prog" id="prog"></p>
+    </div>
+  </div>
+  <div class="res">
+    <div class="rc"><h3>Support: how common is the pair across all baskets?</h3><div class="big" id="rs">?</div><p id="rsw">Shown when the program reaches the support line.</p></div>
+    <div class="rc"><h3>Confidence: if a customer buys the first item, how likely is the second?</h3><div class="big" id="rcf">?</div><p id="rcw">Shown when the program reaches the confidence line.</p></div>
+  </div>
+  <div class="verdict" id="verdict"></div>
+</section>
+
+<section class="panel act" id="q1">
+  <h2>Q1. Complete the table for each rule</h2>
+  <p>Fill in the counts first, then support and confidence. Percentages, decimals or fractions are all accepted (for example 30%, 0.3 or 3/10). Stuck? Press <b>Trace</b> to load that rule into the code above.</p>
+  <table class="q1"><thead><tr><th>Rule</th><th>Baskets with first item</th><th>Baskets with both</th><th>Support</th><th>Confidence</th></tr></thead><tbody id="q1b"></tbody></table>
+  <div class="row"><button class="primary" id="chk">Check my answers</button><button id="show">Show answers</button><span class="score" id="score" aria-live="polite"></span></div>
+</section>
+
+<section class="panel act" id="q2">
+  <h2>Q2. Which rule is strongest? How could the supermarket use it?</h2>
+  <p>A program would not stop at three rules. It would test every pair, then <b>decide</b> which rules are worth acting on using a minimum support and a minimum confidence. Move the thresholds and see which rules survive.</p>
+  <div class="finder" id="finder">
+    <div class="thr">
+      <label for="ms">Minimum support <input type="range" id="ms" min="0" max="50" step="5" value="20"><output id="mso">20%</output></label>
+      <label for="mc">Minimum confidence <input type="range" id="mc" min="0" max="100" step="5" value="60"><output id="mco">60%</output></label>
+      <label><input type="checkbox" id="lf" style="width:20px;height:20px"> Show lift (stretch)</label>
+    </div>
+    <div class="scroll"><table class="rules"><thead><tr><th>Rule</th><th class="n">Support</th><th class="bcol"></th><th class="n">Confidence</th><th class="bcol"></th><th class="n lift">Lift</th><th>Decision</th><th></th></tr></thead><tbody id="rb"></tbody></table></div>
+    <p class="hint" id="rsum"></p>
+  </div>
+  <textarea id="q2a" aria-label="Your answer to Q2" placeholder="Your answer: the strongest rule is… because… The supermarket could…"></textarea>
+  <details class="ans"><summary>Model answer</summary>
+    <ul>
+      <li><b>Jam → Bread</b> is the strongest of the three rules in Q1. It has the highest confidence (3 ÷ 4 = 75%) and the highest support (3 ÷ 10 = 30%).</li>
+      <li>It is also slightly stronger than the slide's Bread → Butter (71%).</li>
+      <li>Uses: put jam next to the bread aisle, offer a bread and jam meal deal, or show bread as a "you might also like" suggestion when jam goes in an online basket.</li>
+      <li><b>Stretch (lift):</b> 70% of all baskets contain bread anyway, so Jam → Bread has a lift of only 0.75 ÷ 0.70 ≈ 1.07. Jam barely changes the chance of buying bread. A high confidence can just mean the second item is popular.</li>
+    </ul>
+  </details>
+</section>
+
+<section class="panel act" id="q3">
+  <h2>Q3. Why are 10 baskets not enough to base business decisions on?</h2>
+  <p>Test it. Add a few new baskets here, or edit and delete baskets in the tracer table, and watch how far the rules move. Everything on this page recalculates.</p>
+  <div class="build">
+    <h3>Add a basket</h3>
+    <div class="chips" id="chips"></div>
+    <div class="row" style="margin-top:4px"><button class="primary" id="add">Add basket</button><button id="addjm">Quick add: Jam, Milk</button><button id="rst">Back to page 7 data</button></div>
+    
+    <div class="scroll"><table class="cmp"><thead><tr><th>Rule</th><th>Confidence (page 7)</th><th>Confidence (now)</th><th>Support (now)</th></tr></thead><tbody id="cmp"></tbody></table></div>
+    <p class="hint" id="cmpn"></p>
+  </div>
+  <textarea id="q3a" aria-label="Your answer to Q3" placeholder="Your answer: 10 baskets are not enough because…"></textarea>
+  <details class="ans"><summary>Model answer</summary>
+    <ul>
+      <li>The sample is too small to be representative of all customers. One extra basket can swing a rule a long way: one "Jam, Milk" basket drops Jam → Bread from 75% to 60%.</li>
+      <li>Some rules rest on only two or three baskets, so the pattern could easily be coincidence.</li>
+      <li>Ten baskets may all come from one day, time or type of shopper. Patterns change with season, promotions and location.</li>
+      <li>Decisions such as moving stock or running offers cost money. They need thousands or millions of transactions, which is why data mining is run by programs on large data sets.</li>
+    </ul>
+  </details>
+</section>
+
+<section class="panel ext" id="ext">
+  <h2>Possible extension: count baskets containing both of two items</h2>
+  <ol>
+    <li>Write a function <code>countBoth(baskets, a, b)</code> that returns how many baskets contain both items. Try it before you open the solutions.</li>
+    <li>Use it to calculate the support of Jam → Bread.</li>
+    <li>Challenge: loop over every pair of items and print only the rules with confidence of at least 60%. This is what the rule finder in Q2 is doing.</li>
+  </ol>
+  <details class="ans"><summary>Show solutions</summary>
+  <div class="cols">
+    <div><div class="hd"><h3>OCR pseudocode</h3><button data-copy="x-ocr">Copy</button></div>
+<pre id="x-ocr">function countBoth(baskets, a, b)
+    count = 0
+    for i = 0 to baskets.length - 1
+        if contains(baskets[i], a) AND contains(baskets[i], b) then
+            count = count + 1
+        endif
+    next i
+    return count
+endfunction
+
+support = countBoth(baskets, "Jam", "Bread") / baskets.length
+print(support)</pre></div>
+    <div><div class="hd"><h3>Python</h3><button data-copy="x-py">Copy</button></div>
+<pre id="x-py">baskets = [["Bread", "Butter", "Milk"], ["Bread", "Butter"],
+           ["Milk", "Eggs"], ["Bread", "Jam", "Butter"],
+           ["Bread", "Milk"], ["Butter", "Eggs"],
+           ["Bread", "Butter", "Eggs"], ["Milk", "Jam"],
+           ["Bread", "Jam"], ["Bread", "Butter", "Jam"]]
+
+def count_both(baskets, a, b):
+    count = 0
+    for basket in baskets:
+        if a in basket and b in basket:
+            count += 1
+    return count
+
+support = count_both(baskets, "Jam", "Bread") / len(baskets)
+print(f"Support: {support:.0%}")   # Support: 30%</pre></div>
+  </div></details>
+</section>
+
+<section class="panel tn">
+  <details><summary>Teacher notes</summary>
+    <ul>
+      <li><b>Specification link:</b> H446 2.2.2 Computational methods (data mining). The code also revisits iteration, selection, nested <code>if</code>s, linear search (<code>contains</code>) and dry-running with a trace table.</li>
+      <li><b>Sequence:</b> predict, run, then investigate. Ask students to commit to the counts before tracing, then discuss any mismatch.</li>
+      <li><b>Misconception 1:</b> dividing confidence by all 10 baskets. That gives support. The checker flags this when it spots it.</li>
+      <li><b>Misconception 2:</b> assuming A → B equals B → A. Compare Jam → Bread (75%) with Bread → Jam (3 ÷ 7 ≈ 43%) in the rule finder.</li>
+      <li><b>Exam angle:</b> the nested <code>if</code> means the second check only runs for baskets with the first item. Ask why this is more efficient than testing both every time. Then ask what happens if no basket contains the first item: <code>countFirst</code> is 0 and the confidence line divides by zero. Choose an item no basket contains (after adding data) to show it.</li>
+      <li><b>Stretch:</b> lift = confidence ÷ (proportion of baskets with the second item). A lift near 1 means the first item tells you little.</li>
+    </ul>
+  </details>
+</section>
+  </div>
+
+  <p class="no-print"><a href="../../component-02/2-2-problem-solving-programming.html#s2-2-2">Back to 2.2.2 Computational methods</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/cs-logo-full.svg" alt="Computer Science Department" width="188" height="40">
+    <p>Resources to support the OCR A-level Computer Science specification (H446). Always check the
+    <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
+  </div>
+</footer>
+<script src="basket-data-mining.js"></script>
+</body>
+</html>

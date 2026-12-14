@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circular queue: enqueue and dequeue | A-Level Computer Science resources</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../animation.css">
+<link rel="stylesheet" href="circular-queue.css">
+</head>
+<body class="v-straight">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../index.html"><img src="../../assets/img/cs-logo.svg" alt="" width="46" height="46"><span class="site-name">Computer Science<span>A-Level resources · OCR H446</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../component-01/index.html">Component 01</a></li>
+      <li><a href="../../component-02/index.html">Component 02</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap c01">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-01/index.html">Component 01</a></li><li><a href="../../component-01/1-4-data-types-structures.html">1.4 Data types, data structures and algorithms</a></li><li aria-current="page">Circular queue</li></ol></nav>
+
+  <h1><span class="spec-code">1.4.2</span> Circular queue: enqueue() step by step</h1>
+  <p class="lead">A circular queue stores its items in a fixed-size array. When the rear pointer reaches the last index, MOD sends it back to index 0 so freed slots at the start can be reused. Every step below is tied to the mark scheme point it earns.</p>
+
+  <section class="panel exam-q" aria-labelledby="q-h">
+    <h2 id="q-h">The exam question</h2>
+    <p>Lucas writes a program that makes use of a circular queue. The queue stores the data entered into the program. An array is used to represent the queue.</p>
+    <ol class="parts">
+      <li><span class="part">(a)</span><div>The program needs two pointers to access and manipulate the data in the queue.<br>State the purpose of the two pointers and give an appropriate identifier for each. <span class="marks">[4]</span></div></li>
+      <li><span class="part">(b)</span><div>Lucas wants a procedure, <code>enqueue()</code>, that will add the parameter it is passed to the queue.<br>Describe the steps the procedure <code>enqueue()</code> will follow when adding new items to the queue. <span class="marks">[5]</span></div></li>
+    </ol>
+    <p class="source">Source: OCR H446/02 question paper, October 2021 (known in the department as N2).</p>
+    <p class="tip"><strong>Part (a): be precise about what a pointer holds.</strong> Students often lose marks here. A pointer does not hold the item itself. It stores an <em>index</em>: <code>front</code> holds the index of the first (oldest) item in the array and <code>rear</code> holds the index of the last (newest) item. Watch the <strong>front</strong> and <strong>rear</strong> values in the animation: they are always numbers from 0 to 5, never letters.</p>
+    <p class="tip"><strong>Part (b)</strong> is the one the animation steps through. Students did poorly on it, often missing the full check and the MOD wrap. The mark scheme points light up as each step is carried out.</p>
+  </section>
+
+  <div class="anim-layout cq">
+    <section class="panel" aria-labelledby="vis-h">
+      <h2 id="vis-h">Animation</h2>
+
+      <div class="controls" role="group" aria-label="Animation controls">
+        <button type="button" class="btn primary" id="play">Play</button>
+        <button type="button" class="btn" id="back" aria-label="Step back">◀ Step</button>
+        <button type="button" class="btn" id="forward" aria-label="Step forward">Step ▶</button>
+        <button type="button" class="btn" id="reset">Reset</button>
+        <label class="speed" for="speed">Speed
+          <input type="range" id="speed" min="1" max="5" step="1" value="3" aria-valuetext="Medium">
+        </label>
+      </div>
+
+      <div class="ops no-print" id="ops" role="group" aria-label="Jump to an operation"></div>
+
+      <div class="view no-print" role="group" aria-label="Choose how the queue is drawn">
+        <button type="button" id="vS" aria-pressed="true">Straight array</button>
+        <button type="button" id="vC" aria-pressed="false">Circle</button>
+      </div>
+
+      <svg class="dial" id="dial" viewBox="0 0 400 400" role="img" aria-label="Six-slot circular queue drawn as a clock face"></svg>
+      <div class="strip" id="strip" role="img" aria-label="The same queue as an array">
+        <div class="mk f" id="mkF"><span>front</span></div>
+        <div class="mk r" id="mkR"><span>rear</span></div>
+        <div class="cells" id="cells"></div>
+        <div class="cq-idx" id="idx"></div>
+        <div class="wrapA" id="wrapA" aria-hidden="true"><div class="u"></div><p id="wrapT">MOD sends the pointer from [5] back to [0]</p></div>
+      </div>
+      <p class="cap" id="cap">The array as it sits in memory. The last index leads back to the first.</p>
+
+      <ul class="legend" aria-label="Key">
+        <li><span class="swatch cq-fill"></span> Slot in use</li>
+        <li><span class="swatch cq-empty"></span> Free slot</li>
+        <li><span class="swatch cq-hot"></span> Slot used by this step</li>
+        <li><span class="swatch cq-front"></span> front</li>
+        <li><span class="swatch cq-rear"></span> rear</li>
+      </ul>
+
+      <form class="custom-input no-print" id="try-form">
+        <div>
+          <label for="item">Try your own (up to 3 characters)</label>
+          <input type="text" id="item" maxlength="3" value="H" autocomplete="off">
+        </div>
+        <button type="submit" class="btn" id="enq">enqueue()</button>
+        <button type="button" class="btn" id="deq">dequeue()</button>
+        <p class="kbd-help">Your operations carry on from the current step.</p>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="code-h">
+      <h2 id="code-h">What is happening?</h2>
+      <p class="calc" id="calc" aria-live="polite"></p>
+      <p class="status" id="say" aria-live="polite"></p>
+      <dl class="stats" id="vars"></dl>
+      <h2>OCR-style pseudocode</h2>
+      <ol class="code" id="code" aria-label="Pseudocode. The current line is highlighted."></ol>
+      <div class="ms" id="ms"></div>
+      <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward, <kbd>R</kbd> reset. <span id="prog"></span></p>
+    </section>
+  </div>
+
+  <p class="no-print"><a href="../../component-01/1-4-data-types-structures.html#s1-4-2">Back to 1.4.2 Data structures</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/cs-logo-full.svg" alt="Computer Science Department" width="188" height="40">
+    <p>Resources to support the OCR A-level Computer Science specification (H446). Always check the
+    <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
+  </div>
+</footer>
+<script src="circular-queue.js"></script>
+</body>
+</html>

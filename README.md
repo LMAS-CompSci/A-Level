@@ -38,6 +38,11 @@ Then link to it from the "Resources" list of the matching topic page, using the 
 In the animation's breadcrumbs, point back to its component and topic page.
 Each animation works out every step in advance, so the step back button is always exact.
 
+To bring in an animation that was first made as a standalone page, keep its HTML and JavaScript,
+put it in the site page shell, and link `animations/standalone.css` (house-style buttons, inputs and
+panels, scoped to `.am`) plus its own CSS file that recolours it with the site palette.
+The maze, recursion trace and basket data mining pages are examples.
+
 ## Turning on GitHub Pages
 
 In the repository go to **Settings → Pages**. Under "Build and deployment" choose
