@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracing recursiveAlgorithm(10) | A-Level Computer Science resources</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../standalone.css">
+<link rel="stylesheet" href="recursion-trace.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../index.html"><img src="../../assets/img/cs-logo.svg" alt="" width="46" height="46"><span class="site-name">Computer Science<span>A-Level resources · OCR H446</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../component-01/index.html">Component 01</a></li>
+      <li><a href="../../component-02/index.html">Component 02</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap c02">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-2-problem-solving-programming.html">2.2 Problem solving and programming</a></li><li aria-current="page">Tracing recursion</li></ol></nav>
+
+  <h1><span class="spec-code">2.2.1</span> Tracing recursiveAlgorithm(10)</h1>
+  <p class="lead">Step through the function one line at a time. Watch each call wait on the stack on the way down, then get its answer on the way back up.</p>
+
+  <div class="am am-rec">
+  <section class="panel exam-q" aria-labelledby="q-h">
+    <h2 id="q-h">The exam question</h2>
+    <ol class="parts">
+      <li><span class="part">(a)</span><div>Describe the key features of a recursive algorithm. Refer to the function, <code>recursiveAlgorithm()</code>, in your answer. <span class="marks">[3]</span></div></li>
+      <li><span class="part">(b)</span><div>Trace the recursive function, <code>recursiveAlgorithm()</code>, and give the final return value when called with <code>recursiveAlgorithm(10)</code>. <span class="marks">[5]</span></div></li>
+    </ol>
+    <p class="source">Source: OCR H446/02 question paper, June 2023, Q5(a) and (b) (known in the department as R2).</p>
+    <p class="tip-box"><strong>Part (a):</strong> the mark scheme points (below the trace table) light up as the trace shows each feature. Name the line numbers: the marks for "such as line 05 / 07" and "condition in line 02" need them.</p>
+    <p class="tip-box"><strong>Part (b): don't stop halfway.</strong> Students often write the calls on the way down, then stop, which earns only half the table. Every "value + recursiveAlgorithm(…)" row must be replaced by a number on the way back up. That is the <em>unwinding</em>.</p>
+  </section>
+
+  <section class="panel try" aria-labelledby="try-h">
+    <h2 id="try-h">Predict, then trace</h2>
+    <p class="hint-top">The exam traces <code>recursiveAlgorithm(10)</code>. Change the value to practise on a new trace.</p>
+    <form class="try-row" id="param-form">
+      <label for="param">Call it with <code>value =</code></label>
+      <input type="text" id="param" inputmode="numeric" value="10" maxlength="3" aria-describedby="param-err">
+      <button type="submit">Load</button>
+      <label for="guess">Your prediction for the final return value</label>
+      <input type="text" id="guess" inputmode="numeric" maxlength="4" autocomplete="off">
+      <p class="input-error" id="param-err" aria-live="polite"></p>
+    </form>
+    <p class="hint">Change the value, write down your prediction, then step through to check it. Try an odd number, an even number and 0.</p>
+  </section>
+
+  <div class="bar no-print">
+    <button id="restart">Restart</button>
+    <button id="back">◀ Back</button>
+    <button id="next" class="primary">Next ▶</button>
+    <button id="play">Play</button>
+    <label class="opt">Speed <select id="speed" aria-label="Play speed"><option value="2600">Slow</option><option value="1700" selected>Medium</option><option value="1000">Fast</option></select></label>
+    <label class="opt"><input type="checkbox" id="predict"> Pause for predictions</label>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="prog"><i id="prog"></i></div>
+  <div class="phase" id="phase" aria-live="polite"></div>
+  <div class="say" id="say" aria-live="polite"></div>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="fn-h">
+      <h2 id="fn-h">The function</h2>
+      <div class="code" id="code"></div>
+    </section>
+    <section class="panel" aria-labelledby="st-h">
+      <h2 id="st-h">Call stack</h2>
+      <div class="stack" id="stack"></div>
+      <p class="lab">Top of the stack is the call running now</p>
+    </section>
+  </div>
+
+  <section class="panel trace" aria-labelledby="tt-h">
+    <h2 id="tt-h">Trace table</h2>
+    <table>
+      <thead><tr><th>Function call</th><th class="m">value</th><th class="m">return</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="resolved" id="resolved"></p>
+    <div class="final">Final return value of <code id="final-h">recursiveAlgorithm(10)</code> <span class="dots" id="final"></span></div>
+    <p class="tip"><b>Method for the exam:</b> on the way down, write one row per call with its value. Leave the return column as “value + the next call”. When you reach the base case, work back up from the bottom row, replacing each call with the number it returned.</p>
+    <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward.</p>
+  </section>
+
+  <section class="panel ms" aria-labelledby="ms-h">
+    <h2 id="ms-h">Mark scheme</h2>
+    <div class="ms-cols">
+      <div>
+        <h3>Part (a) <span class="marks">[3]</span></h3>
+        <ul id="ms"></ul>
+        <p class="tally" id="tally"></p>
+      </div>
+      <div>
+        <h3>Part (b) <span class="marks">[5]</span></h3>
+        <ul id="msb"></ul>
+        <p class="tally" id="tallyb"></p>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <p class="no-print"><a href="../../component-02/2-2-problem-solving-programming.html#s2-2-1">Back to 2.2.1 Programming techniques</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/cs-logo-full.svg" alt="Computer Science Department" width="188" height="40">
+    <p>Resources to support the OCR A-level Computer Science specification (H446). Always check the
+    <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
+  </div>
+</footer>
+<script src="recursion-trace.js"></script>
+</body>
+</html>

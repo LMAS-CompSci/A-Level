@@ -1,0 +1,69 @@
+/*
+  Shared base for animations that were first built as standalone pages
+  (recursion trace, maze backtracking, basket data mining).
+  Everything is scoped to .am so it cannot clash with animation.css or
+  the rest of the site. Each page adds its own <name>.css on top.
+*/
+.am {
+  --am-hl-bg: #4a3c10;   /* current code line: same yellow as bubble sort */
+  --am-hl: #ffd166;
+  margin-top: 1rem;
+}
+.am h2 { margin: 0 0 0.6rem; font-size: 1.05rem; }
+.am h3 { margin: 0 0 0.4rem; }
+.am code, .am pre, .am .mono { font-family: var(--mono); }
+.am p, .am li { max-width: 75ch; }
+
+.am .panel { background: var(--surface); border: 1px solid var(--border); padding: 1rem 1.25rem; }
+
+/* Buttons and inputs in the house style */
+.am button {
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0;
+  border: 1px solid var(--orange);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.am button:hover:not(:disabled) { background: var(--brand-tint); }
+.am button.primary {
+  background: var(--orange-btn);
+  border-color: var(--orange-btn);
+  border-radius: 999px;
+  min-width: 6.5rem;
+}
+.am button.primary:hover:not(:disabled) { background: #a04609; border-color: #a04609; }
+.am button:disabled { opacity: 0.45; cursor: not-allowed; }
+.am select, .am input[type="text"], .am textarea {
+  font: inherit;
+  font-size: 1rem;
+  min-height: 44px;
+  padding: 0.4rem 0.6rem;
+  border: 2px solid var(--border);
+  border-radius: 0;
+  background: var(--slate);
+  color: var(--text);
+}
+.am textarea { width: 100%; }
+.am input[type="checkbox"] { accent-color: var(--orange); }
+.am details > summary { cursor: pointer; }
+
+/* Code listing current line */
+.am .hl-line { background: var(--am-hl-bg); box-shadow: inset 4px 0 var(--am-hl); color: #fff6dd; }
+
+@media (prefers-reduced-motion: reduce) {
+  .am *, .am *::before, .am *::after { animation: none !important; transition: none !important; }
+}
+
+@media print {
+  .am { color: #000; }
+  .am .panel { background: #fff; border-color: #999; }
+  .am button, .am select, .am input[type="range"], .am .no-print { display: none !important; }
+  .am h2, .am h3 { color: #000; }
+}

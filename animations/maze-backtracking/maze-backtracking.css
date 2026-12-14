@@ -1,0 +1,126 @@
+/* Maze backtracking (2.2.2). Builds on ../standalone.css */
+.am-maze {
+  --bg: var(--slate);
+  --panel: var(--slate);
+  --ink: #fff;
+  --mut: var(--muted);
+  --line: var(--border);
+  --wall: #6d8a90;        /* solid walls */
+  --acc: var(--orange-text);   /* the path (P) and exit (E) */
+  --accs: #4a2d1c;
+  --probe: var(--teal);   /* the cell being checked */
+  --xbg: #46585c;         /* dead end (X) */
+  --hl: #1d4a47;          /* teal tint */
+}
+.am-maze .bar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.9rem; }
+.am-maze .bar label { display: flex; align-items: center; gap: 0.4rem; font-size: 0.95rem; }
+.am-maze .scrub { flex: 1 1 220px; display: flex; align-items: center; gap: 10px; }
+.am-maze .scrub input { flex: 1; height: 44px; }
+.am-maze #count { font: 600 0.85rem var(--mono); white-space: nowrap; color: var(--muted); }
+
+.am-maze .now { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 1.25rem; min-height: 5.2em; border-left: 4px solid var(--orange); }
+.am-maze #ph { flex: none; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; padding: 6px 10px; background: var(--hl); color: var(--teal); white-space: nowrap; }
+.am-maze #ph.Choose, .am-maze #ph.Found { background: var(--accs); color: var(--acc); }
+.am-maze #ph.Backtrack { background: var(--xbg); color: #fff; }
+.am-maze #ph.Base { background: var(--xbg); color: var(--muted); }
+.am-maze #msg { margin: 0; font-size: 1.05rem; line-height: 1.5; }
+
+.am-maze .g3 { display: grid; gap: 1.25rem; align-items: start; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "mz sk"; }
+.am-maze .mz { grid-area: mz; } .am-maze .sk { grid-area: sk; } .am-maze .cd { margin-top: 1.25rem; }
+@media (max-width: 640px) { .am-maze .g3 { grid-template-columns: minmax(0, 1fr); grid-template-areas: "mz" "sk"; } .am-maze .now { flex-direction: column; gap: 8px; } }
+
+.am-maze .maze { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; aspect-ratio: 1; max-width: 440px; margin: 0 auto; }
+.am-maze .cell { position: relative; display: grid; place-items: center; font: 600 clamp(16px, 2.4vw, 22px) var(--mono); transition: background-color 0.25s; }
+.am-maze .ring { border: 1.5px dashed var(--line); color: var(--mut); font: 400 0.8rem var(--mono); }
+.am-maze .ring.blank { border-color: transparent; }
+.am-maze .open { background: var(--surface); border: 1.5px solid var(--line); }
+.am-maze .wall { background: var(--wall); }
+.am-maze .P { background: var(--accs); color: var(--acc); border: 1.5px solid var(--acc); }
+.am-maze .X { background: var(--xbg); color: var(--mut); border: 1.5px solid var(--line); }
+.am-maze .E { background: var(--surface); color: var(--acc); border: 2.5px solid var(--acc); }
+.am-maze .st::before { content: "start"; position: absolute; top: 2px; left: 5px; font: 400 0.75rem var(--font); color: var(--mut); }
+.am-maze .probe { outline: 3px solid var(--probe); outline-offset: 2px; z-index: 2; }
+.am-maze .ring.probe { outline-color: var(--acc); color: var(--acc); }
+.am-maze .ring.probe::after { content: "off grid"; position: absolute; bottom: -20px; font: 600 0.8rem var(--font); white-space: nowrap; color: var(--acc); }
+.am-maze .editing .maze .cell:not(.ring) { cursor: pointer; }
+.am-maze .editing .maze { outline: 2px dashed var(--acc); outline-offset: 6px; }
+.am-maze #path { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+
+.am-maze .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 1rem 0 4px; font-size: 0.88rem; color: var(--mut); }
+.am-maze .legend span { display: flex; align-items: center; gap: 6px; }
+.am-maze .legend i { width: 18px; height: 18px; display: inline-block; }
+.am-maze .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.am-maze .opts select { flex: 1 1 180px; }
+.am-maze #hint { font-size: 0.9rem; color: var(--acc); margin: 8px 0 0; min-height: 1.4em; }
+
+.am-maze .code { position: relative; overflow: auto; max-height: 600px; font: 0.84rem/1.62 var(--mono); background: var(--slate); }
+.am-maze .code .in { min-width: max-content; padding: 6px 0; }
+.am-maze .ln { display: flex; white-space: pre; padding-right: 14px; }
+.am-maze .ln b { flex: none; width: 3.2em; text-align: right; padding-right: 1em; color: var(--mut); font-weight: 400; user-select: none; }
+.am-maze .ln.on { background: var(--am-hl-bg); box-shadow: inset 4px 0 var(--am-hl); }
+.am-maze .ln.on b { color: var(--am-hl); }
+.am-maze .code i { font-style: normal; }
+.am-maze .code .k { color: #9fd0ee; font-weight: 600; }
+.am-maze .code .s { color: #7bc8a4; }
+.am-maze .code .c { color: var(--mut); }
+.am-maze .code .b { color: var(--acc); font-weight: 600; }
+.am-maze .t { padding: 1px 2px; }
+.am-maze .t.on { background: var(--probe); color: var(--slate); }
+
+.am-maze #stack { display: flex; flex-direction: column; gap: 6px; min-height: 60px; }
+.am-maze .fr { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 10px; border: 1.5px solid var(--line); font: 600 0.88rem var(--mono); background: var(--slate); }
+.am-maze .fr:first-child { border-color: var(--probe); background: var(--hl); }
+.am-maze .fr .ds { display: flex; gap: 3px; }
+.am-maze .dch { width: 24px; height: 24px; display: grid; place-items: center; font-size: 0.88rem; color: var(--mut); opacity: 0.5; }
+.am-maze .dch.try { opacity: 1; color: var(--slate); background: var(--probe); }
+.am-maze .dch.no { opacity: 1; color: var(--mut); background: var(--xbg); text-decoration: line-through; }
+.am-maze .dch.yes { opacity: 1; color: #fff; background: var(--orange-btn); }
+.am-maze .empty { color: var(--mut); font-size: 0.9rem; margin: 0; font-style: normal; }
+.am-maze .base { font-size: 0.8rem; color: var(--mut); text-align: center; border-top: 1px solid var(--line); padding-top: 4px; }
+.am-maze pre#out { margin: 0; padding: 10px 12px; min-height: 120px; background: var(--slate-dark); color: #fff; font: 0.95rem/1.4 var(--mono); overflow-x: auto; }
+.am-maze .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.am-maze .stats div { background: var(--slate); padding: 8px 10px; font-size: 0.8rem; color: var(--mut); text-transform: uppercase; letter-spacing: 0.04em; }
+.am-maze .stats strong { display: block; font: 700 1.4rem var(--mono); color: #fff; text-transform: none; }
+.am-maze .sk h2 + * { margin-bottom: 18px; }
+
+.am-maze .tsec { margin-top: 1.25rem; }
+.am-maze .tnote { margin: -4px 0 12px; font-size: 0.9rem; color: var(--mut); }
+.am-maze .tw { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 20px; align-items: start; }
+.am-maze .tw table { width: 100%; border-collapse: collapse; font-size: 1rem; table-layout: fixed; }
+.am-maze .tw th { background: var(--slate); color: #fff; font-weight: 700; font-size: 0.92rem; padding: 12px 8px; border: 1px solid var(--line); }
+.am-maze .tw th:first-child, .am-maze .tw td:first-child { width: 16%; }
+.am-maze .tw td { border: 1px solid var(--line); padding: 0 8px; height: 46px; text-align: center; font-family: var(--mono); white-space: nowrap; transition: background-color 0.25s; }
+.am-maze .tw tbody tr:nth-child(even) td { background: #22363a; }
+.am-maze .tw td:first-child { color: var(--mut); }
+.am-maze .tw tr.cur td { background: var(--hl); box-shadow: inset 0 2px var(--probe), inset 0 -2px var(--probe); }
+.am-maze .tw tr.cur td:first-child { color: var(--probe); font-weight: 600; }
+.am-maze .tw tr.just td:last-child { background: var(--accs); }
+.am-maze .tw code { background: none; padding: 0; font-size: 1em; white-space: pre; }
+.am-maze .tw .tr { color: var(--acc); font-weight: 600; }
+.am-maze .tw .fa { color: #fff; }
+.am-maze .tw .na { color: var(--mut); font: 400 0.88rem var(--font); }
+
+.am-maze .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
+.am-maze .notes ul, .am-maze .notes ol { margin: 0; padding-left: 1.2em; }
+.am-maze .notes li { margin-bottom: 8px; }
+.am-maze code { font-size: 0.92em; background: var(--slate); padding: 0 4px; overflow-wrap: anywhere; }
+
+@media print {
+  .am-maze {
+    --wall: #555; --acc: #9a4209; --accs: #fbeadf; --probe: #0b6e62; --xbg: #e3e3e3; --hl: #e6f4f2;
+    --line: #999; --mut: #333; --surface: #fff; --slate: #fff;
+  }
+  .am-maze .now { border-left-color: #000; background: #fff; }
+  .am-maze .open, .am-maze .E { background: #fff; }
+  .am-maze .cell, .am-maze .legend i, .am-maze .fr, .am-maze .dch { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .am-maze .code { max-height: none; overflow: visible; background: #fff; }
+  .am-maze .ln.on { background: #eee; box-shadow: inset 4px 0 #000; }
+  .am-maze pre#out { background: #fff; color: #000; border: 1px solid #999; }
+  .am-maze .stats div { background: #fff; border: 1px solid #999; }
+  .am-maze .stats strong, .am-maze .tw .fa, .am-maze #msg { color: #000; }
+  .am-maze .tw th { background: #fff; color: #000; }
+  .am-maze .tw tbody tr:nth-child(even) td { background: #f4f4f4; }
+  .am-maze .g3 { grid-template-columns: 1fr 1fr; grid-template-areas: "mz sk"; }
+  .am-maze .tsec, .am-maze .cd, .am-maze .notes > * { break-inside: avoid; }
+  .am-maze code { background: none; }
+}

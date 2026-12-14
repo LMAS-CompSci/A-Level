@@ -1,0 +1,115 @@
+/* Tracing recursiveAlgorithm(10) (2.2.1). Builds on ../standalone.css */
+.am-rec .try { margin-bottom: 1.25rem; }
+.am-rec .exam-q { margin-bottom: 1.25rem; }
+.am-rec .exam-q .parts { list-style: none; padding: 0; margin: 0 0 0.75rem; }
+.am-rec .exam-q .parts li { display: flex; gap: 0.75rem; padding: 0.5rem 0; border-top: 1px dashed var(--border); }
+.am-rec .exam-q .part { font-weight: 700; color: var(--orange-text); flex: none; }
+.am-rec .exam-q .marks { font-weight: 700; white-space: nowrap; }
+.am-rec .exam-q .source { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.6rem; }
+.am-rec .tip-box { border-left: 4px solid var(--teal); padding: 0.4rem 0.8rem; background: var(--slate); margin: 0.6rem 0 0; }
+.am-rec .hint-top { font-size: 0.9rem; color: var(--muted); margin: 0 0 0.75rem; }
+.am-rec .phase { min-height: 2.6em; padding: 0.5rem 1rem; margin-bottom: 0.5rem; font-size: 1rem; }
+.am-rec .phase.down { background: #3a3215; border-left: 4px solid var(--wait); }
+.am-rec .phase.up { background: var(--retbg); border-left: 4px solid var(--orange); }
+.am-rec .resolved { margin: 0.75rem 0 0; }
+.am-rec .resolved b { color: var(--ret); }
+.am-rec .ms { margin-top: 1.25rem; }
+.am-rec .ms-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; }
+@media (max-width: 760px) { .am-rec .ms-cols { grid-template-columns: minmax(0, 1fr); } }
+.am-rec .ms h3 { font-size: 1rem; color: var(--orange-text); }
+.am-rec .ms h3 .marks { color: #fff; }
+.am-rec .ms ul { list-style: none; margin: 0; padding: 0; }
+.am-rec .ms li { display: flex; gap: 0.6rem; align-items: baseline; padding: 0.35rem 0; border-bottom: 1px dashed var(--border); color: var(--muted); max-width: none; }
+.am-rec .ms li:last-child { border-bottom: 0; }
+.am-rec .ms li i { font-style: normal; flex: none; width: 22px; height: 22px; border: 2px solid var(--border); border-radius: 50%; display: inline-grid; place-items: center; font-size: 0.8rem; font-weight: 700; transform: translateY(4px); }
+.am-rec .ms li.got { color: #fff; }
+.am-rec .ms li.got i { background: var(--teal); border-color: var(--teal); color: var(--slate); }
+.am-rec .ms li.now { font-weight: 700; }
+.am-rec .tally { font-size: 0.9rem; color: var(--muted); margin: 0.5rem 0 0; }
+.am-rec .try .source { font-size: 0.9rem; color: var(--muted); margin: 0 0 0.75rem; }
+.am-rec .try-row { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; align-items: center; }
+.am-rec .try-row label { font-weight: 600; }
+.am-rec .try-row input { width: 5.5em; text-align: center; }
+.am-rec .try-row button[type="submit"] { margin-right: 1.25rem; }
+.am-rec .input-error { color: #ff9b8f; font-size: 0.9rem; width: 100%; margin: 0; }
+.am-rec .try .hint { font-size: 0.9rem; color: var(--muted); margin: 0.5rem 0 0; }
+.am-rec {
+  --run: var(--teal);
+  --runbg: #1d4a47;
+  --ret: var(--orange-text);
+  --retbg: #4a2d1c;
+  --wait: #ffd166;
+}
+.am-rec .bar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.9rem; }
+.am-rec .opt { display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; }
+.am-rec .opt input[type="checkbox"] { width: 20px; height: 20px; }
+.am-rec .count { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; font-family: var(--mono); font-size: 0.9rem; }
+.am-rec .prog { height: 6px; background: var(--border); overflow: hidden; margin-bottom: 1rem; }
+.am-rec .prog i { display: block; height: 100%; background: var(--teal); transition: width 0.25s; }
+.am-rec .say {
+  min-height: 5.2em; font-size: 1.05rem; padding: 0.7rem 1rem;
+  background: var(--surface); border-left: 4px solid var(--orange); margin-bottom: 1.25rem;
+}
+.am-rec .say code { color: #fff; }
+.am-rec .ask { display: block; margin-top: 0.5rem; font-weight: 700; color: var(--teal); }
+
+.am-rec .grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+@media (max-width: 760px) { .am-rec .grid { grid-template-columns: minmax(0, 1fr); } .am-rec .stack { min-height: 0; } .am-rec .count { margin-left: 0; width: 100%; } }
+
+.am-rec .code { background: var(--slate); font: 0.9rem/1.5 var(--mono); padding: 0.5rem 0; overflow-x: auto; }
+.am-rec .ln { display: flex; align-items: center; gap: 10px; padding: 4px 12px; white-space: pre; border-left: 4px solid transparent; flex-wrap: wrap; }
+.am-rec .ln .n { color: var(--muted); width: 2ch; flex: none; }
+.am-rec .ln.on { background: var(--am-hl-bg); border-left-color: var(--am-hl); color: #fff6dd; font-weight: 600; }
+.am-rec .ln.on .n { color: var(--am-hl); }
+.am-rec .badge { font: 600 0.8rem var(--mono); background: var(--run); color: var(--slate); padding: 2px 8px; white-space: nowrap; }
+.am-rec .badge.r { background: var(--orange-btn); color: #fff; }
+
+.am-rec .stack { display: flex; flex-direction: column; gap: 8px; min-height: 340px; border: 2px dashed var(--border); padding: 10px; }
+.am-rec .stack .empty { color: var(--muted); margin: auto; text-align: center; font-style: normal; }
+.am-rec .frame { border: 2px solid var(--border); background: var(--slate); padding: 8px 12px; }
+.am-rec .frame.top { border-color: var(--run); background: var(--runbg); }
+.am-rec .frame.done { border-color: var(--orange); background: var(--retbg); }
+.am-rec .frame .h { font: 600 0.88rem var(--mono); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.am-rec .frame .st { font-size: 0.88rem; color: var(--muted); }
+.am-rec .frame.top .st { color: #fff; }
+.am-rec .frame .wait { color: var(--wait); font-weight: 600; }
+.am-rec .frame .got { color: var(--ret); font-weight: 700; }
+.am-rec .frame.new { animation: rec-drop 0.35s ease-out; }
+@keyframes rec-drop { from { transform: translateY(-14px); opacity: 0; } }
+.am-rec .lab { font-size: 0.85rem; color: var(--muted); margin: 6px 0 0; text-align: center; }
+
+.am-rec .trace { margin-top: 1.25rem; }
+.am-rec table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+.am-rec th, .am-rec td { border: 1px solid var(--muted); padding: 8px 12px; height: 42px; }
+.am-rec th { font-weight: 700; text-align: center; background: var(--slate); }
+.am-rec th.m { font-family: var(--mono); font-weight: 400; }
+.am-rec td { font-family: var(--mono); font-size: 0.92rem; }
+.am-rec td.v { text-align: center; width: 16%; }
+.am-rec td.rt { width: 30%; }
+.am-rec tr.cur td { background: var(--runbg); }
+.am-rec td .p { color: var(--wait); }
+.am-rec td .k { color: var(--ret); font-weight: 700; }
+.am-rec .final { display: flex; align-items: baseline; gap: 12px; margin-top: 1rem; font-size: 1.05rem; flex-wrap: wrap; }
+.am-rec .final .dots { flex: 1; border-bottom: 2px dotted var(--muted); min-width: 120px; min-height: 30px; font: 700 1.6rem var(--mono); color: var(--ret); padding-left: 8px; }
+.am-rec .tip { margin-top: 1.25rem; color: var(--muted); }
+.am-rec .tip b { color: #fff; }
+.am-rec .kbd-help { font-size: 0.9rem; color: var(--muted); }
+.am-rec kbd { font-family: var(--mono); font-size: 0.85em; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 3px; padding: 0 0.35em; background: var(--slate); }
+@media (max-width: 600px) { .am-rec .code { font-size: 0.8rem; } .am-rec td { font-size: 0.8rem; padding: 6px; } .am-rec th { padding: 6px; } }
+
+@media print {
+  .am-rec { --runbg: #e6f4f2; --retbg: #fbeadf; --ret: #9a4209; --wait: #6b5300; --run: #0b6e62; }
+  .am-rec .prog, .am-rec .try-row, .am-rec .try .hint { display: none; }
+  .am-rec .say { background: #fff; color: #000; }
+  .am-rec .grid { grid-template-columns: 1.2fr 1fr; }
+  .am-rec .code, .am-rec .frame, .am-rec th { background: #fff; color: #000; }
+  .am-rec .ln.on { background: #eee; color: #000; border-left-color: #000; }
+  .am-rec .frame.top .st, .am-rec .tip b { color: #000; }
+  .am-rec .stack { min-height: 0; }
+  .am-rec th, .am-rec td { border-color: #000; }
+  .am-rec .tip { color: #333; }
+  .am-rec .trace, .am-rec .ms, .am-rec .exam-q { break-inside: avoid; }
+  .am-rec .tip-box, .am-rec .phase { background: #fff; color: #000; border-left-color: #000; }
+  .am-rec .ms li.got { color: #000; }
+  .am-rec .ms li.got i { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
