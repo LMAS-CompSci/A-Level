@@ -75,6 +75,7 @@ function render(){
   if(!s)d.innerHTML=`<div class="q">Ready to trace ${esc(first)} → ${esc(second)}</div><p>Press <b>Step</b> to run one line at a time, or <b>Run</b> to watch it all.</p>`;
   else d.innerHTML=(s.q?`<div class="q">${s.q}</div><span class="pill ${s.dec?"t":"f"}">${s.dec?"TRUE":"FALSE"}</span>`:"")+`<p>${s.say}</p>`;
   $("#vi").textContent=s&&s.i!=null&&s.i!==undefined?s.i:(s&&pos>steps.length-4?"done":"–");
+  $("#v0").classList.toggle("word",$("#vi").textContent.length>2);
   $("#vf").textContent=s&&pos>=2?s.cf:"–";$("#vb").textContent=s&&pos>=3?s.cb:"–";
   ["v1","v2"].forEach((id,j)=>$("#"+id).classList.toggle("flash",!!s&&s.fl===j+1));
   $("#log").innerHTML=steps.slice(0,pos+1).filter(x=>x.log).reverse().map(x=>`<li>${x.log}</li>`).join("")||'<li style="color:var(--muted)">Each basket\'s decisions appear here.</li>';
