@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tracing a recursive function | A-Level Computer Science resources</title>
+<title>Recursion: tracing and comparing with iteration | A-Level Computer Science resources</title>
 <link rel="stylesheet" href="../../assets/css/style.css">
-<link rel="stylesheet" href="../standalone.css">
+<link rel="stylesheet" href="../animation.css">
 <link rel="stylesheet" href="recursion-trace.css">
 </head>
 <body>
@@ -23,89 +23,279 @@
   </div>
 </header>
 <main id="main" class="wrap c02">
-  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-2-problem-solving-programming.html">2.2 Problem solving and programming</a></li><li aria-current="page">Tracing recursion</li></ol></nav>
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-2-problem-solving-programming.html">2.2 Problem solving and programming</a></li><li aria-current="page">Recursion</li></ol></nav>
 
-  <h1><span class="spec-code">2.2.1</span> Tracing a recursive function</h1>
-  <p class="lead">Step through the function one line at a time. Watch each call wait on the stack on the way down, then get its answer on the way back up.</p>
+  <h1><span class="spec-code">2.2.1</span> Recursion: tracing a recursive function</h1>
+  <p class="lead">A <strong>recursive</strong> subroutine calls itself from within itself. Each call gets its own copy of the variables in a new <strong>stack frame</strong> and waits on the call stack until the call it made returns. A <strong>stopping condition</strong> (base case) stops the calls. Step through the function a line at a time: watch the stack grow on the way down (<em>winding</em>), then shrink as each call gets its answer on the way back up (<em>unwinding</em>). The second tab does the same job with a loop, so you can compare recursion with iteration.</p>
 
-  <div class="am am-rec">
-  <section class="panel exam-q" aria-labelledby="q-h">
-    <h2 id="q-h">Exam-style question</h2>
-    <ol class="parts">
-      <li><span class="part">(a)</span><div>Explain how the function <code>recursiveTotal()</code> shows the features of a recursive algorithm. Refer to line numbers in your answer. <span class="marks">[3]</span></div></li>
-      <li><span class="part">(b)</span><div>Complete a trace of <code>recursiveTotal(9)</code> and state the value it finally returns. <span class="marks">[5]</span></div></li>
-    </ol>
-    <p class="tip-box"><strong>Part (a):</strong> the mark points (below the trace table) light up as the trace shows each feature. Name the line numbers: the marks for "such as line 05 / 07" and "condition in line 02" need them.</p>
-    <p class="tip-box"><strong>Part (b): don't stop halfway.</strong> Students often write the calls on the way down, then stop, which earns only half the table. Every "value + recursiveTotal(…)" row must be replaced by a number on the way back up. That is the <em>unwinding</em>.</p>
-  </section>
+  <div class="version-tabs" role="tablist" aria-label="Version of the function">
+    <button type="button" role="tab" id="tab-rec" class="version-tab" aria-selected="true" aria-controls="anim-area">Recursive version<span>recursiveTotal calls itself</span></button>
+    <button type="button" role="tab" id="tab-iter" class="version-tab" aria-selected="false" aria-controls="anim-area" tabindex="-1">Iterative version<span>The same function using a loop</span></button>
+  </div>
 
-  <section class="panel try" aria-labelledby="try-h">
-    <h2 id="try-h">Predict, then trace</h2>
-    <p class="hint-top">The question traces <code>recursiveTotal(9)</code>. Change the value to practise on a new trace.</p>
-    <form class="try-row" id="param-form">
-      <label for="param">Call it with <code>value =</code></label>
-      <input type="text" id="param" inputmode="numeric" value="9" maxlength="3" aria-describedby="param-err">
-      <button type="submit">Load</button>
-      <label for="guess">Your prediction for the final return value</label>
-      <input type="text" id="guess" inputmode="numeric" maxlength="4" autocomplete="off">
+  <div class="anim-layout std-layout rec-layout" id="anim-area" role="tabpanel" aria-labelledby="tab-rec">
+    <section class="panel vis-panel" aria-labelledby="vis-h">
+      <h2 id="vis-h" class="visually-hidden">Animation</h2>
+      <div class="controls" role="group" aria-label="Animation controls">
+        <button type="button" class="btn primary" id="play">Play</button>
+        <button type="button" class="btn" id="back" aria-label="Step back">◀ Step</button>
+        <button type="button" class="btn" id="forward" aria-label="Step forward">Step ▶</button>
+        <button type="button" class="btn" id="reset">Reset</button>
+        <label class="speed" for="speed">Speed
+          <input type="range" id="speed" min="1" max="5" step="1" value="3" aria-valuetext="Medium">
+        </label>
+        <button type="button" class="btn show-code" id="show-code" aria-controls="code-panel">Show code</button>
+      </div>
+      <div class="phase" id="phase" aria-live="polite"></div>
+
+      <div class="rec-grid">
+        <div>
+          <h3 class="mini-h">Call stack <span class="h-note">(top = running now)</span></h3>
+          <div class="frames" id="stack" aria-live="polite"></div>
+        </div>
+        <div>
+          <h3 class="mini-h">Trace table</h3>
+          <div class="tt-wrap" id="tt-wrap">
+            <table class="tt">
+              <thead id="tt-head"></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <p class="resolved" id="resolved"></p>
+        </div>
+      </div>
+
+      <p class="status" id="status" aria-live="polite"></p>
+      <dl class="stats" id="stats"></dl>
+    </section>
+
+    <section class="panel code-panel" id="code-panel" aria-labelledby="code-h">
+      <div class="code-head">
+        <h2 id="code-h">OCR-style pseudocode</h2>
+        <button type="button" class="btn hide-code" id="hide-code" aria-controls="code-panel">Hide code</button>
+      </div>
+      <ol class="code ocr-num" id="code" aria-label="The function. The current line is highlighted."></ol>
+      <h3 class="main-h">Main program <span class="h-note">(how the function is used)</span></h3>
+      <ol class="code main-code" id="main-code" aria-label="Main program. The current line is highlighted."></ol>
+      <p class="out-line">Output: <output id="console" aria-live="polite"></output></p>
+      <p class="final-line">Final return value of <code id="final-h">recursiveTotal(9)</code> <span class="dots" id="final"></span></p>
+    </section>
+  </div>
+
+  <section class="panel setup-panel no-print" aria-labelledby="setup-h">
+    <h2 id="setup-h">Try it yourself</h2>
+    <p class="kbd-help">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward, <kbd>R</kbd> reset, <kbd>C</kbd> hide or show the code.</p>
+    <form class="custom-input" id="param-form">
+      <div>
+        <label for="param">Call the function with <code>value =</code> (a whole number from -5 to 30)</label>
+        <input type="text" id="param" inputmode="numeric" value="9" maxlength="3" autocomplete="off" aria-describedby="param-err">
+      </div>
+      <button type="submit" class="btn">Load</button>
+      <div>
+        <label for="guess">Your prediction for the final return value</label>
+        <input type="text" id="guess" inputmode="numeric" maxlength="4" autocomplete="off">
+      </div>
       <p class="input-error" id="param-err" aria-live="polite"></p>
     </form>
-    <p class="hint">Change the value, write down your prediction, then step through to check it. Try a multiple of 3, a number that is not, and 1.</p>
+    <p class="hint">Write down your prediction first, then step through to check it. Try a multiple of 3, a number that is not, and 1.</p>
+    <p class="opt-line"><label><input type="checkbox" id="predict"> <span>Pause for predictions (the commentary asks what comes next)</span></label></p>
+    <p class="opt-line rec-only"><label><input type="checkbox" id="broken"> <span>Break the base case: change line 02 to <code>if value = 1 then</code>. Then load <code>value = 0</code> and see what happens.</span></label></p>
   </section>
 
-  <div class="bar no-print">
-    <button id="restart">Restart</button>
-    <button id="back">◀ Back</button>
-    <button id="next" class="primary">Next ▶</button>
-    <button id="play">Play</button>
-    <label class="opt">Speed <select id="speed" aria-label="Play speed"><option value="2600">Slow</option><option value="1700" selected>Medium</option><option value="1000">Fast</option></select></label>
-    <label class="opt"><input type="checkbox" id="predict"> Pause for predictions</label>
-    <span class="count" id="count"></span>
-  </div>
-  <div class="prog"><i id="prog"></i></div>
-  <div class="phase" id="phase" aria-live="polite"></div>
-  <div class="say" id="say" aria-live="polite"></div>
-
-  <div class="grid">
-    <section class="panel" aria-labelledby="fn-h">
-      <h2 id="fn-h">The function</h2>
-      <div class="code" id="code"></div>
-    </section>
-    <section class="panel" aria-labelledby="st-h">
-      <h2 id="st-h">Call stack</h2>
-      <div class="stack" id="stack"></div>
-      <p class="lab">Top of the stack is the call running now</p>
-    </section>
-  </div>
-
-  <section class="panel trace" aria-labelledby="tt-h">
-    <h2 id="tt-h">Trace table</h2>
-    <table>
-      <thead><tr><th>Function call</th><th class="m">value</th><th class="m">return</th></tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
-    <p class="resolved" id="resolved"></p>
-    <div class="final">Final return value of <code id="final-h">recursiveTotal(9)</code> <span class="dots" id="final"></span></div>
-    <p class="tip"><b>Method for the exam:</b> on the way down, write one row per call with its value. Leave the return column as “value + the next call”. When you reach the base case, work back up from the bottom row, replacing each call with the number it returned.</p>
-    <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward.</p>
-  </section>
-
-  <section class="panel ms" aria-labelledby="ms-h">
-    <h2 id="ms-h">Mark points</h2>
-    <div class="ms-cols">
-      <div>
-        <h3>Part (a) <span class="marks">[3]</span></h3>
-        <ul id="ms"></ul>
-        <p class="tally" id="tally"></p>
+  <section class="panel learn-panel" aria-labelledby="learn-h">
+    <h2 id="learn-h">What to learn</h2>
+    <p>These match your revision cards for 2.2.1. Learn the card version, then use the animation to see each point happen. <a href="../../flashcards/browse/index.html#2.2.1">Open the 2.2.1 flash cards</a></p>
+    <div class="learn-grid">
+      <div class="learn-card">
+        <h3>What is recursion?</h3>
+        <p>Recursion is the process of a subroutine <strong>calling itself</strong> from within itself.</p>
+        <p>A <strong>stopping condition</strong> (base case) must be included. When it is met, the routine stops calling itself and starts to <strong>unwind</strong>.</p>
+        <p>With no stopping condition, the calls fill the memory uncontrollably, causing a <strong>stack overflow</strong> error.</p>
+        <p class="ms-note">See it: the Winding/Unwinding banner, and "Break the base case".</p>
       </div>
-      <div>
-        <h3>Part (b) <span class="marks">[5]</span></h3>
-        <ul id="msb"></ul>
-        <p class="tally" id="tallyb"></p>
+      <div class="learn-card">
+        <h3>What is iteration?</h3>
+        <p>Iteration uses a <strong>loop</strong> to repeat instructions. An <strong>end condition</strong> decides when to stop looping.</p>
+        <ul class="pc">
+          <li><b>+</b> No limit to the number of times it can repeat: it never runs out of stack</li>
+          <li><b>+</b> Only one copy of each variable is needed, so less memory is used</li>
+          <li><b>&minus;</b> Can take more lines of code and be harder to understand</li>
+        </ul>
+        <p class="ms-note">See it: the Iterative version tab, and the "Most frames" tile.</p>
+      </div>
+      <div class="learn-card">
+        <h3>Pros of recursion</h3>
+        <ul class="pc">
+          <li><b>+</b> Uses fewer lines of code</li>
+          <li><b>+</b> Natural for algorithms that are inherently recursive (tree traversal, merge sort, quick sort)</li>
+          <li><b>+</b> Fewer variables</li>
+          <li><b>+</b> More natural to read, write and understand for those problems</li>
+        </ul>
+      </div>
+      <div class="learn-card">
+        <h3>Cons of recursion</h3>
+        <ul class="pc">
+          <li><b>&minus;</b> Too many calls may run out of memory: a stack overflow error</li>
+          <li><b>&minus;</b> Each call makes new copies of its local variables, so more memory is needed</li>
+          <li><b>&minus;</b> Execution is (usually) slower</li>
+          <li><b>&minus;</b> Might be more difficult to trace</li>
+        </ul>
       </div>
     </div>
   </section>
-  </div>
+
+  <section class="subtopic" aria-labelledby="cmp-h">
+    <h2 id="cmp-h">Recursion or iteration?</h2>
+    <p>Anything you can write with recursion you can also write with a loop, and the other way round. To turn a recursive function into a loop: the <strong>base case</strong> becomes the loop's stopping condition, the <strong>change to the parameter</strong> (here, subtract 1 or 2) happens inside the loop, and a variable such as <code>total</code> keeps the running answer that the returns used to build up. Use the two tabs at the top to compare them line by line.</p>
+    <div class="table-wrap">
+    <table class="trace cmp">
+      <colgroup><col class="c1"><col><col></colgroup>
+      <thead><tr><th scope="col"></th><th scope="col">Recursion</th><th scope="col">Iteration</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">How it repeats</th><td>The function calls itself</td><td>A loop (<code>for</code>, <code>while</code>, <code>do … until</code>)</td></tr>
+        <tr><th scope="row">How it stops</th><td>A stopping condition (base case) is met, then it unwinds</td><td>The loop's end condition is met</td></tr>
+        <tr><th scope="row">Memory</th><td>A new stack frame for every call, so memory grows with the number of calls (O(n) here)</td><td>Only one copy of each variable, reused each time (O(1) here)</td></tr>
+        <tr><th scope="row">If it goes wrong</th><td>No base case reached: stack overflow, the program crashes</td><td>Condition never met: an infinite loop, the program hangs</td></tr>
+        <tr><th scope="row">Speed</th><td>Usually slower: each call and return takes time</td><td>Usually faster</td></tr>
+        <tr><th scope="row">Code</th><td>Fewer lines and fewer variables; might be harder to trace</td><td>Can take more lines and be harder to understand for problems that are naturally recursive</td></tr>
+        <tr><th scope="row">Best for</th><td>Problems made of smaller copies of themselves: trees, merge sort, quick sort, backtracking</td><td>Simple repetition, very large inputs</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="also-links">See recursion in action: <a href="../merge-sort/">merge sort</a>, <a href="../quick-sort/">quick sort</a>, <a href="../tree-traversal/">depth-first traversal</a> and <a href="../maze-backtracking/">backtracking through a maze</a>.</p>
+  </section>
+
+  <section class="subtopic conv" aria-labelledby="conv-h">
+    <h2 id="conv-h">Convert it: fill in the blanks</h2>
+    <p>Exam questions often give you a recursive function and ask you to complete an iterative version (or the other way round). Pick a function, fill in the gaps and press <strong>Check gaps</strong>. Then <strong>trace both versions</strong> with the same input to see that they give the same result, and how differently they use the stack.</p>
+    <div class="conv-picker" role="group" aria-label="Choose a function to convert"></div>
+    <div class="conv-box" id="conv-area"></div>
+  </section>
+
+  <section class="panel exam-q" aria-labelledby="exam-h">
+    <h2 id="exam-h">Exam-style questions</h2>
+    <p>These questions are written in the style of OCR's exam papers and refer to the code above, with its line numbers. Write your answer first, then open the mark points.</p>
+    <ol class="parts">
+      <li><span class="part">(a)</span><div>
+        <p>Explain how the function <code>recursiveTotal()</code> shows the features of a recursive algorithm. Refer to line numbers in your answer. <span class="marks">[3]</span></p>
+        <button type="button" class="btn small" data-show="rec9">Show me in the animation</button>
+        <details class="live"><summary>Mark points</summary>
+          <p class="ms-note">1 mark each, to a maximum of 3. Points tick as the recursive animation shows each feature.</p>
+          <ul class="tick" id="ms"></ul>
+          <p class="tally" id="tally"></p>
+        </details>
+        <p class="tip-box">Name the line numbers. "It calls itself" on its own is weaker than "it calls itself on line 05 and line 07".</p>
+      </div></li>
+      <li><span class="part">(b)</span><div>
+        <p>Complete a trace table for <code>recursiveTotal(9)</code> and state the value it finally returns. <span class="marks">[5]</span></p>
+        <button type="button" class="btn small" data-show="rec9">Load recursiveTotal(9)</button>
+        <details class="live"><summary>Mark points</summary>
+          <ul class="tick" id="msb"></ul>
+          <p class="tally" id="tallyb"></p>
+        </details>
+        <div class="mistake">
+          <h3>Common mistake: stopping halfway</h3>
+          <p>Students often write the calls on the way down, then stop. That earns only half the table. Every "value + recursiveTotal(…)" row must be replaced by a number on the way back up: that is the <strong>unwinding</strong>.</p>
+          <p><strong>Method:</strong> on the way down, write one row per call with its value. Leave the return column as "value + the next call". When you reach the base case, work back up from the bottom row, replacing each call with the number it returned.</p>
+        </div>
+      </div></li>
+      <li><span class="part">(c)</span><div>
+        <p>Line 02 is changed to <code>if value = 1 then</code>. Explain what happens when <code>recursiveTotal(0)</code> is called. <span class="marks">[3]</span></p>
+        <button type="button" class="btn small" data-show="broken">Try it in the animation</button>
+        <details><summary>Mark points</summary><p class="ms-note">1 mark each, to a maximum of 3:</p><ul>
+          <li>0 is not equal to 1, so the base case is never met / the recursion never stops</li>
+          <li>The function keeps calling itself with -1, -2, -3 &hellip; (moving away from the base case)</li>
+          <li>Each call adds a new frame to the call stack&hellip;</li>
+          <li>&hellip;until the stack runs out of memory: a <strong>stack overflow</strong>, so the program crashes</li>
+        </ul></details>
+      </div></li>
+      <li><span class="part">(d)</span><div>
+        <p>Rewrite <code>recursiveTotal()</code> as an iterative function that returns the same value. <span class="marks">[4]</span></p>
+        <button type="button" class="btn small" data-show="iter">Show the iterative version</button>
+        <details><summary>Mark points</summary><p class="ms-note">1 mark each:</p><ul>
+          <li>A running total starts at 2 (the value the base case returned)</li>
+          <li>A loop that repeats while <code>value &gt; 1</code> (the opposite of the base case)</li>
+          <li>Adds <code>value</code> to the total on each pass</li>
+          <li>Subtracts 2 if <code>value MOD 3 = 0</code>, otherwise subtracts 1, then returns the total after the loop</li>
+        </ul>
+        <p class="ms-note">Model answer:</p>
+<pre class="model">function iterativeTotal(value)
+  total = 2
+  while value &gt; 1
+    total = total + value
+    if value MOD 3 = 0 then
+      value = value - 2
+    else
+      value = value - 1
+    endif
+  endwhile
+  return total
+endfunction</pre></details>
+      </div></li>
+      <li><span class="part">(e)</span><div>
+        <p>Explain why the iterative version uses less memory than the recursive version when <code>value</code> is large. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary><ul>
+          <li>Each recursive call adds a new frame to the stack (its own copy of <code>value</code> and the return address), so memory grows with <code>value</code></li>
+          <li>The iterative version uses one frame and updates the same variables each time round the loop</li>
+        </ul><p class="ms-note">Load 30 in each tab and compare the "Most frames" tile: 20 for the recursive version, 1 for the iterative one.</p></details>
+      </div></li>
+      <li><span class="part">(f)</span><div>
+        <p>A function <code>power(number, exponent)</code> returns <code>number</code> to the power of <code>exponent</code>, for any <code>exponent</code> of 0 or more. For example, <code>power(2, 3)</code> returns 8. Write the function <code>power()</code> using recursion. <span class="marks">[4]</span></p>
+        <details><summary>Mark points</summary><p class="ms-note">1 mark each:</p><ul>
+          <li>Function header with two parameters, <code>number</code> and <code>exponent</code></li>
+          <li>Base case: if <code>exponent</code> is 0, return 1</li>
+          <li>Recursive call with <code>exponent - 1</code>&hellip;</li>
+          <li>&hellip;multiplied by <code>number</code>, and the result returned</li>
+        </ul>
+        <p class="ms-note">Model answer:</p>
+<pre class="model">function power(number, exponent)
+  if exponent = 0 then
+    return 1
+  else
+    return number * power(number, exponent - 1)
+  endif
+endfunction</pre>
+        <p class="ms-note">Check it with a trace: power(2, 3) = 2 * power(2, 2) = 2 * 2 * power(2, 1) = 2 * 2 * 2 * power(2, 0) = 2 * 2 * 2 * 1 = 8.</p></details>
+      </div></li>
+      <li><span class="part">(g)</span><div>
+        <p>Give <strong>two</strong> benefits and <strong>two</strong> drawbacks of using recursion instead of iteration. <span class="marks">[4]</span></p>
+        <details><summary>Mark points</summary><p class="ms-note">Up to 2 marks for benefits:</p><ul>
+          <li>Uses fewer lines of code</li>
+          <li>Natural for algorithms that are inherently recursive, such as tree traversal, merge sort and quick sort</li>
+          <li>Uses fewer variables</li>
+          <li>More natural to read, write and understand for those problems</li>
+        </ul><p class="ms-note">Up to 2 marks for drawbacks:</p><ul>
+          <li>Too many calls may run out of memory: a stack overflow error</li>
+          <li>Each call makes new copies of its local variables, so more memory is needed</li>
+          <li>Execution is usually slower</li>
+          <li>Might be more difficult to trace</li>
+        </ul></details>
+      </div></li>
+      <li><span class="part">(h)</span><div>
+        <p>A recursive function, <code>countSteps</code>, counts how many steps it takes to reach 1: halve an even number, or multiply an odd number by 3 and add 1. For example, <code>countSteps(6)</code> returns 8. Complete the missing statements in the iterative version of the function. <span class="marks">[4]</span></p>
+        <div class="conv-box" data-conv="collatz"></div>
+        <details><summary>Mark points</summary><p class="ms-note">1 mark each:</p><ul>
+          <li><code>1</code></li>
+          <li><code>number DIV 2</code></li>
+          <li><code>steps + 1</code></li>
+          <li><code>steps</code></li>
+        </ul><p class="ms-note">The base case <code>number == 1</code> becomes the loop condition <code>number != 1</code>, and the <code>1 +</code> added on each return becomes <code>steps = steps + 1</code> on each pass.</p></details>
+      </div></li>
+    </ol>
+  </section>
+
+  <section class="subtopic" aria-labelledby="think-h">
+    <h2 id="think-h">Think about it</h2>
+    <ol>
+      <li>Load 10, 20 and 30 in the recursive tab and note the "Calls made" tile. About how many calls does <code>recursiveTotal(n)</code> make? Why does that make its time complexity O(n)?</li>
+      <li>Now compare the "Most frames" tile in both tabs for the same values. Why is the space complexity O(n) for the recursive version but O(1) for the iterative one, even though both have time complexity O(n)?</li>
+      <li>The iterative version adds 9 first, then 7, 6 &hellip; The recursive version adds 2 + 3 first, on the way back up. Why do they still give the same answer? Would the order matter if line 05 used subtraction instead of addition?</li>
+      <li>Tick "Break the base case" and load 0. Why does each call move <em>away</em> from the base case? Which values still work with the broken line, and why?</li>
+      <li>Python stops a program with a <code>RecursionError</code> after about 1000 nested calls, even if the computer has plenty of memory left. Why might a language set a limit like this? What would happen in Python if you called a recursive version of this function with 3000?</li>
+      <li>A recursive function can have more than one base case. Rewrite <code>recursiveTotal</code> with a second base case so that <code>recursiveTotal(2)</code> returns 4 without making another call. Does it change the answer for 9?</li>
+      <li>Depth-first traversal is often written recursively. If you wrote it with a loop instead, what data structure would you need to keep track of where to go back to? (Hint: what is the call stack?)</li>
+    </ol>
+  </section>
 
   <p class="no-print"><a href="../../component-02/2-2-problem-solving-programming.html#s2-2-1">Back to 2.2.1 Programming techniques</a></p>
 </main>
@@ -116,6 +306,8 @@
     <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
   </div>
 </footer>
+<script src="../hide-code.js"></script>
 <script src="recursion-trace.js"></script>
+<script src="convert.js"></script>
 </body>
 </html>
