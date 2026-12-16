@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thinking abstractly | A-Level Computer Science resources</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../animation.css">
+<link rel="stylesheet" href="abstraction.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../index.html"><img src="../../assets/img/cs-logo.svg" alt="" width="46" height="46"><span class="site-name">Computer Science<span>A-Level resources · OCR H446</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../component-01/index.html">Component 01</a></li>
+      <li><a href="../../component-02/index.html">Component 02</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap c02">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-1-computational-thinking.html">2.1 Elements of computational thinking</a></li><li aria-current="page">Thinking abstractly</li></ol></nav>
+
+  <h1><span class="spec-code">2.1.1</span> Thinking abstractly</h1>
+  <p class="lead"><strong>Abstraction</strong> means removing the details of a problem that are not needed, and simplifying what is left, so that you can focus on the parts that matter. The result is a <strong>model</strong>: it is not reality, and what you keep depends on what the model is <strong>for</strong>. On this page you will strip a map and two simulators down to their models, sort details for different purposes, spot what a model costs you, and build models of your own.</p>
+
+  <section class="panel key-panel" aria-labelledby="key-h">
+    <h2 id="key-h">The key ideas</h2>
+    <div class="key-grid">
+      <div class="key-card">
+        <h3>What is abstraction?</h3>
+        <ul>
+          <li>Removing unnecessary elements from a problem</li>
+          <li>Simplifying a complex problem</li>
+          <li>Focusing on only the necessary parts</li>
+        </ul>
+      </div>
+      <div class="key-card">
+        <h3>Why do we need it?</h3>
+        <ul>
+          <li>Reality is too complex to model every detail</li>
+          <li>Much of the detail isn't relevant to the purpose of the program</li>
+          <li>Computers have limited memory and processing power</li>
+        </ul>
+      </div>
+      <div class="key-card">
+        <h3>The two words to use</h3>
+        <p class="two-words"><span>Remove</span><span>Simplify</span></p>
+        <p>When you give an example, say which detail is <strong>removed</strong> or <strong>simplified</strong>, and why it isn't needed for this purpose.</p>
+      </div>
+      <div class="key-card">
+        <h3>What are the benefits?</h3>
+        <ul>
+          <li>Less memory and processing needed</li>
+          <li>Less complex code, so less time and effort to program</li>
+          <li>More likely to finish the program successfully</li>
+          <li>Focus stays on the core of the problem, so the program is more likely to solve it</li>
+        </ul>
+      </div>
+    </div>
+    <div class="asks">
+      <h3>Four ways a question can ask about it</h3>
+      <p>You will usually be given a scenario. Be ready to explain:</p>
+      <ol>
+        <li>how abstraction <strong>could be applied</strong> to it;</li>
+        <li>how abstraction <strong>has been applied</strong> to it;</li>
+        <li>how <strong>further abstraction</strong> could be applied (something not removed or simplified yet);</li>
+        <li>how the abstraction <strong>differs from reality</strong>.</li>
+      </ol>
+      <p>Each time, apply the benefits to the scenario too: say what it saves or makes easier <em>for this program</em>.</p>
+    </div>
+    <div class="warmup" data-fill>
+      <p class="warmup-h"><strong>Warm-up:</strong> complete the description. Use each word once: <code>model</code>, <code>purpose</code>, <code>remove</code>, <code>simplify</code>, <code>unnecessary</code>.</p>
+      <p class="gap-line">Abstraction is when we <input class="gap" data-a="remove" aria-label="Gap 1"> the <input class="gap" data-a="unnecessary" aria-label="Gap 2"> details of a problem and <input class="gap" data-a="simplify" aria-label="Gap 3"> the rest. The result is a <input class="gap" data-a="model" aria-label="Gap 4">, and which details it keeps depends on its <input class="gap" data-a="purpose" aria-label="Gap 5">.</p>
+      <div class="ws-buttons"><button type="button" class="btn small fill-check">Check</button><button type="button" class="btn small fill-show">Show answers</button><span class="ws-result fill-result" aria-live="polite"></span></div>
+    </div>
+  </section>
+
+  <!-- ===================== 1. Abstraction slider ===================== -->
+  <section class="act" id="slider" aria-labelledby="slider-h">
+    <h2 id="slider-h"><span class="act-n">1</span> From reality to model</h2>
+    <p class="act-intro">Choose a scenario, then move from <strong>reality</strong> to the <strong>model</strong> one step at a time. Before each step, predict what goes next. Watch what is removed, what is simplified and what is kept.</p>
+    <div class="version-tabs" role="tablist" aria-label="Scenario">
+      <button type="button" role="tab" class="version-tab" data-scene="tube" aria-selected="true">Underground map<span>A passenger planning a journey</span></button>
+      <button type="button" role="tab" class="version-tab" data-scene="driving" aria-selected="false" tabindex="-1">Driving simulator<span>Learner drivers practising</span></button>
+      <button type="button" role="tab" class="version-tab" data-scene="flight" aria-selected="false" tabindex="-1">Flight simulator<span>Training airline pilots</span></button>
+    </div>
+    <div class="slider-layout">
+      <div class="panel scene-panel">
+        <div class="scene-wrap"><svg class="scene" id="scene" role="img" aria-labelledby="lvl-title"></svg></div>
+        <div class="lvl-bar">
+          <button type="button" class="btn" id="lvl-back" aria-label="Back one step">◀ Back</button>
+          <div class="lvl-range">
+            <input type="range" id="lvl" min="0" max="4" step="1" value="0" aria-label="Level of abstraction" list="lvl-ticks">
+            <div class="lvl-ends" aria-hidden="true"><span>Reality</span><span>Model</span></div>
+          </div>
+          <button type="button" class="btn primary" id="lvl-next">Next step ▶</button>
+        </div>
+      </div>
+      <div class="panel info-panel" aria-live="polite">
+        <p class="lvl-count" id="lvl-count">Step 0 of 4</p>
+        <h3 id="lvl-title">Reality</h3>
+        <p id="lvl-text"></p>
+        <ul class="changes" id="lvl-changes"></ul>
+        <div class="predict" id="predict" hidden>
+          <p class="predict-q" id="predict-q"></p>
+          <div class="predict-opts" id="predict-opts" role="group" aria-label="Your prediction"></div>
+          <p class="predict-fb" id="predict-fb"></p>
+        </div>
+        <label class="pred-toggle"><input type="checkbox" id="predict-on" checked> Predict first: answer a question before each step</label>
+      </div>
+    </div>
+    <p class="scene-note" id="scene-note">The underground map is our own rough sketch of a few central London stations, with made-up line names and colours. It is not the real map, but it is drawn the same way: Harry Beck's 1931 design is a famous abstraction.</p>
+  </section>
+
+  <!-- ===================== 2. Keep, simplify or remove ===================== -->
+  <section class="act" id="sort" aria-labelledby="sort-h">
+    <h2 id="sort-h"><span class="act-n">2</span> Keep, simplify or remove?</h2>
+    <p class="act-intro">Read the purpose. Put each detail in a column: drag it, or use its buttons. Press <strong>Check</strong> to see why. Then press <strong>Change the purpose</strong>: the same details, a new purpose. Which ones move?</p>
+    <div class="version-tabs" role="tablist" aria-label="Scenario">
+      <button type="button" role="tab" class="version-tab" data-set="driving" aria-selected="true">Driving simulator</button>
+      <button type="button" role="tab" class="version-tab" data-set="flight" aria-selected="false" tabindex="-1">Flight simulator</button>
+      <button type="button" role="tab" class="version-tab" data-set="tube" aria-selected="false" tabindex="-1">Underground map</button>
+    </div>
+    <div class="panel sort-panel">
+      <p class="purpose"><span class="purpose-lab" id="purpose-lab">Purpose</span> <span id="purpose"></span></p>
+      <div class="pool" id="pool" data-bin="pool" aria-label="Details to sort"></div>
+      <div class="bins">
+        <div class="bin" data-bin="K"><h3>Keep as it is</h3><div class="bin-body" data-bin="K"></div></div>
+        <div class="bin" data-bin="S"><h3>Simplify</h3><div class="bin-body" data-bin="S"></div></div>
+        <div class="bin" data-bin="R"><h3>Remove</h3><div class="bin-body" data-bin="R"></div></div>
+      </div>
+      <div class="ws-buttons">
+        <button type="button" class="btn small" id="sort-check">Check</button>
+        <button type="button" class="btn small" id="sort-show">Show answers</button>
+        <button type="button" class="btn small" id="sort-reset">Start again</button>
+        <button type="button" class="btn small primary" id="sort-twist">Change the purpose</button>
+        <span class="ws-result" id="sort-result" aria-live="polite"></span>
+      </div>
+      <div class="sort-why" id="sort-why" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 3. Why abstract it? ===================== -->
+  <section class="act" id="why" aria-labelledby="why-h">
+    <h2 id="why-h"><span class="act-n">3</span> Why abstract it? Give the reason</h2>
+    <p class="act-intro">Exam questions often ask for the <strong>reasons</strong> for abstraction or its <strong>benefits</strong>. Either way, a full answer has three parts: the detail that is removed or simplified, the general <strong>benefit</strong>, and what that benefit means <strong>for this program</strong>. For each row, choose the benefit, then choose how it applies to the scenario.</p>
+    <div class="panel">
+      <table class="trace why-table">
+        <colgroup><col class="c-abs"><col class="c-ben"></colgroup>
+        <thead><tr><th scope="col">The abstraction</th><th scope="col">The benefit, and what it means for this program</th></tr></thead>
+        <tbody id="why-body"></tbody>
+      </table>
+      <div class="ws-buttons"><button type="button" class="btn small" id="why-check">Check</button><button type="button" class="btn small" id="why-show">Show answers</button><span class="ws-result" id="why-result" aria-live="polite"></span></div>
+      <div class="why-model" id="why-model" hidden></div>
+    </div>
+    <div class="frame">
+      <h3>Writing frame for a "why" answer</h3>
+      <p><span class="fr fr1">[Detail]</span> is <span class="fr fr2">removed / simplified</span> because it isn't needed to <span class="fr fr3">[purpose]</span>. This <span class="fr fr4">[benefit]</span>, so <span class="fr fr5">[what that means for this program]</span>.</p>
+      <p class="ms-note">Example: <em>The houses on the ground are simplified to plain areas because they aren't needed to practise landing. This reduces the processing needed, so the simulator responds instantly to the pilot's controls.</em> A benefit on its own, such as "it saves memory", usually earns only one mark: the second mark is for applying it.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 3. Reality vs model ===================== -->
+  <section class="act" id="reality" aria-labelledby="real-h">
+    <h2 id="real-h"><span class="act-n">4</span> Reality vs model: what does it cost?</h2>
+    <p class="act-intro">A model is useful because details are missing. But every missing detail is something the model can't tell you. Compare the two maps, then match each difference to what it costs the user.</p>
+    <div class="compare">
+      <figure class="panel"><figcaption>Reality (a rough sketch)</figcaption><svg class="scene small-map" id="map-real" role="img" aria-label="Sketch of the stations in their true positions"></svg></figure>
+      <figure class="panel"><figcaption>The model</figcaption><svg class="scene small-map" id="map-model" role="img" aria-label="The schematic model of the same stations"></svg></figure>
+    </div>
+    <div class="panel">
+      <fieldset class="tog-pick" id="dist-q">
+        <legend id="dist-legend"></legend>
+        <label><input type="radio" name="distq" value="V"> Victoria</label>
+        <label><input type="radio" name="distq" value="H"> Holborn</label>
+        <label><input type="radio" name="distq" value="same"> They are the same distance</label>
+      </fieldset>
+      <div class="ws-buttons"><button type="button" class="btn small" id="dist-check">Check</button><span class="ws-result" id="dist-result" aria-live="polite"></span></div>
+    </div>
+    <div class="panel" data-match id="match">
+      <h3>Match each difference to its cost</h3>
+      <table class="trace match-table">
+        <colgroup><col class="c-mod"><col class="c-diff"><col class="c-cost"></colgroup>
+        <thead><tr><th scope="col">Model</th><th scope="col">How it differs from reality</th><th scope="col">What it costs the user</th></tr></thead>
+        <tbody id="match-body"></tbody>
+      </table>
+      <div class="ws-buttons"><button type="button" class="btn small" id="match-check">Check</button><button type="button" class="btn small" id="match-show">Show answers</button><span class="ws-result" id="match-result" aria-live="polite"></span></div>
+    </div>
+
+    <div class="panel" id="plan-act">
+      <h3>Spot the abstraction in a plan</h3>
+      <p>A café owner wants a program to take table bookings. The programmer starts from this plan of the café. Tick every way abstraction <strong>has been used</strong> to draw it.</p>
+      <div class="plan-grid">
+        <svg class="plan" viewBox="0 0 600 340" role="img" aria-label="Plan of a café, drawn with simple shapes and labels"><rect x="4" y="4" width="592" height="332" class="p-room"/><rect x="4" y="4" width="592" height="46" class="p-fix"/><text x="300.0" y="32.0" text-anchor="middle">Counter</text><rect x="470" y="50" width="126" height="90" class="p-fix"/><text x="533.0" y="100.0" text-anchor="middle">Kitchen</text><circle cx="80" cy="110" r="34" class="p-obj"/><text x="80" y="115" text-anchor="middle">Table 1</text><circle cx="190" cy="110" r="34" class="p-obj"/><text x="190" y="115" text-anchor="middle">Table 2</text><circle cx="300" cy="110" r="34" class="p-obj"/><text x="300" y="115" text-anchor="middle">Table 3</text><rect x="40" y="190" width="110" height="56" class="p-obj"/><text x="95.0" y="215.0" text-anchor="middle">Table 4</text><text x="95.0" y="231.0" text-anchor="middle">(sofa)</text><rect x="190" y="190" width="110" height="56" class="p-obj"/><text x="245.0" y="223.0" text-anchor="middle">Table 5</text><rect x="340" y="190" width="110" height="56" class="p-obj"/><text x="395.0" y="223.0" text-anchor="middle">Table 6</text><rect x="4" y="290" width="90" height="46" class="p-fix"/><text x="49.0" y="318.0" text-anchor="middle">Door</text><rect x="200" y="300" width="240" height="36" class="p-fix"/><text x="320.0" y="323.0" text-anchor="middle">Window</text><rect x="490" y="250" width="106" height="86" class="p-fix"/><text x="543.0" y="298.0" text-anchor="middle">Toilets</text></svg>
+        <div>
+          <div class="ticks" id="plan-ticks"></div>
+          <div class="ws-buttons"><button type="button" class="btn small" id="plan-check">Check</button><button type="button" class="btn small" id="plan-show">Show answers</button><span class="ws-result" id="plan-result" aria-live="polite"></span></div>
+        </div>
+      </div>
+      <p class="ms-note">Plans like this come up often. Look for: shapes instead of real objects, labels or names instead of pictures, no scale, no colour or decoration, and only the things the program needs.</p>
+    </div>
+    <div class="mistake">
+      <h3>Common mistakes</h3>
+      <p><strong>"It removes detail" on its own scores little.</strong> Name the detail from the scenario, say whether it is removed or simplified, and say why it isn't needed for this purpose.</p>
+      <p><strong>A model isn't just a worse copy of reality.</strong> It is built for one purpose. The same detail can be essential for one purpose and useless for another, as the engineer's plan in activity 2 shows.</p>
+      <p><strong>Abstraction doesn't mean simplifying everything.</strong> A pilot training simulator keeps the cockpit exactly as it is, because the skills must transfer to the real aircraft.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 4. Build the model ===================== -->
+  <section class="act" id="build" aria-labelledby="build-h">
+    <h2 id="build-h"><span class="act-n">5</span> Build the model</h2>
+    <p class="act-intro">Devising an abstract model means turning a real situation into things a program can store and rules it can follow. Fill in the gaps.</p>
+    <div class="version-tabs" role="tablist" aria-label="Model to build">
+      <button type="button" role="tab" class="version-tab" data-build="graph" aria-selected="true" aria-controls="build-graph">Journey planner<span>The underground as a graph</span></button>
+      <button type="button" role="tab" class="version-tab" data-build="car" aria-selected="false" aria-controls="build-car" tabindex="-1">Driving simulator<span>The car as variables and rules</span></button>
+    </div>
+
+    <div class="panel build-panel" id="build-graph" role="tabpanel">
+      <p>A journey planner app doesn't need a picture at all. It models the network as a <strong>graph</strong>, which is all a route-finding algorithm such as <a href="../dijkstra/">Dijkstra's</a> or <a href="../a-star/">A*</a> needs.</p>
+      <div class="build-grid">
+        <svg class="scene small-map" id="map-build" role="img" aria-label="The schematic model, used to find each station's neighbours"></svg>
+        <div>
+          <div data-fill class="fill-block">
+            <h3>Step 1: what does each part become?</h3>
+            <p class="gap-line">Each station becomes a <input class="gap" data-a="node|vertex" aria-label="Station becomes a">.</p>
+            <p class="gap-line">Two stations next to each other on a line are joined by an <input class="gap" data-a="edge|arc" aria-label="Joined by an">.</p>
+            <p class="gap-line">A number on each connection, such as the journey time in minutes, is called a <input class="gap" data-a="weight|cost" aria-label="The number is called a">.</p>
+            <div class="ws-buttons"><button type="button" class="btn small fill-check">Check</button><button type="button" class="btn small fill-show">Show answers</button><span class="ws-result fill-result" aria-live="polite"></span></div>
+          </div>
+          <div class="fill-block" id="nbr-block">
+            <h3>Step 2: list the neighbours</h3>
+            <p>Use the model map. Type the stations next to each one, separated by commas, in any order.</p>
+            <div id="nbr-rows"></div>
+            <div class="ws-buttons"><button type="button" class="btn small" id="nbr-check">Check</button><button type="button" class="btn small" id="nbr-show">Show answers</button><span class="ws-result" id="nbr-result" aria-live="polite"></span></div>
+          </div>
+          <div class="fill-block" id="keep-block">
+            <h3>Step 3: what has the graph left out?</h3>
+            <p>Tick every detail of the real railway that the graph <strong>does not</strong> store.</p>
+            <div class="ticks" id="keep-ticks"></div>
+            <div class="ws-buttons"><button type="button" class="btn small" id="keep-check">Check</button><span class="ws-result" id="keep-result" aria-live="polite"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel build-panel" id="build-car" role="tabpanel" hidden>
+      <p>A driving simulator has to store the state of the car and follow rules to update it. Everything about the real engine, tyres and road surface is reduced to a few variables and simple rules: the <strong>simplified physics</strong> from the revision card.</p>
+      <div data-fill class="fill-block">
+        <h3>Step 1: choose the data types</h3>
+        <table class="trace var-table">
+          <colgroup><col class="c-det"><col class="c-id"><col class="c-type"></colgroup>
+          <thead><tr><th scope="col">Detail kept</th><th scope="col">Identifier</th><th scope="col">Data type</th></tr></thead>
+          <tbody>
+            <tr><td>How fast the car is going, in km/h (e.g. 47.5)</td><td><code>speed</code></td><td><input class="gap" data-a="real|float" aria-label="Data type of speed"></td></tr>
+            <tr><td>Which gear the car is in (1 to 5)</td><td><code>gear</code></td><td><input class="gap" data-a="integer|int" aria-label="Data type of gear"></td></tr>
+            <tr><td>Whether the headlights are on</td><td><code>lightsOn</code></td><td><input class="gap" data-a="boolean|bool" aria-label="Data type of lightsOn"></td></tr>
+            <tr><td>The weather setting (e.g. "rain")</td><td><code>weather</code></td><td><input class="gap" data-a="string|str" aria-label="Data type of weather"></td></tr>
+          </tbody>
+        </table>
+        <div class="ws-buttons"><button type="button" class="btn small fill-check">Check</button><button type="button" class="btn small fill-show">Show answers</button><span class="ws-result fill-result" aria-live="polite"></span></div>
+      </div>
+      <div data-fill class="fill-block">
+        <h3>Step 2: turn the rules into code</h3>
+        <p>The simulator's rules, in words:</p>
+        <ol class="rules">
+          <li>The brake slows the car down by 2 km/h each time the car is updated.</li>
+          <li>The accelerator speeds it up by 1 km/h each time.</li>
+          <li>The speed can never go below 0.</li>
+          <li>The top speed is 70 km/h, or 50 km/h when it is raining.</li>
+        </ol>
+        <pre class="gap-code"><code>procedure updateSpeed(brakePressed, acceleratorPressed)
+    if brakePressed then
+        speed = speed - <input class="gap code-gap" data-a="2" aria-label="Brake amount">
+    elseif acceleratorPressed then
+        speed = speed + <input class="gap code-gap" data-a="1" aria-label="Accelerator amount">
+    endif
+    if speed &lt; 0 then
+        speed = <input class="gap code-gap" data-a="0" aria-label="Lowest speed">
+    endif
+    if weather == "rain" then
+        topSpeed = <input class="gap code-gap" data-a="50" aria-label="Top speed in rain">
+    else
+        topSpeed = 70
+    endif
+    if speed <input class="gap code-gap" data-a="&gt;|&gt;=" aria-label="Comparison operator"> topSpeed then
+        speed = <input class="gap code-gap wide" data-a="topSpeed" aria-label="Value when too fast">
+    endif
+endprocedure</code></pre>
+        <div class="ws-buttons"><button type="button" class="btn small fill-check">Check</button><button type="button" class="btn small fill-show">Show answers</button><span class="ws-result fill-result" aria-live="polite"></span></div>
+        <p class="ms-note">Rain in the real world means slippery roads, spray and poor visibility. In this model it is one string and one rule. That is abstraction: the effect is kept, the detail is not.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 5. Exam-style questions ===================== -->
+  <section class="panel exam-q" aria-labelledby="exam-h">
+    <h2 id="exam-h"><span class="act-n">6</span> Exam-style questions</h2>
+    <p>These questions are written in the style of OCR's exam papers. Answer each one first, then open the mark points. In every answer, <strong>apply it to the scenario</strong>: name the detail from the question.</p>
+    <ol class="parts">
+      <li><span class="part">Q1</span><div>
+        <p>A company is writing a flight simulator to train airline pilots to land in bad weather.</p>
+        <p>(a) State what is meant by abstraction. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 2.</p>
+          <ul><li>Removing unnecessary details / elements from a problem</li><li>Simplifying a (complex) problem</li><li>Focusing on only the necessary parts</li></ul>
+        </details>
+        <p>(b) Identify <strong>two</strong> details of a real flight that could be removed or simplified in the simulator. Justify each one. <span class="marks">[4]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark for each detail, 1 mark for each justification. Maximum 2 details.</p>
+          <ul>
+            <li>Passengers / cabin crew / food service removed&hellip; they don't change how the pilot lands the aircraft</li>
+            <li>Houses, cars and trees on the ground removed or simplified&hellip; the pilot only needs the runway and landmarks / saves processing</li>
+            <li>Birds removed&hellip; not part of the skill being trained</li>
+            <li>Clouds simplified (e.g. to a cloud base height)&hellip; only their effect on what the pilot can see matters</li>
+            <li>Other aircraft simplified to symbols&hellip; the pilot needs their position, not what they look like</li>
+          </ul>
+        </details>
+        <p>(c) Explain why the cockpit instruments should <strong>not</strong> be simplified in this simulator. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul><li>Pilots need to learn the layout of the real cockpit / the skills must transfer to the real aircraft&hellip;</li><li>&hellip;so a simplified panel could lead to a pilot misreading or not finding a real instrument (safety)</li></ul>
+        </details>
+        <p>(d) Describe <strong>one</strong> difference between the simulator and reality, and <strong>one</strong> problem this difference could cause. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>Difference, e.g. there is no real danger / no real movement or forces / the weather is simplified</li>
+            <li>Problem, e.g. the pilot may not feel the same stress, so may react differently in a real aircraft / real weather may behave in ways the simulator never showed</li>
+          </ul>
+        </details>
+        <p>(e) Explain why abstraction is needed when creating this flight simulator. <span class="marks">[4]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 4. To get full marks the reasons must be applied to the flight simulator.</p>
+          <ul>
+            <li>Reality is too complex to simulate every detail / some details are unnecessary for training pilots</li>
+            <li>Reduces the memory / processing needed&hellip; so the simulator can run in real time and respond instantly to the controls</li>
+            <li>Reduces the complexity of the code / programming time and effort&hellip; so the simulator is ready (and cheaper) for pilots to use sooner</li>
+            <li>Increases the chance of the simulator being finished successfully / with fewer errors</li>
+            <li>Keeps the focus on the core of the problem&hellip; so the programmers spend their effort on realistic landings and emergencies, which is what the pilots are training for</li>
+          </ul>
+        </details>
+      </div></li>
+
+      <li><span class="part">Q2</span><div>
+        <p>A driving school uses a driving simulator so that learner drivers can practise before their test.</p>
+        <p>(a) Explain <strong>two</strong> ways abstraction could be used in the driving simulator. <span class="marks">[4]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark for each way, 1 mark for each explanation. Maximum 2 ways.</p>
+          <ul>
+            <li>Remove details in the background (e.g. crowds, shop signs)&hellip; they don't affect how the learner drives</li>
+            <li>Simplify the functions on the car dashboard (e.g. speed and fuel only)&hellip; the learner only needs the information used while driving</li>
+            <li>Simplify the controls&hellip; the learner can focus on the driving skills being tested</li>
+            <li>Simplify the physics (e.g. grip, braking)&hellip; the exact behaviour of the engine and tyres isn't needed to practise road skills</li>
+            <li>Simplify the weather (e.g. a few settings)&hellip; only the effect on grip and visibility matters</li>
+          </ul>
+        </details>
+        <p>(b) Explain <strong>two</strong> benefits to the programmers of using abstraction when writing the simulator. <span class="marks">[4]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark for each benefit, 1 mark for each explanation. Maximum 2 benefits.</p>
+          <ul>
+            <li>Reduces the memory / processing needed&hellip; fewer details have to be stored and drawn</li>
+            <li>Reduces the complexity of the code&hellip; so there are fewer errors</li>
+            <li>Reduces programming time and effort&hellip; fewer features to write and test</li>
+            <li>Increases the chance of finishing the program successfully</li>
+            <li>The focus is on the core parts of the program rather than extras&hellip; so it is more likely to solve the problem (help learners pass)</li>
+          </ul>
+        </details>
+        <p>(c) The simulator must still show pedestrians on crossings and traffic lights. Explain why. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul><li>They are hazards / rules the learner must react to on a real road&hellip;</li><li>&hellip;so they are necessary for the purpose of the simulator (practising for the test)</li></ul>
+        </details>
+        <p>(d) The simulator already removes the crowds and simplifies the dashboard. Describe <strong>one further</strong> way abstraction could be applied to the simulator, and explain why it is suitable. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>A further detail removed or simplified, which is not already in the question, e.g. remove the radio and air conditioning / remove the shop signs / simplify the buildings to plain blocks / simplify the weather to a few settings&hellip;</li>
+            <li>&hellip;with a reason linked to learning to drive, e.g. it doesn't affect how the learner drives / less processing needed</li>
+          </ul>
+          <p class="ms-note">"Further" means a new detail: repeating the crowds or the dashboard scores nothing.</p>
+        </details>
+      </div></li>
+
+      <li><span class="part">Q3</span><div>
+        <p>A transport company gives passengers a map of its underground railway. The map is an abstraction of the real network.</p>
+        <p>(a) Identify <strong>two</strong> details of the real network that are not shown on the map. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 2.</p>
+          <ul><li>The true distances between stations</li><li>The true positions / geography of the stations</li><li>The bends / real route of the track</li><li>Streets and buildings above ground</li><li>How deep the tunnels are</li></ul>
+        </details>
+        <p>(b) Describe how abstraction <strong>has been applied</strong> to the way the lines are drawn on the map. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul><li>The bends / real route of the track have been simplified to straight lines (across, up and down or at 45°)&hellip;</li><li>&hellip;and the stations are evenly spaced, so the true distances have been removed</li></ul>
+        </details>
+        <p>(c) Explain why the map shows the order of the stations on each line, but not the distances between them. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul><li>Passengers need to know which stop to get off at / where to change lines</li><li>Distances don't help to plan the route, so leaving them out makes the map simpler / clearer to read</li></ul>
+        </details>
+        <p>(d) Explain <strong>one</strong> benefit to passengers of the map being an abstraction. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul><li>It is simpler / clearer / easier to read&hellip;</li><li>&hellip;so a passenger can quickly see which line to take, how many stops and where to change</li></ul>
+        </details>
+        <p>(e) An engineer is planning repairs to the track. Explain why the passenger map is <strong>not</strong> suitable for the engineer. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul><li>The engineer needs the true distances / exact route / bends / depth of the track&hellip;</li><li>&hellip;which were removed because passengers don't need them: the abstraction depends on the purpose</li></ul>
+        </details>
+      </div></li>
+
+      <li><span class="part">Q4</span><div>
+        <p>A program will simulate a lift in a six-storey building, to test how long people wait.</p>
+        <p>(a) Identify <strong>three</strong> items of data the simulation would need to store about the lift. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 3.</p>
+          <ul><li>The floor the lift is on</li><li>The direction it is moving / whether it is stopped</li><li>The floors that have been requested (e.g. a queue of floors)</li><li>Whether the doors are open or closed</li><li>The number of people in the lift / the maximum it can carry</li></ul>
+        </details>
+        <p>(b) State <strong>two</strong> details of a real lift that the simulation could leave out. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 2. The detail must not affect waiting times.</p>
+          <ul><li>Its colour / decoration / mirrors</li><li>The music played inside</li><li>The names or appearance of the passengers</li><li>The cables and motor (the movement can be a time per floor)</li></ul>
+        </details>
+        <p>(c) The data type of each item is chosen as part of the model. Complete the table. <span class="marks">[2]</span></p>
+        <div data-fill class="fill-block">
+          <table class="trace var-table">
+            <colgroup><col class="c-det"><col class="c-id"><col class="c-type"></colgroup>
+            <thead><tr><th scope="col">Item</th><th scope="col">Identifier</th><th scope="col">Data type</th></tr></thead>
+            <tbody>
+              <tr><td>The floor the lift is on (0 to 5)</td><td><code>currentFloor</code></td><td><input class="gap" data-a="integer|int" aria-label="Data type of currentFloor"></td></tr>
+              <tr><td>Whether the doors are open</td><td><code>doorsOpen</code></td><td><input class="gap" data-a="boolean|bool" aria-label="Data type of doorsOpen"></td></tr>
+            </tbody>
+          </table>
+          <div class="ws-buttons"><button type="button" class="btn small fill-check">Check</button><span class="ws-result fill-result" aria-live="polite"></span></div>
+        </div>
+        <details><summary>Mark points</summary><ul><li>Integer</li><li>Boolean</li></ul></details>
+      </div></li>
+
+      <li><span class="part">Q5</span><div>
+        <p>A gym manager wants a program to book time on the equipment. A plan of the gym is shown below.</p>
+        <svg class="plan" viewBox="0 0 600 340" role="img" aria-label="Plan of a gym, drawn with simple shapes and labels"><rect x="4" y="4" width="592" height="332" class="p-room"/><rect x="4" y="4" width="200" height="44" class="p-fix"/><text x="104.0" y="31.0" text-anchor="middle">Reception</text><rect x="30" y="80" width="80" height="44" class="p-obj"/><text x="70.0" y="107.0" text-anchor="middle">Treadmill</text><rect x="130" y="80" width="80" height="44" class="p-obj"/><text x="170.0" y="107.0" text-anchor="middle">Treadmill</text><rect x="230" y="80" width="80" height="44" class="p-obj"/><text x="270.0" y="107.0" text-anchor="middle">Bike</text><rect x="30" y="160" width="120" height="60" class="p-obj"/><text x="90.0" y="195.0" text-anchor="middle">Weights</text><circle cx="260" cy="190" r="40" class="p-obj"/><text x="260" y="195" text-anchor="middle">Mats</text><rect x="400" y="4" width="196" height="120" class="p-fix"/><text x="498.0" y="69.0" text-anchor="middle">Studio</text><rect x="420" y="200" width="176" height="136" class="p-fix"/><text x="508.0" y="265.0" text-anchor="middle">Changing</text><text x="508.0" y="281.0" text-anchor="middle">rooms</text><rect x="4" y="290" width="90" height="46" class="p-fix"/><text x="49.0" y="318.0" text-anchor="middle">Door</text></svg>
+        <p>(a) State <strong>three</strong> ways that abstraction has been used in the plan. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 3.</p>
+          <ul>
+            <li>Equipment and rooms are shown as simple shapes (rectangles / circles)</li>
+            <li>Items are shown by a label / name only, not a picture</li>
+            <li>It is not drawn to scale / no sizes or distances are shown</li>
+            <li>No colours, textures or decoration</li>
+            <li>Only the items needed are shown (e.g. no people, mirrors or water fountains)</li>
+            <li>It is a flat 2D view from above</li>
+          </ul>
+        </details>
+        <p>(b) Explain <strong>two</strong> benefits to the manager of using abstraction before the program code is written. <span class="marks">[4]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark for each benefit, 1 mark for each explanation applied to the gym. Maximum 2 benefits.</p>
+          <ul>
+            <li>It focuses on what the booking program needs (which equipment, where)&hellip; so the program is more likely to do what the manager wants</li>
+            <li>It reduces the complexity&hellip; so the program is quicker / cheaper to write and is ready sooner</li>
+            <li>Less data needs to be stored / processed (e.g. only a name and position for each item)&hellip; so the program runs faster / needs less memory</li>
+            <li>It is easier for the manager to check that the plan is right / understand it before coding starts&hellip; so mistakes are found early</li>
+          </ul>
+        </details>
+        <p>(c) Explain the need for abstraction when producing this program. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 3.</p>
+          <ul>
+            <li>A real gym is too complex to represent every detail</li>
+            <li>Most details (e.g. colours, exact sizes, people) are not relevant to booking equipment</li>
+            <li>Removing them reduces the memory / processing needed</li>
+            <li>It makes the program simpler / quicker to design and write</li>
+            <li>It lets the programmer focus on the important parts: the equipment, its position and when it is free</li>
+          </ul>
+        </details>
+      </div></li>
+
+      <li><span class="part">Q6</span><div>
+        <p>Priya is creating an online multiplayer game in which players build their own farm. Each farm can have animals, crops and buildings. Players can buy new animals, sell what they grow and visit other players' farms.</p>
+        <p>Describe how Priya could use abstraction in the design of her farm game. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 3. Points must be about the farm game.</p>
+          <ul>
+            <li>Remove details that aren't needed for playing, e.g. real animal behaviour / weather / the seasons / the cost of feed</li>
+            <li>Simplify the graphics, e.g. animals and crops shown as simple images / icons</li>
+            <li>Represent each animal or crop by only a few properties, e.g. type, value, age / growth stage</li>
+            <li>Simplify how crops grow, e.g. a timer instead of real growing conditions</li>
+            <li>Focus on the main features: building a farm, buying and selling, and visiting other farms</li>
+          </ul>
+        </details>
+      </div></li>
+
+      <li><span class="part">Q7</span><div>
+        <p>A city tram company wants a computer system to show where each of its trams is and any faults on the tracks. It uses abstraction to create a virtual model of the tram network.</p>
+        <p>(a) Define the term &lsquo;abstraction&rsquo;. <span class="marks">[1]</span></p>
+        <details><summary>Mark points</summary>
+          <ul><li>Removing unnecessary details / simplifying a problem / focusing on only the necessary parts</li></ul>
+        </details>
+        <p>(b) Identify <strong>two</strong> reasons why abstraction is needed in the tram network program. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 2.</p>
+          <ul>
+            <li>The real network is too complex to represent every detail</li>
+            <li>To remove details that aren't needed to track trams / faults (e.g. passengers, buildings)</li>
+            <li>To reduce the memory / processing needed</li>
+            <li>To reduce the time / effort / complexity of programming</li>
+            <li>To focus on the key data: tram positions, stops and faults</li>
+          </ul>
+        </details>
+        <p>(c) Describe <strong>one</strong> difference between the virtual tram network and the real one. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark for the difference, 1 mark for describing it.</p>
+          <ul>
+            <li>The virtual network is not to scale / doesn't show true distances&hellip; stops are evenly spaced or in a straight line</li>
+            <li>Tram positions are only updated now and then&hellip; so a tram may be shown slightly behind where it really is</li>
+            <li>Details such as passengers / roads / buildings are not shown&hellip; only the tracks, stops, trams and faults</li>
+            <li>A fault is shown as a symbol or a message&hellip; not what has actually happened to the track</li>
+          </ul>
+        </details>
+      </div></li>
+    </ol>
+  </section>
+
+  <section class="subtopic" aria-labelledby="think-h">
+    <h2 id="think-h">Think about it</h2>
+    <ol>
+      <li>Is a more detailed simulator always a better one? Think about the cost, the time to write it and the hardware it needs, but also whether the skills transfer to the real thing.</li>
+      <li>The revision card says a driving simulator has <em>simplified</em> weather, not <em>removed</em> weather. Why would removing the weather completely be a bad idea for learner drivers?</li>
+      <li>Where else have you met abstraction in the course? Think about variables (a name for a memory location), high-level languages, the layers of a network protocol, and the graphs used by <a href="../dijkstra/">Dijkstra's</a> and <a href="../a-star/">A*</a>.</li>
+      <li>Sat nav apps keep the true distances that the underground map removes. Why does a sat nav need them, when an underground passenger does not?</li>
+    </ol>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/cs-logo-full.svg" alt="Computer Science Department" width="188" height="40">
+    <p>Resources to support the OCR A-level Computer Science specification (H446). Always check the
+    <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
+  </div>
+</footer>
+<script src="scenes.js"></script>
+<script src="abstraction.js"></script>
+</body>
+</html>
