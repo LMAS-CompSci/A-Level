@@ -1,0 +1,128 @@
+/* Extra styles for the linear search animation (on top of ../animation.css) */
+.search-for { margin: 0 0 0.5rem; font-size: 1.05rem; }
+.search-for strong { font-family: var(--mono); font-size: 1.3rem; color: #ffd166; }
+
+.search-stage {
+  position: relative;
+  height: 11rem;
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(0.72rem, 2.3vw, 1rem);
+}
+.search-stage .idx,
+.search-stage .cell,
+.search-stage .ptr {
+  position: absolute;
+  text-align: center;
+  transition: left 0.35s ease, background-color 0.2s, color 0.2s, border-color 0.2s, opacity 0.2s;
+}
+.search-stage .idx { top: 0; font-family: var(--mono); font-size: 0.8em; color: var(--muted); }
+.search-stage .cell {
+  top: 1.6em;
+  height: 2.8em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  background: var(--blue);
+  color: var(--slate);
+  border: 3px solid transparent;
+  box-sizing: border-box;
+}
+.search-stage .cell.out { background: transparent; border: 2px dashed var(--border); color: var(--muted); font-weight: 400; }
+.search-stage .cell.compare { background: #ffd166; border-color: #8a6100; color: var(--slate); }
+.search-stage .cell.found { background: #7bc8a4; border-color: #1e6b4a; color: var(--slate); }
+
+.search-stage .ptr {
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 0.85em;
+  line-height: 1.2;
+}
+.search-stage .ptr::before { content: "▲"; display: block; font-size: 0.9em; }
+.search-stage .ptr.start { top: 4.8em; color: #35c2b0; }
+.search-stage .ptr.mid { top: 6.9em; color: #ffd166; }
+.search-stage .ptr.end { top: 9em; color: var(--orange-text); }
+.search-stage .ptr.hidden { opacity: 0; }
+
+.swatch.out { background: transparent; border: 2px dashed var(--border); }
+
+.custom-input input.short { width: 6rem; }
+
+/* Output from the print statements */
+.output-h { margin-top: 1rem !important; }
+.console {
+  background: #0f1a1c;
+  color: #d7f5ef;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  min-height: 4.5em;
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  white-space: pre-wrap;
+  border-left: 4px solid #35c2b0;
+}
+.console .ret { color: #ffd166; }
+
+.stats dd.changed { color: #ffd166; }
+
+/* Long pseudocode lines wrap with a hanging indent (set in linear-search.js) */
+.code li { white-space: pre-wrap; }
+.code .word { white-space: nowrap; }
+
+@media print {
+  .search-stage .cell.out { border-color: #999; }
+  .console { background: #fff; color: #000; }
+}
+
+/* Predict the values that will be checked */
+.predict {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  background: var(--slate);
+  border-left: 4px solid #35c2b0;
+}
+.predict h3 { margin: 0 0 0.3rem; font-size: 1rem; color: #35c2b0; }
+.predict p { margin: 0 0 0.5rem; font-size: 0.95rem; }
+.predict strong { font-family: var(--mono); color: #ffd166; }
+.predict-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.predict input {
+  font: inherit;
+  padding: 0.45rem 0.6rem;
+  border: 2px solid var(--border);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+  width: min(14rem, 100%);
+  min-height: 44px;
+}
+.predict-result:empty { display: none; }
+.predict-result { margin-top: 0.6rem; font-size: 0.95rem; }
+.predict-result p { margin: 0.4rem 0 0; }
+.marks { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+.marks li {
+  font-family: var(--mono);
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border: 2px solid;
+}
+.marks li.ok { border-color: #7bc8a4; color: #7bc8a4; }
+.marks li.bad { border-color: #f28b82; color: #f28b82; }
+.marks li.missing { border-style: dashed; border-color: var(--muted); color: var(--muted); }
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* A mid-point of x.5 before DIV is applied: not a real position */
+.search-stage .ptr.mid.guess { color: #f28b82; }
+.predict details { margin: 0.5rem 0 0; font-size: 0.9rem; }
+.predict summary { cursor: pointer; color: var(--blue-text); min-height: 32px; }
+.predict details p { margin: 0.3rem 0 0; }
+
+/* Linear search has a single pointer, searchIndex */
+.search-stage.linear { height: 7.5em; }
+.search-stage .ptr.index { top: 4.8em; color: #ffd166; }

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear search | A-Level Computer Science resources</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../animation.css">
+<link rel="stylesheet" href="linear-search.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../index.html"><img src="../../assets/img/cs-logo.svg" alt="" width="46" height="46"><span class="site-name">Computer Science<span>A-Level resources · OCR H446</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../component-01/index.html">Component 01</a></li>
+      <li><a href="../../component-02/index.html">Component 02</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap c02">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-3-algorithms.html">2.3 Algorithms</a></li><li aria-current="page">Linear search</li></ol></nav>
+
+  <h1><span class="spec-code">2.3.1</span> Linear search</h1>
+  <p class="lead">Linear search checks each item in the list in turn, starting at position 0, until it finds the item or runs out of list. It is simple and works on any list, sorted or not, but a long list can mean a lot of checks.</p>
+
+  <div class="anim-layout std-layout">
+    <section class="panel vis-panel" aria-labelledby="vis-h">
+      <h2 id="vis-h" class="visually-hidden">Animation</h2>
+      <div class="controls" role="group" aria-label="Animation controls">
+        <button type="button" class="btn primary" id="play">Play</button>
+        <button type="button" class="btn" id="back" aria-label="Step back">◀ Step</button>
+        <button type="button" class="btn" id="forward" aria-label="Step forward">Step ▶</button>
+        <button type="button" class="btn" id="reset">Reset</button>
+        <label class="speed" for="speed">Speed
+          <input type="range" id="speed" min="1" max="5" step="1" value="3" aria-valuetext="Medium">
+        </label>
+        <button type="button" class="btn show-code" id="show-code" aria-controls="code-panel">Show code</button>
+      </div>
+
+      <ul class="legend strip" aria-label="Key">
+        <li><span class="swatch unsorted"></span> Not checked yet</li>
+        <li><span class="swatch out"></span> Checked, not a match</li>
+        <li><span class="swatch compare"></span> Being checked</li>
+        <li><span class="swatch sorted"></span> Found ✓</li>
+      </ul>
+      <p class="search-for">Searching for <strong id="search-item">–</strong></p>
+      <div class="search-stage linear" id="stage" role="img" aria-label="The list being searched"></div>
+
+      <p class="status" id="status" aria-live="polite"></p>
+      <dl class="stats">
+        <div><dt>searchIndex</dt><dd id="stat-index">–</dd></div>
+        <div><dt>Comparisons</dt><dd id="stat-comp">0</dd></div>
+        <div><dt>Step</dt><dd id="stat-step">0</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel code-panel" id="code-panel" aria-labelledby="code-h">
+      <div class="code-head">
+        <h2 id="code-h">OCR-style pseudocode</h2>
+        <button type="button" class="btn hide-code" id="hide-code" aria-controls="code-panel">Hide code</button>
+      </div>
+      <ol class="code" id="code" aria-label="Linear search pseudocode. The current line is highlighted."></ol>
+      <h2 class="output-h">Returned</h2>
+      <pre class="console" id="console" aria-live="polite"></pre>
+    </section>
+  </div>
+
+  <section class="panel setup-panel no-print" aria-labelledby="setup-h">
+    <h2 id="setup-h">Try it yourself</h2>
+    <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward, <kbd>R</kbd> reset, <kbd>C</kbd> hide or show the code.</p>
+      <form class="predict no-print" id="predict-form" aria-labelledby="predict-h">
+        <h3 id="predict-h">Predict first</h3>
+        <p>Before you press Play: how many items will be compared with <strong id="predict-item">–</strong> before the search stops?</p>
+        <div class="predict-row">
+          <label for="predict" class="visually-hidden">Number of comparisons</label>
+          <input type="text" id="predict" class="short" inputmode="numeric" autocomplete="off" placeholder="e.g. 5" aria-describedby="predict-result">
+          <button type="submit" class="btn">Check my prediction</button>
+        </div>
+        <div class="predict-result" id="predict-result" aria-live="polite"></div>
+      </form>
+      <form class="custom-input no-print" id="custom-form">
+        <div>
+          <label for="custom">List to search (2 to 16 whole numbers from 1 to 99, in any order). Change it, or just change the number to search for.</label>
+          <input type="text" id="custom" inputmode="numeric" autocomplete="off" placeholder="e.g. 27, 8, 61, 15, 42" aria-describedby="custom-error">
+        </div>
+        <div>
+          <label for="target">Search for</label>
+          <input type="text" id="target" class="short" inputmode="numeric" autocomplete="off" placeholder="e.g. 15" aria-describedby="custom-error">
+        </div>
+        <button type="submit" class="btn">Search</button>
+        <button type="button" class="btn" id="random">Random list</button>
+        <p class="input-error" id="custom-error" aria-live="polite"></p>
+      </form>
+  </section>
+
+  <p class="no-print"><a href="../../component-02/2-3-algorithms.html#s2-3-1">Back to 2.3.1 Algorithms</a></p>
+
+  <section class="subtopic" aria-labelledby="think-h">
+    <h2 id="think-h">Think about it</h2>
+    <ol>
+      <li>What is the smallest number of comparisons a linear search can make? What is the largest? How do these link to the best-case O(1) and worst-case O(n) time complexity?</li>
+      <li>Search for a number that is <em>not</em> in the list. How many comparisons are made? Why does the search have to check every item before it can say "Not found"?</li>
+      <li>Try the list <code>5, 9, 2, 9, 7</code> and search for <code>9</code>. Which 9 is found? Why does the search not carry on to find the other one?</li>
+      <li>The loop condition is <code>searchIndex &lt;= searchList.length-1</code>. Write it a different way that does the same job. What would go wrong if it was <code>searchIndex &lt;= searchList.length</code>?</li>
+      <li>Linear search works on an unsorted list, but binary search does not. For a sorted list of 1,000 items, what is the largest number of comparisons each search could need?</li>
+      <li>If you typed this function into Python, the line <code>return searchItem + " found @ location " + searchIndex</code> would crash when the list holds numbers. Why, and how would you fix it?</li>
+    </ol>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/cs-logo-full.svg" alt="Computer Science Department" width="188" height="40">
+    <p>Resources to support the OCR A-level Computer Science specification (H446). Always check the
+    <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
+  </div>
+</footer>
+<script src="../hide-code.js"></script>
+<script src="linear-search.js"></script>
+</body>
+</html>

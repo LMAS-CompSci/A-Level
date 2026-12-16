@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge sort | A-Level Computer Science resources</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../animation.css">
+<link rel="stylesheet" href="merge-sort.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../index.html"><img src="../../assets/img/cs-logo.svg" alt="" width="46" height="46"><span class="site-name">Computer Science<span>A-Level resources · OCR H446</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../component-01/index.html">Component 01</a></li>
+      <li><a href="../../component-02/index.html">Component 02</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap c02">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-3-algorithms.html">2.3 Algorithms</a></li><li aria-current="page">Merge sort</li></ol></nav>
+
+  <h1><span class="spec-code">2.3.1</span> Merge sort</h1>
+  <p class="lead">Merge sort keeps <strong>splitting</strong> the list in half until every part holds just one item (a list of one item is already sorted). Then it <strong>merges</strong> the parts back together in pairs, always taking the smaller front item first, until there is one sorted list.</p>
+
+  <div class="anim-layout std-layout">
+    <section class="panel vis-panel" aria-labelledby="vis-h">
+      <h2 id="vis-h" class="visually-hidden">Animation</h2>
+      <div class="controls" role="group" aria-label="Animation controls">
+        <button type="button" class="btn primary" id="play">Play</button>
+        <button type="button" class="btn" id="back" aria-label="Step back">◀ Step</button>
+        <button type="button" class="btn" id="forward" aria-label="Step forward">Step ▶</button>
+        <button type="button" class="btn" id="reset">Reset</button>
+        <label class="speed" for="speed">Speed
+          <input type="range" id="speed" min="1" max="5" step="1" value="3" aria-valuetext="Medium">
+        </label>
+        <button type="button" class="btn show-code" id="show-code" aria-controls="code-panel">Show code</button>
+      </div>
+
+      <ul class="legend strip" aria-label="Key">
+        <li><span class="swatch unsorted"></span> Waiting to be sorted</li>
+        <li><span class="swatch active"></span> Current call</li>
+        <li><span class="swatch compare"></span> Being compared</li>
+        <li><span class="swatch swap"></span> Just copied into temp</li>
+        <li><span class="swatch sorted"></span> Sorted part</li>
+      </ul>
+      <div class="order-switch" role="group" aria-label="Order of the steps">
+        <span class="order-h">Order:</span>
+        <button type="button" class="btn small" data-order-btn="rows" aria-pressed="true">Row by row (as you draw it)</button>
+        <button type="button" class="btn small" data-order-btn="code" aria-pressed="false">Follow the code</button>
+      </div>
+      <div class="ms-stage" id="stage" role="img" aria-label="Merge sort tree"></div>
+
+      <p class="status" id="status" aria-live="polite"></p>
+      <dl class="stats">
+        <div><dt>low</dt><dd id="stat-low">–</dd></div>
+        <div><dt>high</dt><dd id="stat-high">–</dd></div>
+        <div><dt>mid</dt><dd id="stat-mid">–</dd></div>
+        <div><dt>i</dt><dd id="stat-i">–</dd></div>
+        <div><dt>j</dt><dd id="stat-j">–</dd></div>
+        <div><dt>k</dt><dd id="stat-k">–</dd></div>
+        <div><dt>Comparisons</dt><dd id="stat-comp">0</dd></div>
+        <div><dt>Step</dt><dd id="stat-step">0</dd></div>
+      </dl>
+      <h3 class="stack-h">Call stack <span class="h-note">(newest call on the right)</span></h3>
+      <ol class="callstack" id="callstack" aria-live="polite" aria-label="Call stack, oldest call first"></ol>
+    </section>
+
+    <section class="panel code-panel" id="code-panel" aria-labelledby="code-h">
+      <div class="code-head">
+        <h2 id="code-h">OCR-style pseudocode</h2>
+        <button type="button" class="btn hide-code" id="hide-code" aria-controls="code-panel">Hide code</button>
+      </div>
+      <p class="code-note">OCR has not published merge sort code, so this is our own version in OCR style. You will not be asked to write it, but you must be able to describe and show the process.</p>
+      <div class="code-scroll" id="code-scroll">
+        <ol class="code" id="code" aria-label="Merge sort pseudocode. The current line is highlighted."></ol>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel setup-panel no-print" aria-labelledby="setup-h">
+    <h2 id="setup-h">Try it yourself</h2>
+    <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward, <kbd>R</kbd> reset, <kbd>C</kbd> hide or show the code.</p>
+    <div class="presets" role="group" aria-labelledby="presets-h">
+      <p id="presets-h" class="presets-h">Lists from the exam questions below:</p>
+      <button type="button" class="btn small" data-list="2, 18, 6, 4, 12, 3" data-desc="1">K2: 2, 18, 6, 4, 12, 3 (descending)</button>
+      <button type="button" class="btn small" data-list="2, 12, 1, 9, 3, 5, 15, 7">P2: 2, 12, 1, 9, 3, 5, 15, 7</button>
+      <button type="button" class="btn small" data-list="sky, cloud, fluff, grass, window, ocean, fly">X2: sky, cloud, fluff … (words)</button>
+    </div>
+    <p class="order-note"><strong>Row by row or follow the code?</strong> Both give the same result with the same comparisons. <em>Row by row</em> splits a whole row at a time, then merges a whole row at a time (pairs, then fours, and so on): this is how you draw it in the exam. The code is recursive, so the computer really works <em>depth first</em>: it sorts the whole left half before it even splits the right half. Choose <em>Follow the code</em> to see that order, with the call stack.</p>
+    <p class="desc-toggle"><label><input type="checkbox" id="descending"> <span>Sort into descending order (line 16 uses <code>&gt;=</code>)</span></label></p>
+    <form class="custom-input" id="custom-form">
+      <div>
+        <label for="custom">Your own list (2 to 10 items: whole numbers, or words to sort alphabetically, separated by commas)</label>
+        <input type="text" id="custom" autocomplete="off" placeholder="e.g. 6, 3, 8, 1 or cat, ant, dog" aria-describedby="custom-error">
+      </div>
+      <button type="submit" class="btn">Use my list</button>
+      <button type="button" class="btn" id="random">Random list</button>
+      <p class="input-error" id="custom-error" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="panel diagram-panel" aria-labelledby="diag-h">
+    <h2 id="diag-h">What to draw in the exam</h2>
+    <p>Exam questions often say "Show how a merge sort will sort…". Draw the list splitting in half, row by row, until every item is on its own. Then draw it merging back together in pairs, row by row, with each new group in order.</p>
+    <h3 class="ws-h">Fill in the worksheet</h3>
+    <p class="ws-help">Choose a list and an order, press <strong>Make worksheet</strong>, then fill in every box (one item per box) and press <strong>Check</strong>. On the way down, keep the items in their original order. On the way back, every group must be in order.</p>
+    <form class="custom-input ws-form" id="ws-form">
+      <div>
+        <label for="ws-list">Worksheet list (2 to 10 items: whole numbers, or words, separated by commas)</label>
+        <input type="text" id="ws-list" autocomplete="off" placeholder="e.g. 38, 79, 56, 56, 20, 59, 78, 45" aria-describedby="ws-error">
+      </div>
+      <fieldset class="ws-order">
+        <legend class="visually-hidden">Sort order</legend>
+        <label><input type="radio" name="ws-order" value="asc" checked> Ascending</label>
+        <label><input type="radio" name="ws-order" value="desc"> Descending</label>
+      </fieldset>
+      <button type="submit" class="btn">Make worksheet</button>
+      <button type="button" class="btn" id="ws-random">Random list</button>
+      <button type="button" class="btn" id="ws-copy">Use the animation's list</button>
+      <p class="input-error" id="ws-error" aria-live="polite"></p>
+    </form>
+    <p class="ws-title" id="ws-title"></p>
+    <div class="ws-wrap"><div id="worksheet" class="worksheet" aria-label="Blank merge sort worksheet"></div></div>
+    <div class="ws-buttons">
+      <button type="button" class="btn small" id="ws-check">Check</button>
+      <button type="button" class="btn small" id="ws-clear">Clear</button>
+      <button type="button" class="btn small" id="ws-show">Show answers</button>
+      <span class="ws-result" id="ws-result" aria-live="polite"></span>
+    </div>
+    <p>The same diagram written in rows, as you might set it out on an exam paper:</p>
+    <details id="diagram-details">
+      <summary>Show the answer written in rows</summary>
+      <div class="exam-diagram" id="exam-diagram"></div>
+      <p class="ms-note">If a list has an odd number of items, this version puts the extra item in the left half. Putting it in the right half is also a correct merge sort, as long as you are consistent.</p>
+    </details>
+  </section>
+
+  <section class="panel exam-q" aria-labelledby="exam-h">
+    <h2 id="exam-h">Exam questions</h2>
+    <p>OCR has asked about merge sort in several papers. Answer each one first, then open OCR's mark scheme. Aim to hit the mark points exactly as written: don't rely on examiners accepting something close, because what is allowed changes from year to year.</p>
+    <ol class="parts">
+      <li><span class="part">K2</span><div>
+        <p class="source">OCR H446/02 June 2019, Q5(a) and (b)</p>
+        <p>A 1-dimensional array stores the data <code>2, 18, 6, 4, 12, 3</code> (indexes 0 to 5).</p>
+        <p>(a) The array needs sorting into descending order. Describe how a merge sort would sort the given array into descending order. <span class="marks">[6]</span></p>
+        <button type="button" class="btn small" data-load="2, 18, 6, 4, 12, 3" data-desc="1">Load this list (descending)</button>
+        <details><summary>Mark scheme</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 6. A description that is not applied to this data, or a diagram with no description, gets a maximum of 4. So describe the steps <strong>and</strong> use the numbers from the question.</p>
+          <ul>
+          <li>Splits the list in half repeatedly&hellip;</li>
+          <li>&hellip;until it is in independent arrays / elements, e.g. 2, 18, 6, 4, 12, 3</li>
+          <li>Compare the first two items (index 0 and 1), e.g. 2, 18&hellip;</li>
+          <li>&hellip;and combine to create a new array in descending order, i.e. 18, 2</li>
+          <li>Repeat with indexes 2 and 3 (6, 4), then 4 and 5 (12, 3)</li>
+          <li>Compare the first element in the first two new arrays&hellip;</li>
+          <li>&hellip;choose the largest element, writing this to the new array first&hellip;</li>
+          <li>&hellip;repeat until no elements are left</li>
+          <li>Combine the two remaining lists into one list</li>
+        </ul>
+        <div class="exam-diagram" data-diagram="2, 18, 6, 4, 12, 3" data-diagram-desc="1"></div></details>
+        <p>(b) An insertion sort can be used to sort the array instead of a merge sort. Explain why an insertion sort might use less memory than a merge sort. <span class="marks">[2]</span></p>
+        <details><summary>Mark scheme</summary>
+          <p class="ms-rule">1 mark per point.</p>
+          <ul>
+          <li>Merge sort might create a new array each time it splits and merges / it is often implemented recursively, which places additional data on the stack</li>
+          <li>Insertion sort does not use any additional arrays / insertion sort is an in-place algorithm</li>
+        </ul></details>
+      </div></li>
+      <li><span class="part">P2</span><div>
+        <p class="source">OCR H446/02 June 2022, Q3(c)</p>
+        <p>One section of <code>numberArray</code> is: <code>2, 12, 1, 9, 3, 5, 15, 7</code>. Show how a merge sort will sort this section of the array <code>numberArray</code> into ascending numerical order. <span class="marks">[4]</span></p>
+        <button type="button" class="btn small" data-load="2, 12, 1, 9, 3, 5, 15, 7">Load this list</button>
+        <details><summary>Mark scheme</summary>
+          <p class="ms-rule">1 mark for each stage shown. Show <strong>every</strong> stage: the final sorted list on its own does not earn the last mark.</p>
+          <ul>
+          <li>Splitting into individual items: 2 &nbsp;12 &nbsp;1 &nbsp;9 &nbsp;3 &nbsp;5 &nbsp;15 &nbsp;7</li>
+          <li>Combining in pairs: 2 12 &nbsp;&nbsp;1 9 &nbsp;&nbsp;3 5 &nbsp;&nbsp;7 15</li>
+          <li>Merge pairs: 1 2 9 12 &nbsp;&nbsp;3 5 7 15</li>
+          <li>Merge for final: 1 2 3 5 7 9 12 15</li>
+        </ul>
+        <p class="ms-note">Our diagram also shows the splitting rows in between. Drawing them is a good habit.</p>
+        <div class="exam-diagram" data-diagram="2, 12, 1, 9, 3, 5, 15, 7"></div></details>
+      </div></li>
+      <li><span class="part">X2</span><div>
+        <p class="source">OCR H446/02 June 2026, Q3(a)</p>
+        <p>Show how a merge sort will put the given data into <strong>ascending</strong> alphabetical order: <code>sky, cloud, fluff, grass, window, ocean, fly</code>. <span class="marks">[3]</span></p>
+        <button type="button" class="btn small" data-load="sky, cloud, fluff, grass, window, ocean, fly">Load this list</button>
+        <details><summary>Mark scheme</summary>
+          <p class="ms-rule">1 mark each. When you split into single items, keep them in the <strong>original order</strong>.</p>
+          <ul>
+          <li>Splitting the data into individual items: sky &nbsp;cloud &nbsp;fluff &nbsp;grass &nbsp;window &nbsp;ocean &nbsp;fly</li>
+          <li>Rejoining in pairs in order (leaving 1 item separate): cloud-sky &nbsp;&nbsp;fluff-grass &nbsp;&nbsp;ocean-window &nbsp;&nbsp;fly</li>
+          <li>Repeated rejoining until in order: cloud-fluff-grass-sky &nbsp;&nbsp;fly-ocean-window, then cloud-fluff-fly-grass-ocean-sky-window</li>
+        </ul>
+        <div class="exam-diagram" data-diagram="sky, cloud, fluff, grass, window, ocean, fly"></div></details>
+      </div></li>
+      <li><span class="part">R2</span><div>
+        <p class="source">OCR H446/02 June 2023, Q7(c)</p>
+        <p>(i) Describe how a merge sort works. <span class="marks">[5]</span></p>
+        <button type="button" class="btn small" data-jump="2">Show me in the animation</button>
+        <details><summary>Mark scheme</summary>
+          <p class="ms-rule">1 mark each, to a maximum of 5.</p>
+          <ul>
+          <li>The data list is split into two lists</li>
+          <li>These sublists continue to be (recursively) split&hellip;</li>
+          <li>&hellip;until each sublist is one item</li>
+          <li>The first element in two different sublists is compared&hellip;</li>
+          <li>&hellip;the smaller item is then selected&hellip;</li>
+          <li>&hellip;and written to a new list</li>
+          <li>&hellip;until both sublists are fully merged</li>
+          <li>Repeated until all sorted sublists are recombined</li>
+        </ul></details>
+        <p>(ii) Give <strong>one</strong> benefit and <strong>one</strong> drawback of the programmer using a merge sort instead of a bubble sort. <span class="marks">[2]</span></p>
+        <details><summary>Mark scheme</summary>
+          <p class="ms-rule">1 mark for a benefit, 1 mark for a drawback.</p>
+          <p>Benefit, e.g.</p><ul>
+          <li>More efficient time complexity (for large data sets) / takes fewer steps to sort the data</li>
+          <li>Time complexity O(n log n), rather than O(n&sup2;)</li>
+          <li>Uses divide and conquer</li>
+          <li>Can apply concurrent processing to reduce sorting time</li>
+          </ul><p>Drawback, e.g.</p><ul>
+          <li>More difficult to implement / needs more complex code</li>
+          <li>Less efficient space complexity / uses more memory with more data items</li>
+          <li>Space complexity of O(n) / linear, rather than O(1) / constant</li>
+          <li>Merge sort is always O(n log n), whereas the best case for bubble sort is O(n)</li>
+        </ul></details>
+      </div></li>
+    </ol>
+    <p class="ms-note">Mark points from OCR's published mark schemes.</p>
+  </section>
+
+  <p class="no-print"><a href="../../component-02/2-3-algorithms.html#s2-3-1">Back to 2.3.1 Algorithms</a></p>
+
+  <section class="subtopic" aria-labelledby="think-h">
+    <h2 id="think-h">Think about it</h2>
+    <ol>
+      <li>How many rows of splitting are there for a list of 8 items? For 16? For 1,000? Every row of merging touches all n items. How does this give a time complexity of O(n log n)?</li>
+      <li>Try an already sorted list, then a reverse sorted one. Does the number of rows change? Why is merge sort O(n log n) in the best, average <em>and</em> worst case, while bubble sort and insertion sort can be O(n) or O(n²)?</li>
+      <li>Merge uses a <code>temp</code> array as big as the part it is merging. Why does this make the space complexity O(n)? Compare this with insertion sort and bubble sort (O(1)) and quick sort (O(log n) on average for its call stack).</li>
+      <li>Line 16 uses <code>&lt;=</code>, not <code>&lt;</code>. Try <code>5, 3, 5, 1</code>. When two items are equal, which one goes first? Why might it matter that equal items keep their original order (a <em>stable</em> sort)?</li>
+      <li>After the main <code>while</code> loop on line 15, only one of the loops on lines 25 and 30 actually copies anything. Why?</li>
+      <li>Quick sort can be O(n²) in its worst case, but merge sort never is. So why do many programs still use quick sort?</li>
+    </ol>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/cs-logo-full.svg" alt="Computer Science Department" width="188" height="40">
+    <p>Resources to support the OCR A-level Computer Science specification (H446). Always check the
+    <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
+  </div>
+</footer>
+<script src="../hide-code.js"></script>
+<script src="merge-sort.js"></script>
+</body>
+</html>

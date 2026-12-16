@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insertion sort | A-Level Computer Science resources</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../animation.css">
+<link rel="stylesheet" href="insertion-sort.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../index.html"><img src="../../assets/img/cs-logo.svg" alt="" width="46" height="46"><span class="site-name">Computer Science<span>A-Level resources · OCR H446</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../component-01/index.html">Component 01</a></li>
+      <li><a href="../../component-02/index.html">Component 02</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap c02">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-3-algorithms.html">2.3 Algorithms</a></li><li aria-current="page">Insertion sort</li></ol></nav>
+
+  <h1><span class="spec-code">2.3.1</span> Insertion sort</h1>
+  <p class="lead">Insertion sort builds up a sorted part at the start of the list. It takes the next item from the unsorted part and moves it left until it reaches the correct place in the sorted part. There are two common ways to do the moving, shown in the two tabs below.</p>
+
+  <div class="version-tabs" role="tablist" aria-label="Version of insertion sort">
+    <button type="button" role="tab" id="tab-swap" class="version-tab" aria-selected="true" aria-controls="anim-area">Swap version<span>The version we use in class</span></button>
+    <button type="button" role="tab" id="tab-shift" class="version-tab" aria-selected="false" aria-controls="anim-area" tabindex="-1">Shift version<span>Shift bigger items right, then insert</span></button>
+  </div>
+  <p class="version-note" id="version-note" aria-live="polite"></p>
+
+  <div class="anim-layout std-layout" id="anim-area" role="tabpanel" aria-labelledby="tab-swap">
+    <section class="panel vis-panel" aria-labelledby="vis-h">
+      <h2 id="vis-h" class="visually-hidden">Animation</h2>
+      <div class="controls" role="group" aria-label="Animation controls">
+        <button type="button" class="btn primary" id="play">Play</button>
+        <button type="button" class="btn" id="back" aria-label="Step back">◀ Step</button>
+        <button type="button" class="btn" id="forward" aria-label="Step forward">Step ▶</button>
+        <button type="button" class="btn" id="reset">Reset</button>
+        <label class="speed" for="speed">Speed
+          <input type="range" id="speed" min="1" max="5" step="1" value="3" aria-valuetext="Medium">
+        </label>
+        <button type="button" class="btn show-code" id="show-code" aria-controls="code-panel">Show code</button>
+      </div>
+
+      <ul class="legend strip" aria-label="Key">
+        <li><span class="swatch unsorted"></span> Not yet looked at</li>
+        <li><span class="swatch sortedpart"></span> Sorted part (so far)</li>
+        <li><span class="swatch current"></span> Item being inserted</li>
+        <li><span class="swatch compare"></span> Being compared</li>
+        <li data-only="swap"><span class="swatch swap"></span> Being swapped</li>
+        <li data-only="shift"><span class="swatch swap"></span> Being shifted or inserted</li>
+        <li data-only="shift"><span class="swatch oldcopy"></span> Old copy (will be overwritten)</li>
+        <li><span class="swatch sorted"></span> Whole list sorted ✓</li>
+      </ul>
+      <div class="stage" id="stage" role="img" aria-label="Bar chart of the list being sorted"></div>
+
+      <p class="status" id="status" aria-live="polite"></p>
+      <dl class="stats">
+        <div><dt>sortCount</dt><dd id="stat-sortcount">–</dd></div>
+        <div><dt>listIndex</dt><dd id="stat-listindex">–</dd></div>
+        <div><dt>temp</dt><dd id="stat-temp">–</dd></div>
+        <div><dt>Comparisons</dt><dd id="stat-comp">0</dd></div>
+        <div><dt id="stat-swap-label">Swaps</dt><dd id="stat-swap">0</dd></div>
+        <div><dt>Step</dt><dd id="stat-step">0</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel code-panel" id="code-panel" aria-labelledby="code-h">
+      <div class="code-head">
+        <h2 id="code-h">OCR-style pseudocode</h2>
+        <button type="button" class="btn hide-code" id="hide-code" aria-controls="code-panel">Hide code</button>
+      </div>
+      <ol class="code" id="code" aria-label="Insertion sort pseudocode. The current line is highlighted."></ol>
+    </section>
+  </div>
+
+  <section class="panel setup-panel no-print" aria-labelledby="setup-h">
+    <h2 id="setup-h">Try it yourself</h2>
+    <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward, <kbd>R</kbd> reset, <kbd>C</kbd> hide or show the code.</p>
+      <form class="custom-input no-print" id="custom-form">
+        <div>
+          <label for="custom">Your own list (2 to 12 whole numbers from 1 to 99, separated by commas)</label>
+          <input type="text" id="custom" inputmode="numeric" autocomplete="off" placeholder="e.g. 5, 1, 4, 2, 8" aria-describedby="custom-error">
+        </div>
+        <button type="submit" class="btn">Use my list</button>
+        <button type="button" class="btn" id="random">Random list</button>
+        <p class="input-error" id="custom-error" aria-live="polite"></p>
+      </form>
+  </section>
+
+  <p class="no-print"><a href="../../component-02/2-3-algorithms.html#s2-3-1">Back to 2.3.1 Algorithms</a></p>
+
+  <section class="subtopic" aria-labelledby="think-h">
+    <h2 id="think-h">Think about it</h2>
+    <ol>
+      <li>After each run of the <code>for</code> loop, the teal part of the list is in order. Are those items in their final places? How is this different from bubble sort?</li>
+      <li>Try the list <code>1, 2, 3, 4, 5</code>. How many comparisons are made, and how many swaps or shifts? How does this link to the best-case time complexity of O(n)?</li>
+      <li>Try <code>9, 8, 7, 6, 5, 4, 3, 2, 1</code>. Count the swaps. How does this link to the worst-case time complexity of O(n²)?</li>
+      <li>Why does the <code>while</code> condition check <code>listIndex &gt; 0</code> <em>before</em> it compares the two items? What would go wrong if the order of the two conditions was swapped?</li>
+      <li>This version swaps the item with its neighbour each time it moves left. Another common version copies the item into <code>temp</code> once, shifts the bigger items one place right, then puts <code>temp</code> into the gap. Which version does fewer assignments?</li>
+      <li data-only="shift">In the shift version, why must the item be copied into <code>temp</code> <em>before</em> the shifting starts?</li>
+      <li data-only="shift">After a shift, the same value appears in the list twice (the dashed "old copy"). Why does this not matter?</li>
+      <li>Insertion sort only ever uses one extra variable (<code>temp</code>) on top of the counters. What does this tell you about its space complexity?</li>
+    </ol>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/cs-logo-full.svg" alt="Computer Science Department" width="188" height="40">
+    <p>Resources to support the OCR A-level Computer Science specification (H446). Always check the
+    <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
+  </div>
+</footer>
+<script src="../hide-code.js"></script>
+<script src="insertion-sort.js"></script>
+</body>
+</html>

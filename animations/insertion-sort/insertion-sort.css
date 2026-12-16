@@ -1,0 +1,97 @@
+/* Extra styles for the insertion sort animation (on top of ../animation.css) */
+.bar.sortedpart { background: #35c2b0; color: var(--slate); }
+.swatch.sortedpart { background: #35c2b0; }
+
+/* The item that is being moved left into the sorted part */
+.bar.current { outline: 3px dashed #fff; outline-offset: 3px; }
+.swatch.current { background: var(--blue); outline: 2px dashed #fff; outline-offset: 2px; }
+
+/* Boundary between the sorted part and the rest of the list */
+.boundary {
+  position: absolute;
+  top: 0;
+  bottom: -2rem;
+  border-left: 2px dashed var(--muted);
+  transition: left 0.35s ease, opacity 0.2s;
+  pointer-events: none;
+}
+
+.stats dd.changed { color: #ffd166; }
+
+@media print {
+  .bar.current { outline-color: #000; }
+}
+
+/* Line 4 is long: wrap long lines with a hanging indent instead of scrolling.
+   The indent for each line is set in insertion-sort.js. */
+.code li { white-space: pre-wrap; }
+.legend .swatch.current { margin: 0 0.15rem; }
+.code .word { white-space: nowrap; }
+
+/* Tabs to switch between the swap and shift versions */
+.version-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; border-bottom: 2px solid var(--border); }
+.version-tab {
+  font: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+  text-align: left;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  padding: 0.55rem 1rem;
+  min-height: 44px;
+  cursor: pointer;
+  margin-bottom: -2px;
+  border-bottom: 2px solid transparent;
+}
+.version-tab span { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+.version-tab:hover { background: var(--brand-tint); }
+.version-tab[aria-selected="true"] { background: var(--surface); border-bottom-color: var(--surface); box-shadow: inset 0 3px 0 #35c2b0; }
+.version-note { color: var(--muted); margin: 0.75rem 0 0; max-width: 70ch; }
+
+body[data-mode="swap"] [data-only="shift"],
+body[data-mode="shift"] [data-only="swap"] { display: none; }
+
+/* Shift version: the temp slot and the old copy left behind */
+.tempslot {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border: 2px dashed var(--muted);
+  border-bottom: none;
+  pointer-events: none;
+}
+.tempslot span {
+  position: absolute;
+  bottom: -1.75rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ffd166;
+}
+.ghost {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  padding-top: 0.25rem;
+  border: 2px dashed var(--muted);
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.95rem;
+  pointer-events: none;
+  transition: left 0.35s ease, height 0.35s ease, opacity 0.2s;
+}
+.swatch.oldcopy { background: transparent; border: 2px dashed var(--muted); }
+.ghost .idx {
+  position: absolute;
+  bottom: -1.75rem;
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-family: var(--mono);
+}
