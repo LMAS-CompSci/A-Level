@@ -132,6 +132,10 @@ h2 { font-size: 1.5rem; margin-top: 2.5rem; color: var(--teal); text-transform: 
 h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
 .lead { font-size: 1.1rem; color: var(--muted); max-width: none; }
 p, li { max-width: 75ch; }
+/* Andy (16 Dec 2026): text inside boxes fills the box, so it doesn't look chopped */
+main .subtopic p, main .subtopic li, main .panel p, main .panel li,
+main .exam-q > p, main .exam-q p, main .exam-q .parts li, main .exam-q .parts > li > div,
+main .ws-panel > p, main .diagram-panel > p, main .version-note, main .order-note, main .ws-help, main .why-circ { max-width: none; }
 code { font-family: var(--mono); font-size: 0.92em; }
 /* Some code fonts (e.g. Cascadia Code on Windows) join <= >= == != into single symbols such as ≤.
    Students must write the operators as typed, so always show them as separate characters. */
