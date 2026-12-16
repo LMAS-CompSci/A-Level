@@ -133,6 +133,9 @@ h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
 .lead { font-size: 1.1rem; color: var(--muted); max-width: 70ch; }
 p, li { max-width: 75ch; }
 code { font-family: var(--mono); font-size: 0.92em; }
+/* Some code fonts (e.g. Cascadia Code on Windows) join <= >= == != into single symbols such as ≤.
+   Students must write the operators as typed, so always show them as separate characters. */
+html { font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }
 
 .spec-code {
   display: inline-block;

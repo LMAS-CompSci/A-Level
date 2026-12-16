@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick sort | A-Level Computer Science resources</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../animation.css">
+<link rel="stylesheet" href="quick-sort.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../index.html"><img src="../../assets/img/cs-logo.svg" alt="" width="46" height="46"><span class="site-name">Computer Science<span>A-Level resources · OCR H446</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../component-01/index.html">Component 01</a></li>
+      <li><a href="../../component-02/index.html">Component 02</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap c02">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-3-algorithms.html">2.3 Algorithms</a></li><li aria-current="page">Quick sort</li></ol></nav>
+
+  <h1><span class="spec-code">2.3.1</span> Quick sort</h1>
+  <p class="lead">Quick sort picks a <strong>pivot</strong> (here, the last item) and <strong>partitions</strong> the list: smaller items go to the left of the pivot and the rest go to the right. The pivot is then in its final place. Quick sort then calls itself on the left part and on the right part, until every part is too small to need sorting.</p>
+
+  <div class="anim-layout std-layout">
+    <section class="panel vis-panel" aria-labelledby="vis-h">
+      <h2 id="vis-h" class="visually-hidden">Animation</h2>
+      <div class="controls" role="group" aria-label="Animation controls">
+        <button type="button" class="btn primary" id="play">Play</button>
+        <button type="button" class="btn" id="back" aria-label="Step back">◀ Step</button>
+        <button type="button" class="btn" id="forward" aria-label="Step forward">Step ▶</button>
+        <button type="button" class="btn" id="reset">Reset</button>
+        <label class="speed" for="speed">Speed
+          <input type="range" id="speed" min="1" max="5" step="1" value="3" aria-valuetext="Medium">
+        </label>
+        <button type="button" class="btn show-code" id="show-code" aria-controls="code-panel">Show code</button>
+      </div>
+
+      <ul class="legend strip" aria-label="Key">
+        <li><span class="swatch unsorted"></span> Not looked at yet</li>
+        <li><span class="swatch pivot"></span> Pivot</li>
+        <li><span class="swatch less"></span> <span class="asc-only">Smaller</span><span class="desc-only">Bigger</span> than pivot</li>
+        <li><span class="swatch more"></span> Not <span class="asc-only">smaller</span><span class="desc-only">bigger</span> than pivot</li>
+        <li><span class="swatch compare"></span> Being compared</li>
+        <li><span class="swatch swap"></span> Being swapped</li>
+        <li><span class="swatch sorted"></span> In final place ✓</li>
+        <li><span class="swatch outside"></span> Outside this call's part</li>
+      </ul>
+      <div class="stage qs-stage" id="stage" role="img" aria-label="Bar chart of the list being sorted"></div>
+
+      <p class="status" id="status" aria-live="polite"></p>
+      <dl class="stats">
+        <div><dt>low</dt><dd id="stat-low">–</dd></div>
+        <div><dt>high</dt><dd id="stat-high">–</dd></div>
+        <div><dt>pivot</dt><dd id="stat-pivot">–</dd></div>
+        <div><dt>index</dt><dd id="stat-index">–</dd></div>
+        <div><dt>count</dt><dd id="stat-count">–</dd></div>
+        <div><dt>partitionIndex</dt><dd id="stat-pi">–</dd></div>
+        <div><dt>Comparisons</dt><dd id="stat-comp">0</dd></div>
+        <div><dt>Step</dt><dd id="stat-step">0</dd></div>
+      </dl>
+      <h3 class="stack-h">Call stack <span class="h-note">(newest call on the right)</span></h3>
+      <ol class="callstack" id="callstack" aria-live="polite" aria-label="Call stack, oldest call first"></ol>
+    </section>
+
+    <section class="panel code-panel" id="code-panel" aria-labelledby="code-h">
+      <div class="code-head">
+        <h2 id="code-h">OCR-style pseudocode</h2>
+        <button type="button" class="btn hide-code" id="hide-code" aria-controls="code-panel">Hide code</button>
+      </div>
+      <p class="code-note">OCR's code and line numbers.<span class="extra-note"> Lines marked + are not OCR's: they move the chosen pivot to the end.</span></p>
+      <ol class="code ocr-num" id="code" aria-label="Quick sort pseudocode. The current line is highlighted."></ol>
+      <h3 class="main-h">Main program <span class="h-note">(how the function is used)</span></h3>
+      <ol class="code main-code" id="main-code" aria-label="Main program. The current line is highlighted."></ol>
+      <p class="out-line">Output: <output id="console" aria-live="polite"></output></p>
+    </section>
+  </div>
+
+  <section class="panel setup-panel no-print" aria-labelledby="setup-h">
+    <h2 id="setup-h">Try it yourself</h2>
+    <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward, <kbd>R</kbd> reset, <kbd>C</kbd> hide or show the code.</p>
+      <fieldset class="pivot-choice no-print">
+        <legend>Pivot</legend>
+        <label><input type="radio" name="pivot" value="last" checked> Last item (OCR's code)</label>
+        <label><input type="radio" name="pivot" value="first"> First item</label>
+        <label><input type="radio" name="pivot" value="middle"> Middle item</label>
+      </fieldset>
+      <p class="desc-toggle no-print"><label><input type="checkbox" id="descending"> <span>Sort into descending order (exam part (iv): line 05 uses <code>&gt;</code>)</span></label></p>
+      <form class="custom-input no-print" id="custom-form">
+        <div>
+          <label for="custom">Your own list for <code>numbers</code> (2 to 10 whole numbers from 1 to 99, separated by commas)</label>
+          <input type="text" id="custom" inputmode="numeric" autocomplete="off" placeholder="e.g. 6, 3, 8, 1, 9" aria-describedby="custom-error">
+        </div>
+        <button type="submit" class="btn">Use my list</button>
+        <button type="button" class="btn" id="random">Random list</button>
+        <p class="input-error" id="custom-error" aria-live="polite"></p>
+      </form>
+  </section>
+
+  <section class="panel exam-q" aria-labelledby="exam-h">
+    <h2 id="exam-h">The exam question</h2>
+    <p class="source">Source: OCR H446/02 question paper, June 2025, Q1(c) (known in the department as V2).</p>
+    <p>The questions refer to OCR's code above, with its line numbers. Write your answer first, then open the mark scheme.</p>
+    <ol class="parts">
+      <li><span class="part">(i)</span><div>
+        <p>Identify which of the <strong>two</strong> functions is recursive <strong>and</strong> give all of the line numbers where recursive calls are made. <span class="marks">[2]</span></p>
+        <button type="button" class="btn small" data-jump="21">Show me in the animation</button>
+        <details><summary>Mark scheme</summary><ul>
+          <li>1 mark for the name <code>quickSort</code> // <code>quickSort()</code></li>
+          <li>1 mark for <strong>both</strong> lines 21 <strong>and</strong> 22</li>
+        </ul><p class="ms-note">Watch out: line 20 calls <code>partition</code>, which is a different function, so it is not a recursive call.</p></details>
+      </div></li>
+      <li><span class="part">(ii)</span><div>
+        <p>Identify the type of iteration used in the function <code>partition()</code>. <span class="marks">[1]</span></p>
+        <button type="button" class="btn small" data-jump="4">Show me in the animation</button>
+        <details><summary>Mark scheme</summary><ul>
+          <li>Count controlled // <code>for</code> loop</li>
+        </ul><p class="ms-note">"Iteration" or "a loop" on its own is not enough: say which type.</p></details>
+      </div></li>
+      <li><span class="part">(iii)</span><div>
+        <p>Describe the role of the function <code>partition()</code> in the quick sort algorithm. <span class="marks">[3]</span></p>
+        <button type="button" class="btn small" data-jump="2">Show me in the animation</button>
+        <details><summary>Mark scheme</summary><p class="ms-note">1 mark each, to a maximum of 3:</p><ul>
+          <li>Select a pivot</li>
+          <li>Compare each value to the pivot</li>
+          <li>Values less than the pivot are placed to the left of it</li>
+          <li>Values greater than the pivot are placed to the right of it</li>
+        </ul>
+        <div class="also"><p class="also-h">Also worth knowing (not on the mark scheme)</p><ul>
+          <li>The pivot here is the last item in the part being sorted, <code>array[high]</code> (line 02).</li>
+          <li>After partitioning, the pivot is in its final position (lines 12 to 14).</li>
+          <li><code>partition</code> returns the pivot's position (line 15), so <code>quickSort</code> knows where to split the list for its two recursive calls.</li>
+        </ul></div></details>
+      </div></li>
+      <li><span class="part">(iv)</span><div>
+        <p>The algorithm needs to be changed to sort the integer array into <strong>descending</strong> numerical order. Identify the line number that needs to be changed <strong>and</strong> write the amended line of code. <span class="marks">[2]</span></p>
+        <button type="button" class="btn small" id="try-desc">Try it in the animation</button>
+        <details><summary>Mark scheme</summary><ul>
+          <li>1 mark for line number 05 // 5</li>
+          <li>1 mark for the amended line: <code>if array[count] &gt; pivot then</code></li>
+        </ul><p class="ms-note">Write out the full amended line of code, not just the new operator.</p></details>
+      </div></li>
+    </ol>
+  </section>
+
+  <p class="no-print"><a href="../../component-02/2-3-algorithms.html#s2-3-1">Back to 2.3.1 Algorithms</a></p>
+
+  <section class="subtopic" aria-labelledby="think-h">
+    <h2 id="think-h">Think about it</h2>
+    <ol>
+      <li>After <code>partition</code> returns, the pivot is in its final place. Why will it never need to move again?</li>
+      <li>What is the base case of <code>quickSort</code>? Find a call in the animation where <code>low</code> is bigger than <code>high</code>. How can that happen?</li>
+      <li>Try a list that is already sorted, such as <code>1, 2, 3, 4, 5, 6, 7, 8</code>. Where does the pivot end up each time? Count the comparisons, then compare with a jumbled list of 8. How does this show the worst-case time complexity of O(n²) and the average case of O(n log n)?</li>
+      <li>Sort <code>1, 2, 3, 4, 5, 6, 7, 8</code> again, this time with the <strong>middle</strong> item as the pivot. Count the comparisons and watch the call stack. Why is an already-sorted list no longer the worst case? Can any choice of pivot rule out the O(n²) worst case completely?</li>
+      <li>Watch the call stack for the sorted list and for a jumbled list. How tall does it get? Why does this make the space complexity O(log n) on average but O(n) in the worst case, even though the list is sorted in place?</li>
+      <li>Sometimes <code>index</code> and <code>count</code> are the same, so an item is swapped with itself. Find one. Would it matter if the swap was skipped?</li>
+      <li>OCR's <code>quickSort</code> has no <code>return</code> line, yet after calling it the main program prints <code>numbers</code> and the list is sorted. Why? (Hint: does <code>array</code> hold a copy of <code>numbers</code>, or the same list?) As it returns nothing, would <code>procedure</code> be a better keyword than <code>function</code>?</li>
+      <li>Merge sort is also O(n log n). Merge sort needs extra lists to merge into, but quick sort works in place. Why might that make quick sort a better choice for a very large list?</li>
+    </ol>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/cs-logo-full.svg" alt="Computer Science Department" width="188" height="40">
+    <p>Resources to support the OCR A-level Computer Science specification (H446). Always check the
+    <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
+  </div>
+</footer>
+<script src="../hide-code.js"></script>
+<script src="quick-sort.js"></script>
+</body>
+</html>

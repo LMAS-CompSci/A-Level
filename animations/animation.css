@@ -153,3 +153,61 @@ kbd {
   padding: 0 0.35em;
   background: var(--slate);
 }
+
+/* ---------- Standard one-screen layout (Andy, 16 Dec 2026) ----------
+   Bars and highlighted code side by side; commentary and variables under the
+   bars; a slim key above them; list input and options below. */
+@media (min-width: 861px) {
+  .std-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+}
+.std-layout .panel h2 { margin-bottom: 0.5rem; }
+.std-layout .controls { margin-bottom: 0.6rem; }
+.std-layout .stage { height: 230px; margin-bottom: 1.9rem; }
+.legend.strip { font-size: 0.8rem; gap: 0.2rem 0.8rem; margin: 0 0 0.3rem; }
+.legend.strip .swatch { width: 0.9rem; height: 0.9rem; }
+.std-layout .status { min-height: 2.6em; font-size: 1rem; padding: 0.5rem 0.7rem; margin: 0.25rem 0 0.5rem; }
+.std-layout .stats { gap: 0.3rem 1.1rem; margin-bottom: 0.25rem; }
+.std-layout .stats dt { font-size: 0.68rem; }
+.std-layout .stats dd { font-size: 1.15rem; }
+.std-layout .code { font-size: 0.82rem; line-height: 1.5; }
+.btn.hide-code { margin-left: auto; }
+
+/* Hide code: the animation takes the full width */
+body.code-hidden .std-layout { grid-template-columns: minmax(0, 1fr); }
+body.code-hidden .code-panel { display: none; }
+body.code-hidden .std-layout .stage { height: 280px; }
+
+.setup-panel { margin-top: 1.25rem; }
+.setup-panel > *:first-of-type { margin-top: 0; }
+.setup-panel .custom-input { margin-top: 0.75rem; }
+
+@media print {
+  .btn.hide-code { display: none; }
+  body.code-hidden .code-panel { display: block; }
+}
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+/* Compact variables row */
+.std-layout .stats { gap: 0.2rem 0.9rem; }
+.std-layout .stats dt { font-size: 0.62rem; letter-spacing: 0.03em; }
+.std-layout .stats dd { font-size: 1.05rem; }
+.setup-panel .kbd-help { margin: 0 0 0.6rem; }
+@media (min-width: 861px) {
+  .std-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+}
+.std-layout .controls { gap: 0.4rem; }
+.std-layout .controls .btn { min-height: 40px; padding: 0.35rem 0.7rem; font-size: 0.85rem; }
+.std-layout .controls .btn.primary { min-width: 5.5rem; }
+.std-layout .speed { font-size: 0.85rem; }
+.std-layout .speed input { width: 5.5rem; }
+.code-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.4rem; }
+.code-head h2 { margin: 0 !important; }
+.code-head .btn.hide-code { min-height: 36px; padding: 0.25rem 0.6rem; font-size: 0.8rem; margin: 0; }
+.btn.show-code { display: none; }
+body.code-hidden .btn.show-code { display: inline-block; margin-left: auto; }
+@media print { .btn.show-code { display: none !important; } }

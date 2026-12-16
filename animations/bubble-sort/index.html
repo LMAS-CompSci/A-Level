@@ -27,10 +27,9 @@
   <h1><span class="spec-code">2.3.1</span> Bubble sort</h1>
   <p class="lead">Bubble sort works through a list comparing each pair of neighbouring items and swapping them if they are in the wrong order. After each pass, the largest remaining item has "bubbled" to its final place at the end.</p>
 
-  <div class="anim-layout">
-    <section class="panel" aria-labelledby="vis-h">
-      <h2 id="vis-h">Animation</h2>
-
+  <div class="anim-layout std-layout">
+    <section class="panel vis-panel" aria-labelledby="vis-h">
+      <h2 id="vis-h" class="visually-hidden">Animation</h2>
       <div class="controls" role="group" aria-label="Animation controls">
         <button type="button" class="btn primary" id="play">Play</button>
         <button type="button" class="btn" id="back" aria-label="Step back">◀ Step</button>
@@ -39,17 +38,38 @@
         <label class="speed" for="speed">Speed
           <input type="range" id="speed" min="1" max="5" step="1" value="3" aria-valuetext="Medium">
         </label>
+        <button type="button" class="btn show-code" id="show-code" aria-controls="code-panel">Show code</button>
       </div>
 
-      <div class="stage" id="stage" role="img" aria-label="Bar chart of the list being sorted"></div>
-
-      <ul class="legend" aria-label="Key">
+      <ul class="legend strip" aria-label="Key">
         <li><span class="swatch unsorted"></span> Not yet sorted</li>
         <li><span class="swatch compare"></span> Being compared</li>
         <li><span class="swatch swap"></span> Being swapped</li>
         <li><span class="swatch sorted"></span> In final place ✓</li>
       </ul>
+      <div class="stage" id="stage" role="img" aria-label="Bar chart of the list being sorted"></div>
 
+      <p class="status" id="status" aria-live="polite"></p>
+      <dl class="stats">
+        <div><dt>Pass</dt><dd id="stat-pass">0</dd></div>
+        <div><dt>Comparisons</dt><dd id="stat-comp">0</dd></div>
+        <div><dt>Swaps</dt><dd id="stat-swap">0</dd></div>
+        <div><dt>Step</dt><dd id="stat-step">0</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel code-panel" id="code-panel" aria-labelledby="code-h">
+      <div class="code-head">
+        <h2 id="code-h">OCR-style pseudocode</h2>
+        <button type="button" class="btn hide-code" id="hide-code" aria-controls="code-panel">Hide code</button>
+      </div>
+      <ol class="code" id="code" aria-label="Bubble sort pseudocode. The current line is highlighted."></ol>
+    </section>
+  </div>
+
+  <section class="panel setup-panel no-print" aria-labelledby="setup-h">
+    <h2 id="setup-h">Try it yourself</h2>
+    <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward, <kbd>R</kbd> reset, <kbd>C</kbd> hide or show the code.</p>
       <form class="custom-input no-print" id="custom-form">
         <div>
           <label for="custom">Your own list (2 to 12 whole numbers from 1 to 99, separated by commas)</label>
@@ -59,22 +79,7 @@
         <button type="button" class="btn" id="random">Random list</button>
         <p class="input-error" id="custom-error" aria-live="polite"></p>
       </form>
-    </section>
-
-    <section class="panel" aria-labelledby="code-h">
-      <h2 id="code-h">What is happening?</h2>
-      <p class="status" id="status" aria-live="polite"></p>
-      <dl class="stats">
-        <div><dt>Pass</dt><dd id="stat-pass">0</dd></div>
-        <div><dt>Comparisons</dt><dd id="stat-comp">0</dd></div>
-        <div><dt>Swaps</dt><dd id="stat-swap">0</dd></div>
-        <div><dt>Step</dt><dd id="stat-step">0</dd></div>
-      </dl>
-      <h2>OCR-style pseudocode</h2>
-      <ol class="code" id="code" aria-label="Bubble sort pseudocode. The current line is highlighted."></ol>
-      <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward, <kbd>R</kbd> reset.</p>
-    </section>
-  </div>
+  </section>
 
   <p class="no-print"><a href="../../component-02/2-3-algorithms.html#s2-3-1">Back to 2.3.1 Algorithms</a></p>
 
@@ -95,6 +100,7 @@
     <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
   </div>
 </footer>
+<script src="../hide-code.js"></script>
 <script src="bubble-sort.js"></script>
 </body>
 </html>

@@ -1,0 +1,156 @@
+/* Extra styles for the quick sort animation (on top of ../animation.css) */
+.qs-stage { margin-bottom: 5.4rem; }
+.bar.pivot { background: #b39ddb; border-color: #4a3780; }
+.bar.less { background: repeating-linear-gradient(45deg, #e6eef0 0 6px, #b8c8cc 6px 12px); color: var(--slate); }
+.bar.more { background: #f4a261; }
+.bar.outside { opacity: 0.3; }
+.swatch.pivot { background: #b39ddb; border-color: #4a3780; }
+.swatch.less { background: repeating-linear-gradient(45deg, #e6eef0 0 3px, #b8c8cc 3px 6px); }
+.swatch.more { background: #f4a261; }
+.swatch.outside { background: var(--blue); opacity: 0.3; }
+
+/* Bracket under the part of the list this call is working on */
+.range {
+  position: absolute;
+  bottom: -2.6rem;
+  height: 0.5rem;
+  border: 2px solid #35c2b0;
+  border-top: none;
+  transition: left 0.35s ease, width 0.35s ease, opacity 0.2s;
+}
+.qptr {
+  position: absolute;
+  text-align: center;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 0.8rem;
+  line-height: 1.15;
+  transition: left 0.35s ease, opacity 0.2s;
+}
+.qptr::before { content: "▲"; display: block; }
+.qptr.index { bottom: -4.6rem; color: #35c2b0; }
+.qptr.count { bottom: -4.6rem; color: #ffd166; }
+.qptr.hidden { opacity: 0; }
+.qptr.shift-left { transform: translateX(-30%); }
+.qptr.shift-right { transform: translateX(30%); }
+
+.h-note { font-size: 0.8rem; font-weight: 400; text-transform: none; color: var(--muted); letter-spacing: 0; }
+.stack-h { font-size: 0.85rem; margin: 0.5rem 0 0.3rem; }
+.callstack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.3rem 0;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+.callstack li {
+  padding: 0.25rem 0.5rem;
+  background: var(--slate);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  max-width: none;
+}
+.callstack li + li { margin-left: 1.1rem; position: relative; }
+.callstack li + li::before {
+  content: "›";
+  position: absolute;
+  left: -0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 1rem;
+}
+.callstack li:last-child { border-color: #ffd166; color: #fff6dd; background: #4a3c10; }
+.callstack li .frame-note { display: block; font-size: 0.7rem; opacity: 0.85; }
+
+.console {
+  background: #0f1a1c;
+  color: #d7f5ef;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  min-height: 2.5em;
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  white-space: pre-wrap;
+  border-left: 4px solid #35c2b0;
+}
+.output-h { margin-top: 1rem !important; }
+.stats dd.changed { color: #ffd166; }
+.code li { white-space: pre-wrap; }
+.code .word { white-space: nowrap; }
+
+@media print {
+  .console { background: #fff; color: #000; }
+}
+
+/* OCR numbers its lines 01, 02 ... */
+.code.ocr-num li::before { content: counter(line, decimal-leading-zero); }
+.code-note { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.4rem; }
+.main-h { margin: 0.9rem 0 0.4rem; font-size: 0.95rem; }
+.code.main-code li::before { content: "▸"; }
+
+/* Descending mode (exam part (iv)) */
+.desc-only { display: none; }
+body.desc .desc-only { display: inline; }
+body.desc .asc-only { display: none; }
+.desc-toggle { margin: 0.75rem 0 0; }
+.desc-toggle label { display: inline-flex; gap: 0.5rem; align-items: center; cursor: pointer; min-height: 44px; }
+.desc-toggle input { width: 1.2rem; height: 1.2rem; accent-color: #35c2b0; }
+.code li.edited { outline: 2px dashed #f28b82; outline-offset: -2px; }
+
+/* Exam question */
+.exam-q { margin-top: 1.25rem; }
+.exam-q > p { max-width: 75ch; }
+.exam-q .parts { list-style: none; padding: 0; margin: 0.75rem 0 0; }
+.exam-q .parts > li { display: flex; gap: 0.75rem; padding: 0.75rem 0; border-top: 1px dashed var(--border); max-width: none; }
+.exam-q .parts > li > div { max-width: 75ch; }
+.exam-q .parts p { margin: 0 0 0.5rem; }
+.exam-q .part { font-weight: 700; color: var(--orange-text); flex: none; }
+.exam-q .marks { font-weight: 700; white-space: nowrap; }
+.btn.small { min-height: 36px; padding: 0.3rem 0.7rem; font-size: 0.85rem; }
+.exam-q details { margin-top: 0.6rem; background: var(--slate); padding: 0.4rem 0.8rem; border-left: 4px solid #35c2b0; }
+.exam-q summary { cursor: pointer; font-weight: 700; color: #35c2b0; min-height: 32px; }
+.exam-q details ul { margin: 0.4rem 0; }
+.ms-note { font-size: 0.9rem; color: var(--muted); }
+@media print { .exam-q details { background: #fff; } }
+.exam-q .source { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.6rem; }
+.also { margin-top: 0.6rem; padding-top: 0.4rem; border-top: 1px dashed var(--border); }
+.also-h { font-size: 0.85rem; font-weight: 700; color: var(--muted); margin: 0; }
+.also ul { color: var(--muted); font-size: 0.9rem; }
+
+/* Choice of pivot */
+.pivot-choice { border: 1px solid var(--border); margin: 0.75rem 0 0; padding: 0.3rem 0.8rem 0.4rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1.2rem; }
+.pivot-choice legend { font-weight: 700; font-size: 0.9rem; padding: 0 0.3rem; }
+.pivot-choice label { display: inline-flex; gap: 0.4rem; align-items: center; min-height: 40px; cursor: pointer; }
+.pivot-choice input { width: 1.1rem; height: 1.1rem; accent-color: #35c2b0; }
+.code li.extra { counter-increment: none; background: #1b3a35; color: #bff3ea; }
+.code li.extra::before { content: "+"; color: #35c2b0; font-weight: 700; }
+.code li.extra.active { background: #4a3c10; color: #fff6dd; }
+.extra-note { display: none; }
+body[data-pivot="first"] .extra-note, body[data-pivot="middle"] .extra-note { display: inline; }
+
+@media print {
+  .bar.less, .swatch.less { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Layout: give the code more room so OCR's lines do not wrap, and keep the
+   two columns a similar height (status, variables and key sit under the bars) */
+
+/* Fit the standard one-screen layout */
+.std-layout .qs-stage { height: 200px; margin-bottom: 4.4rem; }
+.range { bottom: -2.3rem; }
+.qptr.index, .qptr.count { bottom: -3.8rem; }
+.stack-h { display: inline; }
+.out-line { font-family: var(--mono); font-size: 0.85rem; margin: 0.4rem 0 0; color: var(--muted); }
+.out-line output { color: #d7f5ef; font-weight: 700; }
+.code-note { margin-bottom: 0.3rem; }
+body.code-hidden .std-layout .qs-stage { height: 260px; }
+.callstack li .frame-note { display: inline; margin-left: 0.4rem; }
+.callstack li .frame-note:empty { display: none; }
+.std-layout #code { line-height: 1.38; }
+.main-h { margin: 0.6rem 0 0.3rem; }

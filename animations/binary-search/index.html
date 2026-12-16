@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary search | A-Level Computer Science resources</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../animation.css">
+<link rel="stylesheet" href="binary-search.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../index.html"><img src="../../assets/img/cs-logo.svg" alt="" width="46" height="46"><span class="site-name">Computer Science<span>A-Level resources · OCR H446</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../component-01/index.html">Component 01</a></li>
+      <li><a href="../../component-02/index.html">Component 02</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap c02">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-3-algorithms.html">2.3 Algorithms</a></li><li aria-current="page">Binary search</li></ol></nav>
+
+  <h1><span class="spec-code">2.3.1</span> Binary search</h1>
+  <p class="lead">Binary search finds an item in a <strong>sorted</strong> list. It checks the item in the middle of the part of the list that is left, then throws away the half that cannot hold the item. Each check halves the search, so even a long list needs very few checks.</p>
+
+  <div class="anim-layout std-layout">
+    <section class="panel vis-panel" aria-labelledby="vis-h">
+      <h2 id="vis-h" class="visually-hidden">Animation</h2>
+      <div class="controls" role="group" aria-label="Animation controls">
+        <button type="button" class="btn primary" id="play">Play</button>
+        <button type="button" class="btn" id="back" aria-label="Step back">◀ Step</button>
+        <button type="button" class="btn" id="forward" aria-label="Step forward">Step ▶</button>
+        <button type="button" class="btn" id="reset">Reset</button>
+        <label class="speed" for="speed">Speed
+          <input type="range" id="speed" min="1" max="5" step="1" value="3" aria-valuetext="Medium">
+        </label>
+        <button type="button" class="btn show-code" id="show-code" aria-controls="code-panel">Show code</button>
+      </div>
+
+      <ul class="legend strip" aria-label="Key">
+        <li><span class="swatch unsorted"></span> Still being searched</li>
+        <li><span class="swatch out"></span> Ruled out</li>
+        <li><span class="swatch compare"></span> Mid-point being checked</li>
+        <li><span class="swatch sorted"></span> Found ✓</li>
+      </ul>
+      <p class="search-for">Searching for <strong id="search-item">–</strong></p>
+      <div class="search-stage" id="stage" role="img" aria-label="The list being searched"></div>
+
+      <p class="status" id="status" aria-live="polite"></p>
+      <dl class="stats">
+        <div><dt>startPointer</dt><dd id="stat-start">–</dd></div>
+        <div><dt>endPointer</dt><dd id="stat-end">–</dd></div>
+        <div><dt>midPoint</dt><dd id="stat-mid">–</dd></div>
+        <div><dt>Mid-points checked</dt><dd id="stat-checks">0</dd></div>
+        <div><dt>Step</dt><dd id="stat-step">0</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel code-panel" id="code-panel" aria-labelledby="code-h">
+      <div class="code-head">
+        <h2 id="code-h">OCR-style pseudocode</h2>
+        <button type="button" class="btn hide-code" id="hide-code" aria-controls="code-panel">Hide code</button>
+      </div>
+      <ol class="code" id="code" aria-label="Binary search pseudocode. The current line is highlighted."></ol>
+      <h2 class="output-h">Output</h2>
+      <pre class="console" id="console" aria-live="polite"></pre>
+    </section>
+  </div>
+
+  <section class="panel setup-panel no-print" aria-labelledby="setup-h">
+    <h2 id="setup-h">Try it yourself</h2>
+    <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward, <kbd>R</kbd> reset, <kbd>C</kbd> hide or show the code.</p>
+      <form class="predict no-print" id="predict-form" aria-labelledby="predict-h">
+        <h3 id="predict-h">Predict first</h3>
+        <p>Before you press Play: which values will be checked when searching for <strong id="predict-item">–</strong>? Type them in the order they are checked.</p>
+        <div class="predict-row">
+          <label for="predict" class="visually-hidden">Values checked, in order</label>
+          <input type="text" id="predict" inputmode="numeric" autocomplete="off" placeholder="e.g. 40, 64, 52" aria-describedby="predict-result">
+          <button type="submit" class="btn">Check my prediction</button>
+        </div>
+        <details>
+          <summary>Hint: working out the mid-point</summary>
+          <p>midPoint = (startPointer + endPointer) <code>DIV</code> 2. <code>DIV</code> is whole-number division: it gives how many <strong>whole</strong> times 2 goes in and throws away the remainder (<code>MOD</code> would give you the remainder). For example, if startPointer = 0 and endPointer = 7, then 7 <code>DIV</code> 2 = 3, because 2 goes into 7 three whole times, remainder 1. Do not work out 3.5 and then round it.</p>
+        </details>
+        <div class="predict-result" id="predict-result" aria-live="polite"></div>
+      </form>
+      <form class="custom-input no-print" id="custom-form">
+        <div>
+          <label for="custom">List to search (2 to 16 whole numbers from 1 to 99, smallest first). Change it, or just change the number to search for.</label>
+          <input type="text" id="custom" inputmode="numeric" autocomplete="off" placeholder="e.g. 2, 5, 8, 12, 16, 23" aria-describedby="custom-error">
+        </div>
+        <div>
+          <label for="target">Search for</label>
+          <input type="text" id="target" class="short" inputmode="numeric" autocomplete="off" placeholder="e.g. 16" aria-describedby="custom-error">
+        </div>
+        <button type="submit" class="btn">Search</button>
+        <button type="button" class="btn" id="random">Random list</button>
+        <p class="input-error" id="custom-error" aria-live="polite"></p>
+      </form>
+  </section>
+
+  <p class="no-print"><a href="../../component-02/2-3-algorithms.html#s2-3-1">Back to 2.3.1 Algorithms</a></p>
+
+  <section class="subtopic" aria-labelledby="think-h">
+    <h2 id="think-h">Think about it</h2>
+    <ol>
+      <li>Why must the list be sorted before a binary search can be used? What could go wrong if it was not?</li>
+      <li>The starting list has 16 items. What is the largest number of mid-points that could be checked? What if the list had 32 items, or 1,000? How does this link to the time complexity of O(log n)?</li>
+      <li>Search for a number that is <em>not</em> in the list. What are <code>startPointer</code> and <code>endPointer</code> when the loop stops? Why does the loop stop?</li>
+      <li>Search the starting list for <code>58</code>. On the first check, <code>(startPointer + endPointer)</code> is 0 + 15 = 15, which is odd. What would <code>/ 2</code> give, and what does <code>DIV 2</code> give? Why can the mid-point never be a decimal?</li>
+      <li>Why does the code set <code>startPointer = midPoint + 1</code> and not <code>startPointer = midPoint</code>? Try to find a list where the second version would loop for ever.</li>
+      <li>The last <code>elseif</code> checks <code>searchList[midPoint] == searchItem</code>. Could it just be <code>else</code>? Why?</li>
+      <li>Try the list <code>4, 4, 4, 4, 4, 4, 4</code> and search for <code>4</code>. Which 4 is found? Does binary search always find the first match?</li>
+      <li>A linear search does not need a sorted list. When might a linear search be the better choice?</li>
+    </ol>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/cs-logo-full.svg" alt="Computer Science Department" width="188" height="40">
+    <p>Resources to support the OCR A-level Computer Science specification (H446). Always check the
+    <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
+  </div>
+</footer>
+<script src="../hide-code.js"></script>
+<script src="binary-search.js"></script>
+</body>
+</html>
