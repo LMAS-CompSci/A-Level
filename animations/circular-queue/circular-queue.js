@@ -71,9 +71,9 @@
     if (empty) { add({ code: "deq", line: 2, bad: true, calc: "return null", say: "Nothing to remove, so return null. This mirrors the full check in enqueue()." }); return; }
     var f = S.front, it = S.q[f];
     add({ code: "deq", line: 4, hot: f, calc: "item = queue[" + f + "] = \"" + it + "\"", say: "Read the item at front." });
-    S.q[f] = null; S.front = (f + 1) % N; S.fa += 60;
+    S.front = (f + 1) % N; S.fa += 60;
     add({ code: "deq", line: 5, hot: S.front, calc: "front = (" + f + " + 1) MOD " + N + " = " + S.front,
-      say: "Move front on one place, using MOD so it can wrap as well. Slot " + f + " is free again. The old value may still be in memory, but it no longer counts." });
+      say: "Move front on one place, using MOD so it can wrap as well. Slot " + f + " is free again. Nothing else in the array moves: only front changes." });
     S.size--;
     add({ code: "deq", line: 6, calc: "size = " + (S.size + 1) + " - 1 = " + S.size, say: "size goes down by 1." });
     add({ code: "deq", line: 7, calc: "return \"" + it + "\"", say: "Return \"" + it + "\". There is room again, so the next enqueue can reuse a freed slot." });
@@ -109,13 +109,14 @@
 
   function render(dir) {
     var f = frames[i], p = frames[i - 1] || f;
+    function inQ(k) { return ((k - f.front + N) % N) < f.size; }
     $("segs").innerHTML = f.q.map(function (v, k) {
-      return "<path class=\"seg" + (v != null ? " on" : "") + (f.hot === k ? " hot" : "") + "\" d=\"" + seg(k) + "\"/>";
+      return "<path class=\"seg" + (inQ(k) ? " on" : "") + (f.hot === k ? " hot" : "") + "\" d=\"" + seg(k) + "\"/>";
     }).join("");
     $("labs").innerHTML = f.q.map(function (v, k) {
       var xy = pol(121, k * 60), ixy = pol(188, k * 60);
       return "<text class=\"ix\" x=\"" + ixy[0] + "\" y=\"" + (ixy[1] + 5) + "\" text-anchor=\"middle\">[" + k + "]</text>" +
-        (v != null ? "<text class=\"val" + (dir > 0 && f.pop === k ? " popin" : "") + "\" x=\"" + xy[0] + "\" y=\"" + (xy[1] + 10) + "\" text-anchor=\"middle\">" + esc(v) + "</text>" : "");
+        (v != null ? "<text class=\"val" + (inQ(k) ? "" : " old") + (dir > 0 && f.pop === k ? " popin" : "") + "\" x=\"" + xy[0] + "\" y=\"" + (xy[1] + 10) + "\" text-anchor=\"middle\">" + esc(v) + "</text>" : "");
     }).join("");
     $("hF").style.transform = "rotate(" + f.fa + "deg)"; $("hFt").style.transform = "rotate(" + (-f.fa) + "deg)";
     $("hR").style.transform = "rotate(" + f.ra + "deg)"; $("hRt").style.transform = "rotate(" + (-f.ra) + "deg)";
@@ -126,12 +127,12 @@
     $("wrapT").textContent = "MOD sends " + (f.code === "deq" ? "front" : "rear") + " from [5] back to [0]";
 
     $("cells").innerHTML = f.q.map(function (v, k) {
-      return "<div class=\"cell" + (v != null ? " on" : "") + (f.hot === k ? " hot" : "") + "\">" + (v != null ? esc(v) : "") + "</div>";
+      return "<div class=\"cell" + (inQ(k) ? " on" : v != null ? " old" : "") + (f.hot === k ? " hot" : "") + "\">" + (v != null ? esc(v) : "") + "</div>";
     }).join("");
     var both = f.front === f.rear;
     $("mkF").style.left = (f.front * 100 / N) + "%"; $("mkR").style.left = (f.rear * 100 / N) + "%";
     $("mkF").classList.toggle("both", both); $("mkR").classList.toggle("both", both);
-    var desc = "Queue array: " + f.q.map(function (v, k) { return "[" + k + "] " + (v != null ? v : "empty"); }).join(", ") + ". front is " + f.front + ", rear is " + f.rear + ".";
+    var desc = "Queue array: " + f.q.map(function (v, k) { return "[" + k + "] " + (inQ(k) ? v : v != null ? v + " (old value, not in the queue)" : "empty"); }).join(", ") + ". front is " + f.front + ", rear is " + f.rear + ".";
     $("strip").setAttribute("aria-label", desc); $("dial").setAttribute("aria-label", desc);
 
     $("code").innerHTML = CODE[f.code].map(function (t, k) { return "<li" + (k === f.line ? " class=\"active\"" : "") + ">" + esc(t) + "</li>"; }).join("");
@@ -148,14 +149,14 @@
 
     if (f.code === "enq" && f.line >= 0) {
       var got = f.marks.length, cap = Math.min(5, got);
-      $("ms").innerHTML = "<h2>Mark points for part (b)</h2><ul>" + MS.map(function (t, k) {
+      $("ms").innerHTML = "<h3>Mark points for part (b)</h3><ul>" + MS.map(function (t, k) {
         var has = f.marks.indexOf(k) !== -1;
         return "<li class=\"" + (has ? "got" : "") + (f.now === k ? " now" : "") + "\"><i>" + (has ? "✓" : "") + "</i><span>" + t + "</span></li>";
       }).join("") + "</ul><p class=\"tally\">Points described so far: " + got + " → " + cap + " of 5 marks. A full answer only needs five of the six.</p>";
     } else if (f.code === "deq") {
-      $("ms").innerHTML = "<h2>Not in part (b)</h2><p class=\"tally\">dequeue() is shown so students see front move and wrap too. The same guard, move, MOD pattern would earn marks in a dequeue question.</p>";
+      $("ms").innerHTML = "<h3>Not in part (b)</h3><p class=\"tally\">dequeue() is shown so students see front move and wrap too. The same guard, move, MOD pattern would earn marks in a dequeue question.</p>";
     } else {
-      $("ms").innerHTML = "<h2>Mark points for part (b)</h2><ul>" + MS.map(function (t) { return "<li><i></i><span>" + t + "</span></li>"; }).join("") +
+      $("ms").innerHTML = "<h3>Mark points for part (b)</h3><ul>" + MS.map(function (t) { return "<li><i></i><span>" + t + "</span></li>"; }).join("") +
         "</ul><p class=\"tally\">Points light up as each step is carried out. 1 mark each, maximum 5.</p>";
     }
 

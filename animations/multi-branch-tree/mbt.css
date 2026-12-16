@@ -1,0 +1,110 @@
+/* Multi-branch trees (2.3.1). Builds on ../animation.css */
+.op-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin: 0.3rem 0 0.4rem; }
+.op-form label { font-weight: 700; font-size: 0.9rem; }
+.op-form input { font: inherit; font-family: var(--mono); width: 4rem; padding: 0.2rem 0.4rem; background: var(--slate); color: var(--text); border: 2px solid var(--border); text-transform: uppercase; }
+.op-form .btn.small { min-height: 32px; padding: 0.2rem 0.6rem; font-size: 0.82rem; text-transform: none; }
+.op-form .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.op-error { color: #f2a65a; font-size: 0.85rem; }
+.key-row { margin: 0 0 0.3rem; }
+.key-row .legend { margin: 0; }
+.swatch.k-sel { background: transparent; border: 3px solid #35c2b0; }
+.swatch.k-path { background: #4698cb; }
+.swatch.k-new { background: transparent; border: 2px dashed #ffd166; }
+.swatch.k-del { background: #f28b82; }
+
+/* The tree */
+.tree-wrap { height: 300px; display: flex; align-items: center; justify-content: center; }
+.tree { width: 100%; height: 100%; display: block; }
+.tree.q { height: auto; max-height: 340px; max-width: 640px; margin: 0.5rem 0; }
+.tree .edge { stroke: var(--muted); stroke-width: 2; }
+.tree .edge.on { stroke: #4698cb; stroke-width: 3.5; }
+.tree .edge.pend { stroke: #ffd166; stroke-dasharray: 6 4; stroke-width: 3; }
+.tree .edge.cut { stroke: #f28b82; stroke-dasharray: 3 5; }
+.tree .node rect { fill: var(--slate); stroke: var(--border); stroke-width: 2; }
+.tree .node text { fill: var(--text); font-family: var(--mono); font-weight: 700; font-size: 16px; pointer-events: none; }
+.tree .node { cursor: pointer; outline: none; }
+.tree .node:focus-visible rect, .tree .node:hover rect { stroke: #35c2b0; }
+.tree .node.path rect { fill: #4698cb; stroke: #4698cb; }
+.tree .node.path text { fill: #10232a; }
+.tree .node.cur rect { stroke: #ffd166; stroke-width: 4; }
+.tree .node.sel rect { stroke: #35c2b0; stroke-width: 4; }
+.tree .node.new rect { stroke: #ffd166; stroke-dasharray: 5 3; stroke-width: 3; fill: #4a3c10; }
+.tree .node.del rect { fill: #f28b82; stroke: #f28b82; }
+.tree .node.del text { fill: #2a1010; }
+.tree .node.guess rect { stroke: #f2a65a; stroke-width: 4; fill: rgba(242, 166, 90, 0.25); }
+.tree .node.ok rect { fill: #7bc8a4; stroke: #7bc8a4; }
+.tree .node.ok text, .tree .node.bad text { fill: #10232a; }
+.tree .node.bad rect { fill: #f28b82; stroke: #f28b82; }
+.tree .node.miss rect { stroke: #f2a65a; stroke-dasharray: 5 3; stroke-width: 4; }
+.status.err { border-left-color: #f28b82; }
+
+/* Steps + table */
+.steps { margin: 0; padding: 0 0 0 1.6rem; font-size: 0.88rem; line-height: 1.45; }
+.steps li { padding: 0.2rem 0.4rem; border-left: 3px solid transparent; max-width: none; }
+.steps li.active { background: #4a3c10; border-left-color: #ffd166; color: #fff6dd; }
+.tbl-h { font-size: 0.95rem; margin: 0.7rem 0 0.3rem; }
+.mbt-table { border-collapse: collapse; table-layout: fixed; width: 100%; font-family: var(--mono); font-size: 0.8rem; }
+.mbt-table col.c-i { width: 3.2rem; }
+.mbt-table col.c-d { width: 4.2rem; }
+.mbt-table th, .mbt-table td { border: 1px solid var(--border); height: 1.45rem; padding: 0 0.4rem; text-align: center; vertical-align: middle; }
+.mbt-table thead th { font-family: var(--font); font-size: 0.75rem; background: var(--slate); }
+.mbt-table tbody th { color: #ffd166; font-weight: 400; }
+.mbt-table tr.empty td { color: var(--muted); }
+.mbt-table tr.freed td { color: var(--muted); font-style: italic; opacity: 0.75; }
+.mbt-table tr.new td { background: #4a3c10; color: #fff6dd; }
+.mbt-table tr.changed td:last-child { background: rgba(70, 152, 203, 0.3); font-weight: 700; }
+.mbt-table tr.just td { background: rgba(242, 139, 130, 0.18); }
+.free-tag { font-family: var(--font); font-size: 0.72rem; color: var(--muted); }
+
+/* Try it yourself */
+.pred-toggle { display: flex; gap: 0.5rem; align-items: center; margin: 0.4rem 0; }
+.pred-toggle input { width: 1.1rem; height: 1.1rem; accent-color: #35c2b0; }
+.pred-box { border-left: 4px solid #f2a65a; background: rgba(242, 166, 90, 0.08); padding: 0.5rem 0.8rem; margin: 0.4rem 0; }
+.pred-box p { margin: 0 0 0.3rem; max-width: none; }
+
+/* Worksheets */
+.ws-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.5rem 0; }
+.ws-result { font-weight: 700; }
+.ws-result.right { color: #7bc8a4; }
+.ws-result.wrong { color: #f28b82; }
+.ws-result.part { color: #f2a65a; }
+.vars-row { display: flex; gap: 1rem; font-family: var(--mono); font-size: 0.88rem; margin: 0.35rem 0 0; align-items: center; flex-wrap: wrap; }
+.vars-row label { display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+.ptr-in, .wide-in { font: inherit; font-family: var(--mono); padding: 0.2rem 0.4rem; background: var(--surface); color: var(--text); border: 2px solid var(--border); text-align: center; }
+.ptr-in { width: 3.4rem; }
+.wide-in { width: 9rem; }
+.wide-in.long { width: min(24rem, 70vw); }
+.ptr-in.right, .wide-in.right { border-color: #7bc8a4; background: rgba(123, 200, 164, 0.18); }
+.ptr-in.wrong, .wide-in.wrong { border-color: #f28b82; background: rgba(242, 139, 130, 0.18); }
+
+/* What kind of structure is it? */
+.tog-nav { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.8rem; }
+.tog-nav .btn[aria-pressed="true"] { background: #35c2b0; color: #10232a; border-color: #35c2b0; }
+.tog-case { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(14rem, 1fr); gap: 0.4rem 1.2rem; align-items: start; }
+.tog-case[hidden] { display: none; }
+.tog-svg { grid-row: span 3; width: 100%; max-height: 360px; background: var(--slate); border: 1px solid var(--border); border-radius: 6px; }
+.tog-svg .tg-edge { stroke: var(--muted); stroke-width: 2.5; }
+.tog-svg .tg-edge.cyc { stroke: #f28b82; stroke-width: 5; }
+.tog-svg .tg-node circle { fill: var(--surface); stroke: var(--text); stroke-width: 2; }
+.tog-svg .tg-node text { fill: var(--text); font-family: var(--mono); font-size: 18px; font-weight: 700; }
+.tog-pick { border: 1px solid var(--border); padding: 0.5rem 0.8rem; margin: 0; }
+.tog-pick legend { font-weight: 700; padding: 0 0.3rem; }
+.tog-pick label { display: flex; gap: 0.5rem; align-items: center; min-height: 2rem; }
+.tog-pick input { width: 1.1rem; height: 1.1rem; accent-color: #35c2b0; }
+.tog-case .ws-result { margin: 0; font-weight: 400; max-width: none; color: var(--text); }
+.tog-case .ws-result strong { font-weight: 700; }
+.tog-case .ws-result.right strong { color: #7bc8a4; }
+.tog-case .ws-result.wrong strong { color: #f28b82; }
+.tog-case .ws-result.part strong { color: #f2a65a; }
+@media (max-width: 760px) {
+  .tog-case { grid-template-columns: minmax(0, 1fr); }
+  .tog-svg { grid-row: auto; }
+}
+
+@media print {
+  .tree .node rect, .tog-svg .tg-node circle { fill: #fff; stroke: #000; }
+  .tree .node text, .tog-svg .tg-node text { fill: #000; }
+  .tog-svg { background: #fff; }
+}
+.std-layout .stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.mbt-table .null { color: var(--muted); }

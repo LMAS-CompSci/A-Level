@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queues | A-Level Computer Science resources</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../animation.css">
+<link rel="stylesheet" href="queue.css">
+</head>
+<body data-version="free">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../index.html"><img src="../../assets/img/cs-logo.svg" alt="" width="46" height="46"><span class="site-name">Computer Science<span>A-Level resources · OCR H446</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../component-01/index.html">Component 01</a></li>
+      <li><a href="../../component-02/index.html">Component 02</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap c02">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-3-algorithms.html">2.3 Algorithms</a></li><li aria-current="page">Queues</li></ol></nav>
+
+  <h1><span class="spec-code">2.3.1</span> Queues</h1>
+  <p class="lead">A <strong>queue</strong> is a <strong>first in, first out (FIFO)</strong> data structure: items join at the back (<strong>enqueue</strong>) and leave from the front (<strong>dequeue</strong>). It uses two pointers: the <strong>head</strong> (front) and the <strong>tail</strong> (rear). Most exam questions use a <strong>linear queue</strong> stored in a static array, like this one. A <a href="../circular-queue/">circular queue</a> is a variation that reuses the space at the start of the array.</p>
+
+  <div class="version-tabs" role="tablist" aria-label="How the queue is stored">
+    <button type="button" role="tab" id="tab-static" class="version-tab" aria-selected="true" aria-controls="anim-area">Linear queue: static array<span>The one most exam questions use</span></button>
+    <button type="button" role="tab" id="tab-dyn" class="version-tab" aria-selected="false" aria-controls="dyn-area" tabindex="-1">Dynamic: linked nodes<span>Grows and shrinks as items join and leave</span></button>
+  </div>
+  <div class="anim-layout std-layout" id="anim-area" role="tabpanel" aria-labelledby="tab-static">
+    <section class="panel vis-panel" aria-labelledby="vis-h">
+      <h2 id="vis-h" class="visually-hidden">Animation</h2>
+      <div class="controls" role="group" aria-label="Animation controls">
+        <button type="button" class="btn primary" id="play">Play</button>
+        <button type="button" class="btn" id="back" aria-label="Step back">◀ Step</button>
+        <button type="button" class="btn" id="forward" aria-label="Step forward">Step ▶</button>
+        <button type="button" class="btn" id="reset">Reset</button>
+        <label class="speed" for="speed">Speed
+          <input type="range" id="speed" min="1" max="5" step="1" value="3" aria-valuetext="Medium">
+        </label>
+        <button type="button" class="btn show-code" id="show-code" aria-controls="code-panel">Show code</button>
+      </div>
+      <form class="op-form" id="op-form">
+        <label for="op-value" class="visually-hidden">Value to enqueue</label>
+        <input type="text" id="op-value" autocomplete="off" value="Lime">
+        <button type="submit" class="btn small">enqueue</button>
+        <button type="button" class="btn small" id="op-dequeue">dequeue</button>
+        <button type="button" class="btn small" id="op-peek">peek</button>
+        <span class="op-error" id="op-error" aria-live="polite"></span>
+      </form>
+      <div class="key-row">
+        <ul class="legend strip" aria-label="Key">
+          <li><span class="swatch in"></span> In the queue</li>
+          <li><span class="swatch stale"></span> Dequeued (old value)</li>
+          <li><span class="swatch current"></span> Being used now</li>
+        </ul>
+      </div>
+      <p class="view-cap">Front of the queue on the left. Pointers are shown under the array.</p>
+      <div class="q-wrap"><div class="q-arr" id="qarr" role="img" aria-label="The queue"></div></div>
+      <p class="q-note" id="q-note"></p>
+      <p class="status" id="status" aria-live="polite"></p>
+      <dl class="stats">
+        <div><dt>head</dt><dd id="stat-head">0</dd></div>
+        <div><dt>tail</dt><dd id="stat-tail">0</dd></div>
+        <div><dt>Items in queue</dt><dd id="stat-items">0</dd></div>
+        <div><dt>max</dt><dd id="stat-max">6</dd></div>
+        <div><dt>Step</dt><dd id="stat-step">0</dd></div>
+      </dl>
+    </section>
+    <section class="panel code-panel" id="code-panel" aria-labelledby="code-h">
+      <div class="code-head">
+        <h2 id="code-h">OCR-style pseudocode</h2>
+        <button type="button" class="btn hide-code" id="hide-code" aria-controls="code-panel">Hide code</button>
+      </div>
+      <div class="order-switch" role="group" aria-label="What tail points to">
+        <span class="order-h">tail points to:</span>
+        <button type="button" class="btn small" data-version-btn="free" aria-pressed="true">The next free space</button>
+        <button type="button" class="btn small" data-version-btn="item" aria-pressed="false">The last item</button>
+      </div>
+      <p class="code-note" id="code-note"></p>
+      <ol class="code" id="code" aria-label="Pseudocode. The current line is highlighted."></ol>
+      <h3 class="main-h">Main program</h3>
+      <ol class="code main-code" id="main-code" aria-label="Main program"></ol>
+      <p class="out-h">Output:</p>
+      <ol class="out" id="out" aria-live="polite"></ol>
+    </section>
+  </div>
+
+  <section class="panel setup-panel no-print" id="static-setup" aria-labelledby="setup-h">
+    <h2 id="setup-h">Try it yourself</h2>
+    <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward, <kbd>R</kbd> reset, <kbd>C</kbd> hide or show the code. Type a value and press <strong>enqueue</strong>, or press <strong>dequeue</strong> or <strong>peek</strong>. The queue keeps its contents between operations.</p>
+    <div class="presets" role="group" aria-label="Start again">
+      <button type="button" class="btn small" data-start="Red, Blue, Green">Start again: Red, Blue, Green</button>
+      <button type="button" class="btn small" data-start="">Start again: empty queue</button>
+      <button type="button" class="btn small" data-start="S, T" data-gone="P, Q, R" data-max="5">Start again: full at the end, space at the start</button>
+      <label class="max-pick">max <select id="max"><option>4</option><option>5</option><option selected>6</option><option>8</option></select></label>
+    </div>
+    <p class="ms-note">Dequeue an empty queue (underflow) and enqueue onto a full one (overflow). Then switch what <strong>tail</strong> points to and watch how the code changes. The head always points to the first item.</p>
+  </section>
+
+  <div id="dyn-wrap" hidden>
+  <div class="anim-layout std-layout" id="dyn-area" role="tabpanel" aria-labelledby="tab-dyn">
+    <section class="panel vis-panel" aria-labelledby="d-vis-h">
+      <h2 id="d-vis-h" class="visually-hidden">Dynamic queue animation</h2>
+      <div class="controls" role="group" aria-label="Animation controls">
+        <button type="button" class="btn primary" id="d-play">Play</button>
+        <button type="button" class="btn" id="d-back" aria-label="Step back">◀ Step</button>
+        <button type="button" class="btn" id="d-forward" aria-label="Step forward">Step ▶</button>
+        <button type="button" class="btn" id="d-reset">Reset</button>
+        <label class="speed" for="d-speed">Speed
+          <input type="range" id="d-speed" min="1" max="5" step="1" value="3" aria-valuetext="Medium">
+        </label>
+        <button type="button" class="btn show-code" id="d-show-code" aria-controls="d-code-panel">Show code</button>
+      </div>
+      <form class="op-form" id="d-op-form">
+        <label for="d-op-value" class="visually-hidden">Value to enqueue</label>
+        <input type="text" id="d-op-value" autocomplete="off" value="Lime">
+        <button type="submit" class="btn small">enqueue</button>
+        <button type="button" class="btn small" id="d-op-dequeue">dequeue</button>
+        <span class="op-error" id="d-op-error" aria-live="polite"></span>
+      </form>
+      <div class="key-row">
+        <ul class="legend strip" aria-label="Key">
+          <li><span class="swatch in"></span> In the queue</li>
+          <li><span class="swatch free"></span> Free</li>
+          <li><span class="swatch loose"></span> Not linked in yet</li>
+        </ul>
+      </div>
+      <div class="lanes" id="d-lanes" role="img" aria-label="The queue as linked nodes"></div>
+      <p class="view-cap">How the same nodes are stored in memory (free nodes shaded):</p>
+      <div class="arr-wrap"><table class="arr" id="d-arr" aria-label="The arrays data and pointer"></table></div>
+      <p class="status" id="d-status" aria-live="polite"></p>
+      <dl class="stats">
+        <div><dt>head</dt><dd id="d-stat-head">-1</dd></div>
+        <div><dt>tail</dt><dd id="d-stat-tail">-1</dd></div>
+        <div><dt>freeListPointer</dt><dd id="d-stat-free">0</dd></div>
+        <div><dt>Items in queue</dt><dd id="d-stat-items">0</dd></div>
+        <div><dt>Step</dt><dd id="d-stat-step">0</dd></div>
+      </dl>
+    </section>
+    <section class="panel code-panel" id="d-code-panel" aria-labelledby="d-code-h">
+      <div class="code-head">
+        <h2 id="d-code-h">OCR-style pseudocode</h2>
+        <button type="button" class="btn hide-code" id="d-hide-code" aria-controls="d-code-panel">Hide code</button>
+      </div>
+      <p class="code-note" id="d-code-note"></p>
+      <ol class="code" id="d-code" aria-label="Pseudocode. The current line is highlighted."></ol>
+      <h3 class="main-h">Main program</h3>
+      <ol class="code main-code" id="d-main-code" aria-label="Main program"></ol>
+      <p class="out-h">Output:</p>
+      <ol class="out" id="d-out" aria-live="polite"></ol>
+    </section>
+  </div>
+  <section class="panel setup-panel no-print" aria-labelledby="d-setup-h">
+    <h2 id="d-setup-h">Try it yourself</h2>
+    <p class="kbd-help">Each node holds an item and a pointer to the node <strong>behind</strong> it in the queue. <strong>head</strong> points to the front node and <strong>tail</strong> to the back node; both are null (&minus;1) when the queue is empty. Enqueue links a new node on after the tail; dequeue unlinks the head node and gives its memory back. There is no wasted space and no fixed limit, until the memory (here, 8 nodes) runs out.</p>
+    <div class="presets" role="group" aria-label="Start again">
+      <button type="button" class="btn small" data-dstart="Red, Blue, Green">Start again: Red, Blue, Green</button>
+      <button type="button" class="btn small" data-dstart="">Start again: empty queue</button>
+    </div>
+    <p class="ms-note">See the <a href="../linked-list/">linked list page</a> for how the free list works.</p>
+  </section>
+  </div>
+
+  <section class="panel ws-panel" aria-labelledby="mv-h">
+    <h2 id="mv-h">Move the pointer, not the items</h2>
+    <div class="mistake">
+      <h3>Common mistake</h3>
+      <p>Many exam answers move the items along the array. <strong>A queue never moves its items.</strong> When an item is dequeued, the other items stay exactly where they are: only <code>head</code> changes (add 1). The old value is not deleted or wiped; it is just no longer part of the queue. Enqueue works the same way: the new item goes in the space at the tail, and only <code>tail</code> changes.</p>
+    </div>
+    <p><strong>Which is right?</strong> This queue uses <code>tail</code> to point to the next free space.</p>
+    <div class="which-before"><table class="mini-arr"><thead><tr><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead><tbody><tr><td>Red</td><td>Blue</td><td>Green</td><td>Gold</td><td></td><td></td></tr></tbody><tfoot><tr><td>&uarr; head</td><td></td><td></td><td></td><td class="t">&uarr; tail</td><td></td></tr></tfoot></table></div>
+    <p><code>dequeue()</code> is called once. Which picture shows the queue afterwards? Choose one.</p>
+    <div data-which>
+      <div class="which-pick">
+        <button type="button" class="which-opt" data-fb="Every item has been moved one place to the front. A queue doesn't do this: it leaves the items where they are and adds 1 to head. Moving every item takes one step per item (O(n)), but changing a pointer is one step (O(1)).">
+          <strong>Picture A</strong><table class="mini-arr"><thead><tr><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead><tbody><tr><td>Blue</td><td>Green</td><td>Gold</td><td></td><td></td><td></td></tr></tbody><tfoot><tr><td>&uarr; head</td><td></td><td></td><td class="t">&uarr; tail</td><td></td><td></td></tr></tfoot></table>
+        </button>
+        <button type="button" class="which-opt" data-ok="1" data-fb="The items have not moved. head has gone up by 1, so Blue is now at the front. Red is still in the array but it is not in the queue any more, and tail has not changed.">
+          <strong>Picture B</strong><table class="mini-arr"><thead><tr><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead><tbody><tr><td class="old">Red</td><td>Blue</td><td>Green</td><td>Gold</td><td></td><td></td></tr></tbody><tfoot><tr><td></td><td>&uarr; head</td><td></td><td></td><td class="t">&uarr; tail</td><td></td></tr></tfoot></table>
+        </button>
+      </div>
+      <p class="which-fb" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="panel ws-panel" aria-labelledby="ws-h">
+    <h2 id="ws-h">Exam practice: trace the queue</h2>
+    <div class="order-switch" role="group" aria-label="What tail points to in this trace">
+      <span class="order-h">In this trace, tail points to:</span>
+      <button type="button" class="btn small" data-trace-ver="free" aria-pressed="true">The next free space</button>
+      <button type="button" class="btn small" data-trace-ver="item" aria-pressed="false">The last item</button>
+    </div>
+    <p>A linear queue is stored in an array with <strong>max = 5</strong>. head points to the first item and tail points to <strong id="trace-ver-text">the next free space</strong>. At the start it holds <strong>Red, Blue</strong> (Red at the front), so <strong>head = 0</strong> and <strong>tail = <span id="trace-tail0">2</span></strong>. After each operation, write the items in the queue (front first), head, tail, and anything returned or printed. Then press <strong>Check</strong>.</p>
+    <table class="trace q-trace">
+      <colgroup><col class="c-op"><col><col class="c-n"><col class="c-n"><col class="c-out"></colgroup>
+      <thead><tr><th scope="col">Operation</th><th scope="col">Queue (front first)</th><th scope="col">head</th><th scope="col">tail</th><th scope="col">Output</th></tr></thead>
+      <tbody id="trace-body"></tbody>
+    </table>
+    <div class="ws-buttons">
+      <button type="button" class="btn small" id="trace-check">Check</button>
+      <button type="button" class="btn small" id="trace-clear">Clear</button>
+      <button type="button" class="btn small" id="trace-show">Show answers</button>
+      <button type="button" class="btn small" id="trace-load">Load this queue into the animation</button>
+      <span class="ws-result" id="trace-result" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="panel ws-panel" aria-labelledby="spot-h">
+    <h2 id="spot-h">Exam practice: read the code, then trace</h2>
+    <p>Exam questions give the pointers different names, and the tail can point to the <strong>last item</strong> or the <strong>next free space</strong>. The array often still holds <strong>old values</strong> before the head. You can't tell where the queue is just by looking at the array: use the <strong>pointers</strong> and the <strong>code</strong>.</p>
+    <div class="case-list" id="spot"></div>
+    <div class="ws-buttons">
+      <button type="button" class="btn small" id="spot-check">Check</button>
+      <button type="button" class="btn small" id="spot-clear">Clear</button>
+      <span class="ws-result" id="spot-result" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="panel ws-panel why-circ" aria-labelledby="circ-h">
+    <h2 id="circ-h">Why can a linear queue be "full" when it has space?</h2>
+    <p>In a linear queue the head only ever moves forward. Once an item is dequeued, its space at the start of the array is never used again. When the tail reaches the end of the array the queue reports <strong>full</strong>, even if most of the array is empty.</p>
+    <p>A <strong>circular queue</strong> fixes this: when a pointer reaches the end of the array it wraps round to index 0 (using <code>MOD</code>), so the spaces at the start are reused. Exam questions use both, but most use a linear queue.</p>
+    <div class="ws-buttons">
+      <button type="button" class="btn small" id="circ-load">Load an example into the animation</button>
+      <a class="btn small" href="../circular-queue/">Go to the circular queue page</a>
+    </div>
+  </section>
+
+  <section class="panel exam-q" aria-labelledby="exam-h">
+    <h2 id="exam-h">Exam-style questions</h2>
+    <p>These questions are written in the style of OCR's exam papers. Answer each one first, then open the mark points. Boxes and tables can be checked.</p>
+    <ol class="parts" id="exam-parts">
+      <li><span class="part">Q1</span><div>
+        <p>The current contents of a queue are shown below.</p>
+        <div class="q-fig" aria-label="Array of 8 spaces holding 14, 8, 27, 5. headPointer points to index 0 and tailPointer to index 4.">
+          <div class="q-arr static">
+            <div class="q-col"><span class="q-c">14</span><div class="q-ptrs"><span class="q-ptr head">headPointer</span></div></div>
+            <div class="q-col"><span class="q-c">8</span></div><div class="q-col"><span class="q-c">27</span></div><div class="q-col"><span class="q-c">5</span></div>
+            <div class="q-col"><span class="q-c"></span><div class="q-ptrs"><span class="q-ptr">tailPointer</span></div></div>
+            <div class="q-col"><span class="q-c"></span></div><div class="q-col"><span class="q-c"></span></div><div class="q-col"><span class="q-c"></span></div>
+          </div>
+        </div>
+        <p>(a) State the purpose of <code>headPointer</code> and <code>tailPointer</code> in this queue. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>headPointer: points to the first item in the queue / the next item to be removed (dequeued)</li>
+            <li>tailPointer: points to the next free space, where the next item will be added (enqueued)</li>
+          </ul>
+        </details>
+        <p>(b) Show the contents of the queue and the position of both pointers after these actions, in this order: <code>enqueue(9)</code>, <code>dequeue()</code>, <code>dequeue()</code>. Type the index each pointer points to. <span class="marks">[2]</span></p>
+        <div class="fill" data-fill>
+          <table class="q-fill-row" aria-label="The queue after the actions">
+            <thead><tr><th scope="row">index</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th></tr></thead>
+            <tbody><tr><th scope="row">data</th><td><input data-a="14|~" aria-label="index 0"></td><td><input data-a="8|~" aria-label="index 1"></td><td><input data-a="27" aria-label="index 2"></td><td><input data-a="5" aria-label="index 3"></td><td><input data-a="9" aria-label="index 4"></td><td><input data-a="~" aria-label="index 5"></td><td><input data-a="~" aria-label="index 6"></td><td><input data-a="~" aria-label="index 7"></td></tr></tbody>
+          </table>
+          <p class="vars-row"><label>headPointer <input class="ptr-in" data-a="2"></label><label>tailPointer <input class="ptr-in" data-a="5"></label></p>
+          <div class="ws-buttons"><button type="button" class="btn small fill-check">Check</button><button type="button" class="btn small fill-show">Show answers</button><span class="ws-result fill-result" aria-live="polite"></span></div>
+        </div>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>Queue elements: 27, 5, 9 in indexes 2, 3 and 4</li>
+            <li>Both pointers: headPointer at 27 (index 2) and tailPointer at the next free space (index 5)</li>
+          </ul>
+          <p class="ms-note">Don't move the items to the front of the array: they stay where they are and only the pointers change.</p>
+        </details>
+        <p>(c) The queue stores the ID numbers of jobs a program must process. Some jobs are given a priority, which means they must be processed first. Explain why this queue is <strong>not</strong> a suitable data structure for this program. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark each, to a maximum of 2.</p>
+          <ul>
+            <li>A queue is a FIFO structure / items are processed in the order they were added</li>
+            <li>A queue does not allow new data to be inserted at the front / new data can only be enqueued at the rear</li>
+            <li>The contents of the queue cannot be re-ordered (sorted) without rewriting it</li>
+          </ul>
+        </details>
+      </div></li>
+
+      <li><span class="part">Q2</span><div>
+        <p>A queue holds a list of names. Priya is at the front: <code>Priya, Omar, Leah, Dev, Sam</code>. <code>enqueue()</code> adds the name passed to it, and <code>dequeue()</code> returns the first name in the queue. Show the contents of the queue, front first, after these operations: <code>enqueue("Ivy")</code>, <code>dequeue()</code>, <code>enqueue("Jon")</code>, <code>dequeue()</code>, <code>enqueue("Kai")</code>. <span class="marks">[2]</span></p>
+        <div class="fill" data-fill>
+          <p class="vars-row"><label>Queue (front first) <input class="wide-in" data-a="leah,dev,sam,ivy,jon,kai" data-list></label></p>
+          <div class="ws-buttons"><button type="button" class="btn small fill-check">Check</button><button type="button" class="btn small fill-show">Show answers</button><span class="ws-result fill-result" aria-live="polite"></span></div>
+        </div>
+        <details><summary>Mark points</summary>
+          <ul><li>Ivy, Jon and Kai added at the back, in that order</li><li>Only Priya and Omar removed</li></ul>
+        </details>
+      </div></li>
+
+      <li><span class="part">Q3</span><div>
+        <p>A queue is stored in a 1D array of 50 integers called <code>scores</code>. It has two pointers: <code>head</code> points to the first item and <code>tail</code> points to the <strong>last item</strong>. Both start at &minus;1. The function <code>enqueue()</code> stores its parameter in the queue, updates the pointer(s) and returns true, or returns false if the queue is full. Complete the function. <span class="marks">[5]</span></p>
+        <div class="gap-code" data-gaps>
+<pre>function enqueue(newScore)
+    if tail &gt;= <input type="text" class="gap" data-ans="49" size="4" autocomplete="off" aria-label="Gap"> then
+        return false
+    endif
+    if head == <input type="text" class="gap" data-ans="-1" size="4" autocomplete="off" aria-label="Gap"> then
+        head = 0
+        tail = 0
+    else
+        tail = <input type="text" class="gap" data-ans="tail+1|1+tail" size="9" autocomplete="off" aria-label="Gap">
+    endif
+    scores[<input type="text" class="gap" data-ans="tail" size="6" autocomplete="off" aria-label="Gap">] = newScore
+    <input type="text" class="gap" data-ans="return true|returntrue" size="12" autocomplete="off" aria-label="Gap">
+endfunction</pre>
+          <div class="ws-buttons"><button type="button" class="btn small gap-check">Check gaps</button><span class="ws-result gap-result" aria-live="polite"></span></div>
+        </div>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark for each completed statement.</p>
+          <ul><li><code>49</code></li><li><code>-1</code></li><li><code>tail + 1</code></li><li><code>tail</code></li><li><code>return true</code></li></ul>
+          <p class="ms-note">Here an empty queue has <strong>both</strong> pointers at &minus;1, so the first item sets both to 0. Spot which convention each question uses.</p>
+        </details>
+      </div></li>
+
+      <li><span class="part">Q4</span><div>
+        <p>(a) One difference between a queue and a stack is that a queue is FIFO and a stack is LIFO. Describe <strong>one other</strong> difference. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">Marked in pairs: 1 mark for the stack and 1 mark for the queue. Any one pair:</p>
+          <ul>
+            <li>A stack needs only one pointer / a queue needs two pointers (start and end)</li>
+            <li>A stack can only be linear / a queue can be circular</li>
+            <li>A queue can be a priority queue / a stack cannot</li>
+            <li>A queue uses enqueue and dequeue / a stack uses push and pop</li>
+          </ul>
+          <p class="ms-note">Make a full comparison: say what the queue does <strong>and</strong> what the stack does.</p>
+        </details>
+        <p>A program stores visitors in a queue, <code>visitors</code>, a 0-indexed array of up to 500 elements. <code>lastIndex</code> stores the index of the last visitor added.</p>
+<pre class="model-code">function enqueue(newVisitor:byVal, visitors:byRef, lastIndex:byRef)
+    if lastIndex == 499 then
+        return false
+    else
+        lastIndex = lastIndex + 1
+        visitors[lastIndex] = newVisitor
+        return true
+    endif
+endfunction</pre>
+        <p>(b) Identify the data type of the value returned by <code>enqueue()</code>. <span class="marks">[1]</span></p>
+        <details><summary>Mark points</summary><ul><li>Boolean</li></ul></details>
+        <p>(c) Describe the decision made in <code>enqueue()</code> and how it affects what happens. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>It checks whether the queue is full / whether lastIndex is at the end of the array (499)</li>
+            <li>If it is full, false is returned / nothing is added, <strong>and</strong> if it is not full the visitor is added to the array / true is returned</li>
+          </ul>
+          <p class="ms-note">Say that it checks whether the queue is <strong>full</strong>: "checks if it can enqueue" is not enough.</p>
+        </details>
+        <p>(d) Write pseudocode to call <code>enqueue()</code> to add the visitor <code>"V2567"</code>, and output a suitable message to say whether it was added or the queue is full. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>Calls enqueue() with the correct parameters</li>
+            <li>Checks whether the returned value is true or false</li>
+            <li>Outputs a suitable message if false is returned and if true is returned</li>
+          </ul>
+          <pre class="model-code">returnValue = enqueue("V2567", visitors, lastIndex)
+if returnValue == false then
+    print("Queue full")
+else
+    print("Visitor added")
+endif</pre>
+        </details>
+      </div></li>
+
+      <li><span class="part">Q5</span><div>
+        <p>A print spool holds documents waiting to be printed. It uses a queue that is <strong>not circular</strong>, stored in a zero-indexed 1D array called <code>spool</code>. The current contents are shown below.</p>
+        <div class="q-table-row">
+          <table class="ll-table" aria-label="spool, highest index first"><colgroup><col class="c-i"><col class="c-d"></colgroup>
+            <tbody><tr><th scope="row">6</th><td></td></tr><tr><th scope="row">5</th><td></td></tr><tr><th scope="row">4</th><td></td></tr><tr><th scope="row">3</th><td>doc-304</td></tr><tr><th scope="row">2</th><td>doc-303</td></tr><tr><th scope="row">1</th><td>doc-302</td></tr><tr><th scope="row">0</th><td>doc-301</td></tr></tbody>
+          </table>
+          <p class="ptr-line">spoolHead = 0<br>spoolTail = 3</p>
+        </div>
+        <p>(a) State the purpose of <code>spoolHead</code> and <code>spoolTail</code>. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul><li>spoolHead: points to the first item in the queue / the next document to be printed</li><li>spoolTail: points to the last item in the queue / the last document added</li></ul>
+        </details>
+        <p>(b) Show the final contents of the queue and the pointer values after these instructions: <code>dequeue()</code>, <code>dequeue()</code>, <code>enqueue("doc-305")</code>, <code>dequeue()</code>, <code>enqueue("doc-306")</code>. <span class="marks">[5]</span></p>
+        <div class="fill" data-fill>
+          <div class="q-table-row">
+            <table class="ll-table" aria-label="spool after the instructions, highest index first"><colgroup><col class="c-i"><col class="c-d"></colgroup>
+              <tbody>
+                <tr><th scope="row">6</th><td><input data-a="~" aria-label="index 6"></td></tr>
+                <tr><th scope="row">5</th><td><input data-a="doc-306" aria-label="index 5"></td></tr>
+                <tr><th scope="row">4</th><td><input data-a="doc-305" aria-label="index 4"></td></tr>
+                <tr><th scope="row">3</th><td><input data-a="doc-304" aria-label="index 3"></td></tr>
+                <tr><th scope="row">2</th><td><input data-a="doc-303|~" aria-label="index 2"></td></tr>
+                <tr><th scope="row">1</th><td><input data-a="doc-302|~" aria-label="index 1"></td></tr>
+                <tr><th scope="row">0</th><td><input data-a="doc-301|~" aria-label="index 0"></td></tr>
+              </tbody>
+            </table>
+            <p class="vars-row fill-vars"><label>spoolHead <input class="ptr-in" data-a="3"></label><label>spoolTail <input class="ptr-in" data-a="5"></label></p>
+          </div>
+          <div class="ws-buttons"><button type="button" class="btn small fill-check">Check</button><button type="button" class="btn small fill-show">Show answers</button><span class="ws-result fill-result" aria-live="polite"></span></div>
+        </div>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>The first 3 documents removed</li>
+            <li>doc-305 and doc-306 added in positions 4 and 5</li>
+            <li>No other documents added</li>
+            <li>spoolHead is 3</li>
+            <li>spoolTail is 5</li>
+          </ul>
+          <p class="ms-note">Don't move doc-304 down to index 0: the items stay where they are and only the pointers change.</p>
+        </details>
+        <p>(c) The array and pointers have global scope, and <code>spoolTail</code> points to the last item. Write an algorithm for the function <code>dequeue()</code>, which returns <code>null</code> if the queue is empty, or the next document if it is not. <span class="marks">[5]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point.</p>
+          <ul>
+            <li>Function declaration</li>
+            <li>Checks whether the queue is empty</li>
+            <li>&hellip; returns null</li>
+            <li>(Otherwise) increments spoolHead</li>
+            <li>&hellip; returns spool[spoolHead - 1]</li>
+          </ul>
+          <pre class="model-code">function dequeue()
+    if spoolHead &gt; spoolTail then
+        return null
+    else
+        spoolHead = spoolHead + 1
+        return spool[spoolHead - 1]
+    endif
+endfunction</pre>
+        </details>
+        <p>(d) <code>spool</code> holds a maximum of 100 elements. Write an algorithm for <code>enqueue()</code>, which returns &minus;1 if there is no space at the end of the queue, and 1 if the document passed as a parameter was added. <span class="marks">[6]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point.</p>
+          <ul>
+            <li>Function declaration taking a parameter</li>
+            <li>Checks whether the queue is full</li>
+            <li>&hellip; returns &minus;1</li>
+            <li>(Otherwise) increments spoolTail</li>
+            <li>Adds newDoc to spool[spoolTail]</li>
+            <li>Returns 1</li>
+          </ul>
+          <pre class="model-code">function enqueue(newDoc)
+    if spoolTail == 99 then
+        return -1
+    else
+        spoolTail = spoolTail + 1
+        spool[spoolTail] = newDoc
+        return 1
+    endif
+endfunction</pre>
+        </details>
+        <p>(e) The queue is changed to a circular queue. Describe how <code>enqueue()</code> and <code>dequeue()</code> need to change. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>Check if either spoolHead or spoolTail is incremented above 99</li>
+            <li>&hellip; and if so set it to 0 instead</li>
+            <li>When checking if the array is full, check if (spoolTail == spoolHead &minus; 1) OR (spoolTail == 99 AND spoolHead == 0)</li>
+          </ul>
+          <p class="ms-note">See the <a href="../circular-queue/">circular queue page</a>.</p>
+        </details>
+        <p>(f) Some documents have a higher priority and must be printed sooner. Describe how the program could be changed to deal with priorities. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 3. For example:</p>
+          <ul>
+            <li>Use a different structure, e.g. a linked list</li>
+            <li>&hellip; documents can be added at different points in the linked list depending on priority</li>
+            <li>&hellip; by changing the pointers to the documents that need priority</li>
+          </ul>
+          <p class="ms-rule">or</p>
+          <ul>
+            <li>Have different queues for different priorities</li>
+            <li>&hellip; add each document to the queue for its priority</li>
+            <li>&hellip; print all the documents in the highest priority queue first</li>
+          </ul>
+        </details>
+      </div></li>
+
+      <li><span class="part">Q6</span><div>
+        <p>(a) Tick <strong>one</strong> box on each row to show whether a stack or a queue would be used for each task. <span class="marks">[3]</span></p>
+        <table class="trace which" id="sq">
+          <colgroup><col class="which-st"><col class="which-opt"><col class="which-opt"></colgroup>
+          <thead><tr><th scope="col">Task</th><th scope="col">Stack</th><th scope="col">Queue</th></tr></thead>
+          <tbody>
+            <tr data-answer="stack"><th scope="row">Reversing a word, e.g. "TOP" to "POT"</th><td><input type="radio" name="sq0" value="stack" aria-label="Stack"></td><td><input type="radio" name="sq0" value="queue" aria-label="Queue"></td></tr>
+            <tr data-answer="queue"><th scope="row">Holding customer emails so they are answered in the order they arrived</th><td><input type="radio" name="sq1" value="stack" aria-label="Stack"></td><td><input type="radio" name="sq1" value="queue" aria-label="Queue"></td></tr>
+            <tr data-answer="stack"><th scope="row">Storing a user's actions so the last one can be undone</th><td><input type="radio" name="sq2" value="stack" aria-label="Stack"></td><td><input type="radio" name="sq2" value="queue" aria-label="Queue"></td></tr>
+          </tbody>
+        </table>
+        <div class="ws-buttons"><button type="button" class="btn small" id="sq-check">Check</button><span class="ws-result" id="sq-result" aria-live="polite"></span></div>
+        <p>(b) A queue uses a 0-indexed array called <code>marks</code> with space for 100 elements. <code>tailPointer</code> points to the item that was <strong>last added</strong>. Complete <code>enqueue()</code>, which returns true if the item was added or false if the queue is full. <span class="marks">[5]</span></p>
+        <div class="gap-code" data-gaps>
+<pre>function enqueue(newMark)
+    if tailPointer == <input type="text" class="gap" data-ans="99" size="4" autocomplete="off" aria-label="Gap"> then
+        return <input type="text" class="gap" data-ans="false" size="6" autocomplete="off" aria-label="Gap">
+    else
+        tailPointer = tailPointer <input type="text" class="gap" data-ans="+1|+ 1" size="5" autocomplete="off" aria-label="Gap">
+        marks[<input type="text" class="gap" data-ans="tailPointer" size="11" autocomplete="off" aria-label="Gap">] = newMark
+        return <input type="text" class="gap" data-ans="true" size="6" autocomplete="off" aria-label="Gap">
+    endif
+endfunction</pre>
+          <div class="ws-buttons"><button type="button" class="btn small gap-check">Check gaps</button><span class="ws-result gap-result" aria-live="polite"></span></div>
+        </div>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark for each missing statement.</p>
+          <ul><li><code>99</code></li><li><code>false</code></li><li><code>+ 1</code></li><li><code>tailPointer</code></li><li><code>true</code></li></ul>
+          <p class="ms-note">Identifiers are case sensitive and must not have spaces: write <code>tailPointer</code> exactly as it is in the code.</p>
+        </details>
+      </div></li>
+    </ol>
+  </section>
+
+  <section class="subtopic" aria-labelledby="think-h">
+    <h2 id="think-h">Think about it</h2>
+    <ol>
+      <li>Enqueue, dequeue and peek each take the same number of steps however long the queue is. What is their time complexity?</li>
+      <li>In a linear queue, dequeued spaces are never reused. Fill the queue, dequeue everything, then try to enqueue. What happens? What is the space cost of a linear queue that is used for a long time?</li>
+      <li>Some programs avoid wasted space by shifting every item one place to the left after each dequeue. What is the time complexity of dequeue then? Why is a circular queue better?</li>
+      <li>Switch what <strong>tail</strong> points to. Which lines of enqueue swap places? Why does the empty test change from <code>head == tail</code> to <code>head &gt; tail</code>?</li>
+      <li>In the dynamic queue, why does dequeue have to set the tail to null when the last node leaves? What would go wrong on the next enqueue if it didn't?</li>
+      <li><strong>Python check:</strong> <code>queue.pop(0)</code> removes the first item of a Python list, but every other item then shifts left, so it is O(n). Python's <code>collections.deque</code> is designed to make both ends O(1). Why might an exam still ask you to use a fixed-size array with pointers?</li>
+    </ol>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/cs-logo-full.svg" alt="Computer Science Department" width="188" height="40">
+    <p>Resources to support the OCR A-level Computer Science specification (H446). Always check the
+    <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
+  </div>
+</footer>
+<script src="../hide-code.js"></script>
+<script src="../which-right.js"></script>
+<script src="queue.js"></script>
+<script src="dyn-queue.js"></script>
+</body>
+</html>

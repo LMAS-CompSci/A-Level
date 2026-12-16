@@ -1733,7 +1733,7 @@
     {
      "img": "cards/1.4.2/19.webp",
      "qt": "What is the process for enqueuing an item to a queue?",
-     "at": "- Check if the queue is full, If it is then output message reporting an error.\n- If not full, then increment tail pointer by 1\n- Add item to tail index\n\n[diagram or code: see the card]\nThe last two bullet points could happen in the opposite order depending on the queue implementation"
+     "at": "- Check if the queue is full. If it is, output a message reporting an error.\n- If not full, add the item at the tail index\n- Then increment the tail pointer by 1\n\n[diagram or code: see the card]\nHere tail points to the next free space. If tail points to the last item instead, increment the tail pointer first, then add the item."
     },
     {
      "img": "cards/1.4.2/20.webp",
@@ -2845,7 +2845,7 @@
     {
      "img": "cards/2.3.1c/16.webp",
      "qt": "Describe the purpose of pointers in this queue\n\n[diagram or code: see the card]",
-     "at": "headPointer - A pointer to store the index of the first element in the queue - where the data will be removed from (dequeued)\ntailPointer - A pointer to store the index of the last element in the queue - where the data will be added to (enqueued)"
+     "at": "headPointer - A pointer to store the index of the first element in the queue - where the data will be removed from (dequeued)\ntailPointer - A pointer to store the index of the next free space in the queue - where the data will be added to (enqueued)"
     },
     {
      "img": "cards/2.3.1c/17.webp",

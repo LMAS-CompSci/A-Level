@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linked lists | A-Level Computer Science resources</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../animation.css">
+<link rel="stylesheet" href="linked-list.css">
+</head>
+<body data-ll-view="both">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../index.html"><img src="../../assets/img/cs-logo.svg" alt="" width="46" height="46"><span class="site-name">Computer Science<span>A-Level resources · OCR H446</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../component-01/index.html">Component 01</a></li>
+      <li><a href="../../component-02/index.html">Component 02</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap c02">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-3-algorithms.html">2.3 Algorithms</a></li><li aria-current="page">Linked lists</li></ol></nav>
+
+  <h1><span class="spec-code">2.3.1</span> Linked lists</h1>
+  <p class="lead">A <strong>linked list</strong> is a <strong>dynamic data structure</strong> made up of <strong>nodes</strong>. Each node holds a piece of <strong>data</strong> and a <strong>pointer</strong> to the next node. A <strong>head pointer</strong> gives the first node, the last node holds the <strong>null pointer</strong> (&minus;1), and a <strong>free list pointer</strong> gives the first unused node. The nodes don't need to sit next to each other in memory (they are stored <strong>non-contiguously</strong>): follow the pointers, not the index order.</p>
+
+  <div class="anim-layout std-layout" id="anim-area">
+    <section class="panel vis-panel" aria-labelledby="vis-h">
+      <h2 id="vis-h" class="visually-hidden">Animation</h2>
+      <div class="controls" role="group" aria-label="Animation controls">
+        <button type="button" class="btn primary" id="play">Play</button>
+        <button type="button" class="btn" id="back" aria-label="Step back">◀ Step</button>
+        <button type="button" class="btn" id="forward" aria-label="Step forward">Step ▶</button>
+        <button type="button" class="btn" id="reset">Reset</button>
+        <label class="speed" for="speed">Speed
+          <input type="range" id="speed" min="1" max="5" step="1" value="3" aria-valuetext="Medium">
+        </label>
+        <button type="button" class="btn show-code" id="show-code" aria-controls="code-panel">Show code</button>
+      </div>
+
+      <form class="op-form" id="op-form">
+        <label for="op-value" class="visually-hidden">Item</label>
+        <input type="text" id="op-value" autocomplete="off" size="8" value="Lime">
+        <button type="submit" class="btn small" id="op-add">add in order</button>
+        <button type="button" class="btn small" id="op-head">add at head</button>
+        <button type="button" class="btn small" id="op-remove">remove</button>
+        <button type="button" class="btn small" id="op-search">search</button>
+        <button type="button" class="btn small" id="op-output">output</button>
+        <span class="op-error" id="op-error" aria-live="polite"></span>
+      </form>
+
+      <div class="key-row">
+        <ul class="legend strip" aria-label="Key">
+          <li><span class="swatch in"></span> In the list</li>
+          <li><span class="swatch free"></span> Free</li>
+          <li><span class="swatch loose"></span> Not linked in yet</li>
+          <li><span class="swatch cur"></span> current</li>
+        </ul>
+        <div class="order-switch view-switch" role="group" aria-label="Show">
+          <button type="button" class="btn small" data-view="diagram" aria-pressed="false">Diagram</button>
+          <button type="button" class="btn small" data-view="arrays" aria-pressed="false">Arrays</button>
+          <button type="button" class="btn small" data-view="both" aria-pressed="true">Both</button>
+        </div>
+      </div>
+      <div class="lanes" id="lanes" role="img" aria-label="The linked list"></div>
+      <p class="view-cap">How the same nodes are really stored, in two arrays (free nodes shaded):</p>
+      <div class="arr-wrap"><table class="arr" id="arr" aria-label="The arrays data and pointer"></table></div>
+
+      <p class="status" id="status" aria-live="polite"></p>
+      <dl class="stats">
+        <div><dt>headPointer</dt><dd id="stat-head">0</dd></div>
+        <div><dt>freeListPointer</dt><dd id="stat-free">0</dd></div>
+        <div><dt>current</dt><dd id="stat-cur">-</dd></div>
+        <div><dt>previous</dt><dd id="stat-prev">-</dd></div>
+        <div><dt>Step</dt><dd id="stat-step">0</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel code-panel" id="code-panel" aria-labelledby="code-h">
+      <div class="code-head">
+        <h2 id="code-h">OCR-style pseudocode</h2>
+        <button type="button" class="btn hide-code" id="hide-code" aria-controls="code-panel">Hide code</button>
+      </div>
+      <div class="order-switch" role="group" aria-label="How a node is written">
+        <span class="order-h">Write a node as:</span>
+        <button type="button" class="btn small" data-notation="arr" aria-pressed="true">data[x]</button>
+        <button type="button" class="btn small" data-notation="rec" aria-pressed="false">linkedList[x].data</button>
+        <details class="why-note"><summary>Why two ways?</summary>
+          <p>Both mean the same node. <code>data[x]</code> and <code>pointer[x]</code> use two arrays side by side, which is easier to trace. <code>linkedList[x].data</code> and <code>linkedList[x].pointer</code> use one array of records (one record per node). Exam questions often use the record style, so make sure you can read and write both.</p>
+        </details>
+      </div>
+      <p class="code-note" id="code-note"></p>
+      <ol class="code" id="code" aria-label="Pseudocode. The current line is highlighted."></ol>
+      <h3 class="main-h">Main program</h3>
+      <ol class="code main-code" id="main-code" aria-label="Main program"></ol>
+      <p class="out-h">Output:</p>
+      <ol class="out" id="out" aria-live="polite"></ol>
+    </section>
+  </div>
+
+  <section class="panel setup-panel no-print" aria-labelledby="setup-h">
+    <h2 id="setup-h">Try it yourself</h2>
+    <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward, <kbd>R</kbd> reset, <kbd>C</kbd> hide or show the code. Type an item and press <strong>add in order</strong>, <strong>add at head</strong>, <strong>remove</strong> or <strong>search</strong>, or press <strong>output</strong>. The list keeps its contents between operations.</p>
+    <div class="presets" role="group" aria-label="Start again">
+      <button type="button" class="btn small" data-preset="fruit">Start again: fruit list</button>
+      <button type="button" class="btn small" data-preset="empty">Start again: empty list</button>
+      <button type="button" class="btn small" data-preset="full">Start again: full list</button>
+    </div>
+    <div class="order-switch" role="group" aria-label="Diagram style">
+      <span class="order-h">Diagram style:</span>
+      <button type="button" class="btn small" data-boxes="simple" aria-pressed="true">Simple boxes</button>
+      <button type="button" class="btn small" data-boxes="split" aria-pressed="false">Data | pointer boxes</button>
+    </div>
+    <p class="ms-note">Try adding an item that goes first (Banana), one in the middle (Lime) and one at the end (Plum). Remove the first item, then add another: which node gets reused? Search for an item that isn't there and count the comparisons.</p>
+  </section>
+
+  <div class="mistake">
+    <h3>Common mistake: move the pointers, not the data</h3>
+    <p>When a node is added or removed, <strong>nothing moves in the array</strong>. Every row stays where it is; only pointers change (the pointer of the node before it, and <code>headPointer</code> or <code>freeListPointer</code>). Don't shuffle rows up to fill a gap, and don't re-sort the table into list order. A removed node's data is not wiped: its row is simply linked into the free list.</p>
+  </div>
+
+  <section class="panel ws-panel" aria-labelledby="follow-h">
+    <h2 id="follow-h">Exam practice: follow the pointers</h2>
+    <p>Exam questions show a linked list as a table. Read it in <strong>pointer order</strong>, starting from the head (or start) pointer, not from index 0. Watch out for two traps: a node in the free list may still hold an old value, and the null pointer isn't always &minus;1. Then draw each list the way the exam board does: one box per node, joined by arrows from the head. Type the data into each box, in pointer order.</p>
+    <div class="ll-cases">
+      <fieldset class="ll-case" data-follow="Crow, Owl, Robin, Wren" data-hint="Start at index 2 (headPointer) and follow each pointer. Index 3 is in the free list, so Kite is not in the list.">
+        <legend>Case A</legend>
+        <table class="ll-table"><colgroup><col class="c-i"><col class="c-d"><col class="c-p"></colgroup>
+          <thead><tr><th scope="col">Index</th><th scope="col">data</th><th scope="col">pointer</th></tr></thead>
+          <tbody><tr><th scope="row">0</th><td>Wren</td><td>-1</td></tr><tr><th scope="row">1</th><td>Owl</td><td>4</td></tr><tr><th scope="row">2</th><td>Crow</td><td>1</td></tr><tr><th scope="row">3</th><td>Kite</td><td>-1</td></tr><tr><th scope="row">4</th><td>Robin</td><td>0</td></tr></tbody>
+        </table>
+        <p class="ptr-line">headPointer = 2 &nbsp; freeListPointer = 3</p>
+        <div class="draw-row" aria-label="Draw the list: one item per box"></div>
+        <p class="fb" aria-live="polite"></p>
+      </fieldset>
+      <fieldset class="ll-case" data-follow="Apples, Bread, Milk, Rice, Tea" data-hint="This array starts at index 1, so a pointer of 0 is the null pointer here. Start at index 4.">
+        <legend>Case B</legend>
+        <table class="ll-table"><colgroup><col class="c-i"><col class="c-d"><col class="c-p"></colgroup>
+          <thead><tr><th scope="col">Index</th><th scope="col">item</th><th scope="col">next</th></tr></thead>
+          <tbody><tr><th scope="row">1</th><td>Tea</td><td>0</td></tr><tr><th scope="row">2</th><td>Milk</td><td>5</td></tr><tr><th scope="row">3</th><td>Bread</td><td>2</td></tr><tr><th scope="row">4</th><td>Apples</td><td>3</td></tr><tr><th scope="row">5</th><td>Rice</td><td>1</td></tr></tbody>
+        </table>
+        <p class="ptr-line">start = 4 &nbsp; (this array is numbered from 1)</p>
+        <div class="draw-row" aria-label="Draw the list: one item per box"></div>
+        <p class="fb" aria-live="polite"></p>
+      </fieldset>
+      <fieldset class="ll-case" data-follow="Sam, Tom, Ali, Jade" data-hint="Start at index 1. This list is in the order people joined, not alphabetical order: just follow the pointers.">
+        <legend>Case C</legend>
+        <table class="ll-table"><colgroup><col class="c-i"><col class="c-d"><col class="c-p"></colgroup>
+          <thead><tr><th scope="col">Index</th><th scope="col">name</th><th scope="col">pointer</th></tr></thead>
+          <tbody><tr><th scope="row">0</th><td>Jade</td><td>NULL</td></tr><tr><th scope="row">1</th><td>Sam</td><td>3</td></tr><tr><th scope="row">2</th><td>Ali</td><td>0</td></tr><tr><th scope="row">3</th><td>Tom</td><td>2</td></tr></tbody>
+        </table>
+        <p class="ptr-line">headPointer = 1</p>
+        <div class="draw-row" aria-label="Draw the list: one item per box"></div>
+        <p class="fb" aria-live="polite"></p>
+      </fieldset>
+    </div>
+    <div class="ws-buttons">
+      <button type="button" class="btn small" id="follow-check">Check</button>
+      <button type="button" class="btn small" id="follow-clear">Clear</button>
+      <span class="ws-result" id="follow-result" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="panel ws-panel" aria-labelledby="setp-h">
+    <h2 id="setp-h">Exam practice: set the pointers</h2>
+    <p>These towns are stored in a linked list in the order they were typed in. Fill in the <strong>start pointer</strong> and every <strong>pointer</strong> so that following the list outputs the towns in <strong>alphabetical order</strong>. Use &minus;1 for the null pointer.</p>
+    <table class="ll-table" id="setp"><colgroup><col class="c-i"><col class="c-d"><col class="c-p"></colgroup>
+      <thead><tr><th scope="col">Index</th><th scope="col">data</th><th scope="col">pointer</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">0</th><td>Leeds</td><td><input type="text" data-i="0" aria-label="pointer for Leeds" autocomplete="off"></td></tr>
+        <tr><th scope="row">1</th><td>Bristol</td><td><input type="text" data-i="1" aria-label="pointer for Bristol" autocomplete="off"></td></tr>
+        <tr><th scope="row">2</th><td>York</td><td><input type="text" data-i="2" aria-label="pointer for York" autocomplete="off"></td></tr>
+        <tr><th scope="row">3</th><td>Derby</td><td><input type="text" data-i="3" aria-label="pointer for Derby" autocomplete="off"></td></tr>
+        <tr><th scope="row">4</th><td>Hull</td><td><input type="text" data-i="4" aria-label="pointer for Hull" autocomplete="off"></td></tr>
+      </tbody>
+    </table>
+    <p class="vars-row"><label for="setp-head">Start pointer</label> <input type="text" class="ptr-in" id="setp-head" autocomplete="off"></p>
+    <div class="ws-buttons">
+      <button type="button" class="btn small" id="setp-check">Check</button>
+      <button type="button" class="btn small" id="setp-clear">Clear</button>
+      <button type="button" class="btn small" id="setp-show">Show answers</button>
+      <span class="ws-result" id="setp-result" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="panel ws-panel" aria-labelledby="d2t-h">
+    <h2 id="d2t-h">Exam practice: from diagram to table</h2>
+    <p>Exam questions also go the other way. This list is drawn as boxes. The nodes are stored in the array below. Fill in the <strong>head pointer</strong> and each <strong>pointer</strong> so the table stores the same list. Use &minus;1 for null.</p>
+    <div class="draw-row given" aria-label="Cod, then Eel, then Bass, then Pike, then null">
+      <div class="ll-node in"><span class="n-head" aria-hidden="true">head</span><span class="n-d">Cod</span><span class="n-p"><span class="dot"></span></span></div><span class="arrow" aria-hidden="true"></span>
+      <div class="ll-node in"><span class="n-d">Eel</span><span class="n-p"><span class="dot"></span></span></div><span class="arrow" aria-hidden="true"></span>
+      <div class="ll-node in"><span class="n-d">Bass</span><span class="n-p"><span class="dot"></span></span></div><span class="arrow" aria-hidden="true"></span>
+      <div class="ll-node in"><span class="n-d">Pike</span><span class="n-p">null</span></div>
+    </div>
+    <table class="ll-table" id="d2t"><colgroup><col class="c-i"><col class="c-d"><col class="c-p"></colgroup>
+      <thead><tr><th scope="col">Index</th><th scope="col">data</th><th scope="col">pointer</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">0</th><td>Pike</td><td><input type="text" data-a="-1" aria-label="pointer for Pike" autocomplete="off"></td></tr>
+        <tr><th scope="row">1</th><td>Bass</td><td><input type="text" data-a="0" aria-label="pointer for Bass" autocomplete="off"></td></tr>
+        <tr><th scope="row">2</th><td>Cod</td><td><input type="text" data-a="3" aria-label="pointer for Cod" autocomplete="off"></td></tr>
+        <tr><th scope="row">3</th><td>Eel</td><td><input type="text" data-a="1" aria-label="pointer for Eel" autocomplete="off"></td></tr>
+      </tbody>
+    </table>
+    <p class="vars-row"><label for="d2t-head">headPointer</label> <input type="text" class="ptr-in" id="d2t-head" data-a="2" autocomplete="off"></p>
+    <div class="ws-buttons">
+      <button type="button" class="btn small" id="d2t-check">Check</button>
+      <button type="button" class="btn small" id="d2t-clear">Clear</button>
+      <span class="ws-result" id="d2t-result" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="panel ws-panel" aria-labelledby="tr-h">
+    <h2 id="tr-h">Exam practice: trace an add and a remove</h2>
+    <p>A linked list of animals is kept in alphabetical order using the code in the animation. Fill in both arrays and both pointers <strong>after each</strong> operation. Remember: adding takes the first node from the free list, and a removed node goes back on the <strong>front</strong> of the free list. A removed value can be left in the data array or rubbed out: both are accepted.</p>
+    <div class="trace-snaps" id="tr-snaps"></div>
+    <div class="ws-buttons">
+      <button type="button" class="btn small" id="tr-check">Check</button>
+      <button type="button" class="btn small" id="tr-clear">Clear</button>
+      <button type="button" class="btn small" id="tr-show">Show answers</button>
+      <button type="button" class="btn small" id="tr-load">Load this list into the animation</button>
+      <span class="ws-result" id="tr-result" aria-live="polite"></span>
+    </div>
+    <p class="ms-note">The animation has 8 nodes, so after loading, the free list is longer. Try <strong>add</strong> Bee then <strong>remove</strong> Cat and compare.</p>
+  </section>
+
+  <section class="panel ws-panel" aria-labelledby="ch-h">
+    <h2 id="ch-h">Exam practice: stack, queue or linked list?</h2>
+    <p>For each situation, choose the data structure that fits best. A <strong>stack</strong> gives back the most recent item, a <strong>queue</strong> gives back the item that has waited longest, and a <strong>linked list</strong> keeps items in an order you choose, with items added or removed anywhere.</p>
+    <table class="trace which ll-which" id="ch">
+      <colgroup><col class="which-st"><col class="which-opt"><col class="which-opt"><col class="which-opt"></colgroup>
+      <thead><tr><th scope="col">Situation</th><th scope="col">Stack</th><th scope="col">Queue</th><th scope="col">Linked list</th></tr></thead>
+      <tbody>
+        <tr data-answer="list"><th scope="row">A class list kept in alphabetical order, as students join and leave during the year</th><td><input type="radio" name="ch0" value="stack" aria-label="Stack"></td><td><input type="radio" name="ch0" value="queue" aria-label="Queue"></td><td><input type="radio" name="ch0" value="list" aria-label="Linked list"></td></tr>
+        <tr data-answer="queue"><th scope="row">Jobs waiting to be printed on a shared printer</th><td><input type="radio" name="ch1" value="stack" aria-label="Stack"></td><td><input type="radio" name="ch1" value="queue" aria-label="Queue"></td><td><input type="radio" name="ch1" value="list" aria-label="Linked list"></td></tr>
+        <tr data-answer="stack"><th scope="row">The undo button in a text editor</th><td><input type="radio" name="ch2" value="stack" aria-label="Stack"></td><td><input type="radio" name="ch2" value="queue" aria-label="Queue"></td><td><input type="radio" name="ch2" value="list" aria-label="Linked list"></td></tr>
+        <tr data-answer="list"><th scope="row">A music playlist where songs can be inserted anywhere without moving the others</th><td><input type="radio" name="ch3" value="stack" aria-label="Stack"></td><td><input type="radio" name="ch3" value="queue" aria-label="Queue"></td><td><input type="radio" name="ch3" value="list" aria-label="Linked list"></td></tr>
+        <tr data-answer="queue"><th scope="row">Key presses waiting to be processed by a program</th><td><input type="radio" name="ch4" value="stack" aria-label="Stack"></td><td><input type="radio" name="ch4" value="queue" aria-label="Queue"></td><td><input type="radio" name="ch4" value="list" aria-label="Linked list"></td></tr>
+        <tr data-answer="stack"><th scope="row">Return addresses when one subroutine calls another</th><td><input type="radio" name="ch5" value="stack" aria-label="Stack"></td><td><input type="radio" name="ch5" value="queue" aria-label="Queue"></td><td><input type="radio" name="ch5" value="list" aria-label="Linked list"></td></tr>
+        <tr data-answer="list"><th scope="row">A high score table kept in score order, with new scores slotted in often</th><td><input type="radio" name="ch6" value="stack" aria-label="Stack"></td><td><input type="radio" name="ch6" value="queue" aria-label="Queue"></td><td><input type="radio" name="ch6" value="list" aria-label="Linked list"></td></tr>
+      </tbody>
+    </table>
+    <div class="ws-buttons">
+      <button type="button" class="btn small" id="ch-check">Check</button>
+      <button type="button" class="btn small" id="ch-clear">Clear</button>
+      <span class="ws-result" id="ch-result" aria-live="polite"></span>
+    </div>
+    <p class="ms-note">In an exam, justify your choice. For example: the class list changes often, and a linked list can add or remove a student by changing pointers, without moving the other names.</p>
+  </section>
+
+  <section class="panel exam-q" aria-labelledby="exam-h">
+    <h2 id="exam-h">Exam-style questions</h2>
+    <p>These questions are written in the style of OCR's exam papers. Answer each one first, then open the mark points. Tables with boxes can be checked.</p>
+    <ol class="parts">
+      <li><span class="part">Q1</span><div>
+        <p>(a) Describe the features of a linked list data structure. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 3.</p>
+          <ul>
+            <li>A start/head pointer points to the first node in the list</li>
+            <li>Each node contains a data item and a pointer to the next node</li>
+            <li>Data can only be accessed by following the pointers</li>
+            <li>The last node has a null pointer to show the end of the list</li>
+            <li>It is a dynamic structure</li>
+            <li>Data can be added at the start, at the end or inserted at any position</li>
+            <li>Data is accessed in the order it is in the list, not the order in memory</li>
+            <li>Data items cannot be directly accessed / indexed</li>
+          </ul>
+        </details>
+        <p>(b) Describe how the <strong>second</strong> item in a linked list is accessed using pointer values. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>Go to the first position given by the start (head) pointer</li>
+            <li>From the first position, read the next pointer value</li>
+            <li>Follow this pointer value and access the data item</li>
+          </ul>
+        </details>
+      </div></li>
+
+      <li><span class="part">Q2</span><div>
+        <p>A linked list stores integers. New nodes are always added at the <strong>head</strong> of the list. The list currently holds:</p>
+        <div class="draw-row given q-draw" aria-label="head, then 7, 12, 30, 9">
+          <div class="ll-node in"><span class="n-head" aria-hidden="true">head</span><span class="n-d">7</span><span class="n-p"><span class="dot"></span></span></div><span class="arrow" aria-hidden="true"></span>
+          <div class="ll-node in"><span class="n-d">12</span><span class="n-p"><span class="dot"></span></span></div><span class="arrow" aria-hidden="true"></span>
+          <div class="ll-node in"><span class="n-d">30</span><span class="n-p"><span class="dot"></span></span></div><span class="arrow" aria-hidden="true"></span>
+          <div class="ll-node in"><span class="n-d">9</span><span class="n-p">null</span></div>
+        </div>
+        <p>Describe the steps taken to add the integer 4 to the list. The other items stay in their current order. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>A new node is created / taken from the free list</li>
+            <li>The new node's data is set to 4</li>
+            <li>The new node's pointer is set to point to the node that head currently points to (7)</li>
+            <li>Head is updated to point to the new node</li>
+          </ul>
+          <p class="ms-rule">1 mark per point, to a maximum of 3.</p>
+          <p class="ms-note">Try it: press <strong>add at head</strong> in the animation.</p>
+        </details>
+      </div></li>
+
+      <li><span class="part">Q3</span><div>
+        <p>A program stores sports in a linked list. The contents are shown in the table, with the pointers.</p>
+        <div class="q-table-row">
+          <table class="ll-table"><colgroup><col class="c-i"><col class="c-d"><col class="c-p"></colgroup>
+            <thead><tr><th scope="col">location</th><th scope="col">data</th><th scope="col">pointer</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">0</th><td>"golf"</td><td>3</td></tr>
+              <tr><th scope="row">1</th><td>"tennis"</td><td>NULL</td></tr>
+              <tr><th scope="row">2</th><td>"archery"</td><td>6</td></tr>
+              <tr><th scope="row">3</th><td>"hockey"</td><td>8</td></tr>
+              <tr><th scope="row">4</th><td></td><td>7</td></tr>
+              <tr><th scope="row">5</th><td></td><td>4</td></tr>
+              <tr><th scope="row">6</th><td>"cricket"</td><td>0</td></tr>
+              <tr><th scope="row">7</th><td></td><td>9</td></tr>
+              <tr><th scope="row">8</th><td>"rugby"</td><td>1</td></tr>
+              <tr><th scope="row">9</th><td></td><td>NULL</td></tr>
+            </tbody>
+          </table>
+          <p class="ptr-line">headPointer = 2<br>freeListPointer = 5</p>
+        </div>
+        <p>(a) State the purpose of <code>headPointer</code> and <code>freeListPointer</code> in this linked list. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>headPointer: shows the first element in the list</li>
+            <li>freeListPointer: shows the next index to store data in (the first node in the free list)</li>
+          </ul>
+        </details>
+        <p>(b) State the meaning of the pointers with the value NULL. <span class="marks">[1]</span></p>
+        <details><summary>Mark points</summary>
+          <ul><li>It doesn't point to another node: it shows the end of the list</li></ul>
+        </details>
+        <p>(c) A procedure outputs the data from the first item in the list to the last. Give the output. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul><li>First output archery&hellip;</li><li>&hellip;and the rest of the list correct: cricket, golf, hockey, rugby, tennis</li></ul>
+        </details>
+        <p>(d) The sport "netball" is added so that the list stays in alphabetical order. Describe how it is added. <span class="marks">[4]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 4. Refer to the pointers and use this list's locations in your answer.</p>
+          <ul>
+            <li>Check there is space: freeListPointer is not NULL</li>
+            <li>Store "netball" in the node that freeListPointer points to (location 5)</li>
+            <li>Update freeListPointer to that node's pointer (4)</li>
+            <li>Follow the pointers from the head to find where it goes (after hockey, before rugby)</li>
+            <li>Set the new node's pointer to rugby's location (8)</li>
+            <li>Set hockey's pointer (location 3) to the new node (5)</li>
+          </ul>
+        </details>
+        <p>(e) The data in the node at location <code>x</code> is <code>linkedList[x].data</code>, and its pointer is <code>linkedList[x].pointer</code>. For example, <code>linkedList[0].data</code> returns "golf" and <code>linkedList[0].pointer</code> returns 3. Complete the function, which returns the location of <code>target</code>, or &minus;1 if it is not found. The null pointer is &minus;1 in the program. <span class="marks">[5]</span></p>
+        <div class="gap-code" data-gaps>
+<pre>function searchList(target, start, linkedList)
+    current = <input type="text" class="gap" data-ans="start" size="7" autocomplete="off" aria-label="Gap">
+    while current != <input type="text" class="gap" data-ans="-1|null" size="5" autocomplete="off" aria-label="Gap">
+        if linkedList[current].<input type="text" class="gap" data-ans="data" size="6" autocomplete="off" aria-label="Gap"> == target then
+            return current
+        else
+            current = linkedList[<input type="text" class="gap" data-ans="current" size="8" autocomplete="off" aria-label="Gap">].pointer
+        endif
+    endwhile
+    return <input type="text" class="gap" data-ans="-1" size="4" autocomplete="off" aria-label="Gap">
+endfunction</pre>
+          <div class="ws-buttons"><button type="button" class="btn small gap-check">Check gaps</button><span class="ws-result gap-result" aria-live="polite"></span></div>
+        </div>
+        <details><summary>Mark points</summary>
+          <ul><li><code>start</code></li><li><code>-1</code> (null)</li><li><code>data</code></li><li><code>current</code></li><li><code>-1</code></li></ul>
+          <p class="ms-note">Switch the code in the animation to <strong>linkedList[x].data</strong> to see this way of writing a node.</p>
+        </details>
+      </div></li>
+
+      <li><span class="part">Q4</span><div>
+        <p>Amira's program stores sensor readings in a linked list in the order they arrive. It has space for 8 readings. A null pointer is stored as &minus;1.</p>
+        <div class="q-table-row">
+          <table class="ll-table"><colgroup><col class="c-i"><col class="c-d"><col class="c-p"></colgroup>
+            <thead><tr><th scope="col">index</th><th scope="col">data</th><th scope="col">pointer</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">0</th><td>4.2</td><td>4</td></tr><tr><th scope="row">1</th><td>7.5</td><td>3</td></tr>
+              <tr><th scope="row">2</th><td>0.9</td><td>-1</td></tr><tr><th scope="row">3</th><td>3.1</td><td>0</td></tr>
+              <tr><th scope="row">4</th><td>8.8</td><td>2</td></tr><tr><th scope="row">5</th><td></td><td>6</td></tr>
+              <tr><th scope="row">6</th><td></td><td>7</td></tr><tr><th scope="row">7</th><td></td><td>-1</td></tr>
+            </tbody>
+          </table>
+          <p class="ptr-line">headPointer = 1<br>freeListPointer = 5</p>
+        </div>
+        <p>(a) Describe the purpose of <code>freeListPointer</code>. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>It points to where the next (first) free node is</li>
+            <li>so that data can be added to the linked list</li>
+          </ul>
+        </details>
+        <p>(b) State the purpose of <code>headPointer</code>. <span class="marks">[1]</span></p>
+        <details><summary>Mark points</summary><ul><li>It points to the first element in the linked list</li></ul></details>
+        <p>(c) The node holding 4.2 is deleted. Show the contents of the list and the pointer values afterwards. The deleted node goes on the front of the free list. <span class="marks">[4]</span></p>
+        <div class="fill" data-fill>
+          <div class="q-table-row">
+            <table class="ll-table"><colgroup><col class="c-i"><col class="c-d"><col class="c-p"></colgroup>
+              <thead><tr><th scope="col">index</th><th scope="col">data</th><th scope="col">pointer</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">0</th><td><input data-a="4.2|~" aria-label="data 0"></td><td><input data-a="5" aria-label="pointer 0"></td></tr>
+                <tr><th scope="row">1</th><td><input data-a="7.5" aria-label="data 1"></td><td><input data-a="3" aria-label="pointer 1"></td></tr>
+                <tr><th scope="row">2</th><td><input data-a="0.9" aria-label="data 2"></td><td><input data-a="null" aria-label="pointer 2"></td></tr>
+                <tr><th scope="row">3</th><td><input data-a="3.1" aria-label="data 3"></td><td><input data-a="4" aria-label="pointer 3"></td></tr>
+                <tr><th scope="row">4</th><td><input data-a="8.8" aria-label="data 4"></td><td><input data-a="2" aria-label="pointer 4"></td></tr>
+                <tr><th scope="row">5</th><td><input data-a="~" aria-label="data 5"></td><td><input data-a="6" aria-label="pointer 5"></td></tr>
+                <tr><th scope="row">6</th><td><input data-a="~" aria-label="data 6"></td><td><input data-a="7" aria-label="pointer 6"></td></tr>
+                <tr><th scope="row">7</th><td><input data-a="~" aria-label="data 7"></td><td><input data-a="null" aria-label="pointer 7"></td></tr>
+              </tbody>
+            </table>
+            <p class="vars-row fill-vars"><label>headPointer <input class="ptr-in" data-a="1"></label><label>freeListPointer <input class="ptr-in" data-a="0"></label></p>
+          </div>
+          <div class="ws-buttons"><button type="button" class="btn small fill-check">Check</button><button type="button" class="btn small fill-show">Show answers</button><span class="ws-result fill-result" aria-live="polite"></span></div>
+        </div>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>No change to the nodes and pointers that this removal doesn't affect</li>
+            <li>Index 3 (3.1) points to 4 instead of 0</li>
+            <li>freeListPointer points to 0 instead of 5</li>
+            <li>Index 0 points to 5</li>
+          </ul>
+          <p class="ms-note">4.2 can be left in the data column or rubbed out: it is no longer in the list either way.</p>
+        </details>
+      </div></li>
+
+      <li><span class="part">Q5</span><div>
+        <p>A program stores bird names in a binary search tree so they can be found and accessed in alphabetical order. Part of the tree is shown.</p>
+        <svg class="q-tree" viewBox="0 0 520 230" role="img" aria-label="Binary tree: Lark at the root. Lark's left child is Crow and right child is Swan. Crow's children are Avocet and Heron. Swan's left child is Owl. Owl's right child is Robin.">
+          <g class="edges"><line x1="260" y1="30" x2="130" y2="90"/><line x1="260" y1="30" x2="400" y2="90"/><line x1="130" y1="90" x2="60" y2="150"/><line x1="130" y1="90" x2="200" y2="150"/><line x1="400" y1="90" x2="340" y2="150"/><line x1="340" y1="150" x2="410" y2="205"/></g>
+          <g class="nodes">
+            <rect x="215" y="14" width="90" height="32"/><text x="260" y="35">Lark</text>
+            <rect x="85" y="74" width="90" height="32"/><text x="130" y="95">Crow</text>
+            <rect x="355" y="74" width="90" height="32"/><text x="400" y="95">Swan</text>
+            <rect x="15" y="134" width="90" height="32"/><text x="60" y="155">Avocet</text>
+            <rect x="155" y="134" width="90" height="32"/><text x="200" y="155">Heron</text>
+            <rect x="295" y="134" width="90" height="32"/><text x="340" y="155">Owl</text>
+            <rect x="365" y="189" width="90" height="32"/><text x="410" y="210">Robin</text>
+          </g>
+        </svg>
+        <p>(a) The birds are read into a linked list in alphabetical order. Complete the <code>NextPointer</code> column. Use &minus;1 for null. <span class="marks">[2]</span></p>
+        <div class="fill" data-fill>
+          <table class="ll-table"><colgroup><col class="c-i"><col class="c-d"><col class="c-p"></colgroup>
+            <thead><tr><th scope="col">Data item</th><th scope="col">Data</th><th scope="col">NextPointer</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">0</th><td>Avocet</td><td><input data-a="1" aria-label="NextPointer 0"></td></tr>
+              <tr><th scope="row">1</th><td>Crow</td><td><input data-a="2" aria-label="NextPointer 1"></td></tr>
+              <tr><th scope="row">2</th><td>Heron</td><td><input data-a="3" aria-label="NextPointer 2"></td></tr>
+              <tr><th scope="row">3</th><td>Lark</td><td><input data-a="4" aria-label="NextPointer 3"></td></tr>
+              <tr><th scope="row">4</th><td>Owl</td><td><input data-a="5" aria-label="NextPointer 4"></td></tr>
+              <tr><th scope="row">5</th><td>Robin</td><td><input data-a="6" aria-label="NextPointer 5"></td></tr>
+              <tr><th scope="row">6</th><td>Swan</td><td><input data-a="null" aria-label="NextPointer 6"></td></tr>
+              <tr><th scope="row">7</th><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <div class="ws-buttons"><button type="button" class="btn small fill-check">Check</button><button type="button" class="btn small fill-show">Show answers</button><span class="ws-result fill-result" aria-live="polite"></span></div>
+        </div>
+        <p>(b) Magpie is added to the linked list, which must stay in alphabetical order. Complete the table after Magpie is added. <span class="marks">[3]</span></p>
+        <div class="fill" data-fill>
+          <table class="ll-table"><colgroup><col class="c-i"><col class="c-d"><col class="c-p"></colgroup>
+            <thead><tr><th scope="col">Data item</th><th scope="col">Data</th><th scope="col">NextPointer</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">0</th><td>Avocet</td><td><input data-a="1" aria-label="NextPointer 0"></td></tr>
+              <tr><th scope="row">1</th><td>Crow</td><td><input data-a="2" aria-label="NextPointer 1"></td></tr>
+              <tr><th scope="row">2</th><td>Heron</td><td><input data-a="3" aria-label="NextPointer 2"></td></tr>
+              <tr><th scope="row">3</th><td>Lark</td><td><input data-a="7" aria-label="NextPointer 3"></td></tr>
+              <tr><th scope="row">4</th><td>Owl</td><td><input data-a="5" aria-label="NextPointer 4"></td></tr>
+              <tr><th scope="row">5</th><td>Robin</td><td><input data-a="6" aria-label="NextPointer 5"></td></tr>
+              <tr><th scope="row">6</th><td>Swan</td><td><input data-a="null" aria-label="NextPointer 6"></td></tr>
+              <tr><th scope="row">7</th><td><input data-a="magpie" aria-label="Data 7"></td><td><input data-a="4" aria-label="NextPointer 7"></td></tr>
+            </tbody>
+          </table>
+          <div class="ws-buttons"><button type="button" class="btn small fill-check">Check</button><button type="button" class="btn small fill-show">Show answers</button><span class="ws-result fill-result" aria-live="polite"></span></div>
+        </div>
+        <details><summary>Mark points (a) and (b)</summary>
+          <ul>
+            <li>(a) Correct NextPointer values: 1, 2, 3, 4, 5, 6</li>
+            <li>(a) A suitable end (null) pointer for Swan</li>
+            <li>(b) Magpie added in item 7&hellip;</li>
+            <li>(b) &hellip;Lark points to 7&hellip;</li>
+            <li>(b) &hellip;Magpie points to 4</li>
+          </ul>
+          <p class="ms-note">Use &minus;1 or null for the end pointer: a blank or 0 is wrong (0 is a real item). In (b), put Magpie in the empty item 7 and then update the pointers: don't re-sort the table.</p>
+        </details>
+        <p>(c) Heron needs removing from the linked list. Explain how a data item is removed from a linked list. Use the removal of Heron in your answer. <span class="marks">[4]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 4. Each step needs to be applied to Heron.</p>
+          <ul>
+            <li>Traverse the list to the item just before the item to be removed&hellip;</li>
+            <li>&hellip;which is item 1, Crow</li>
+            <li>Find the NextPointer of the item to be removed&hellip;</li>
+            <li>&hellip;which is the NextPointer of item 2, Heron: 3</li>
+            <li>Set the NextPointer of the item before to the NextPointer of the item being removed&hellip;</li>
+            <li>&hellip;so Crow's NextPointer changes from 2 to 3 (Lark)</li>
+          </ul>
+        </details>
+        <p>(d) Compare the efficiency of a binary search tree with a linked list when searching for data. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>A binary search tree is more efficient than a linked list</li>
+            <li>It does not need to check every value: each comparison removes half of the values (tree O(log n), linked list O(n))</li>
+          </ul>
+          <p class="ms-note">See it on the <a href="../binary-search-tree/">binary search tree page</a>.</p>
+        </details>
+        <p>(e) The linked list is stored in a 2D array called <code>birdList</code>. <code>birdList[x,0]</code> holds the data of item <code>x</code> and <code>birdList[x,1]</code> holds its NextPointer. The variable <code>firstElement</code> holds the position of the first item. Write an algorithm to output every bird in the list, in order. <span class="marks">[5]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point. Use the identifiers <code>birdList</code> and <code>firstElement</code> exactly as given. You must follow the pointers: a FOR loop won't work, because the number of items isn't known and the data isn't in index order.</p>
+          <ul>
+            <li>Start at <code>firstElement</code></li>
+            <li>Loop until the null pointer / end of the list is found</li>
+            <li>Output the data element</li>
+            <li>Access the pointer to the next element</li>
+            <li>Suitable comment(s)</li>
+          </ul>
+          <pre class="model-code">current = firstElement
+while current != null          // stop at the end of the list
+    print(birdList[current, 0])  // output this bird
+    current = birdList[current, 1]  // follow the pointer
+endwhile</pre>
+        </details>
+      </div></li>
+
+      <li><span class="part">Q6</span><div>
+        <p>A school stores its list of clubs in alphabetical order. Clubs are added and removed often. Discuss the advantages and disadvantages of using a linked list rather than an array for this. <span class="marks">[4]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">Up to 4 marks. Give at least one advantage and one disadvantage, applied to the clubs list.</p>
+          <ul>
+            <li>Advantage: a club can be added or removed by changing pointers; no other items need to move</li>
+            <li>Advantage: it is dynamic, so it can grow and shrink while the program runs / memory is used efficiently</li>
+            <li>Advantage: the nodes do not need to be stored contiguously</li>
+            <li>Disadvantage: every node needs extra memory for its pointer</li>
+            <li>Disadvantage: there is no direct access to an item, and a binary search cannot be used; searching must follow the pointers from the start</li>
+            <li>Disadvantage: it is more complex to code</li>
+          </ul>
+        </details>
+      </div></li>
+
+      <li><span class="part">Q7</span><div>
+        <p>Using the arrays <code>data</code> and <code>pointer</code> and the variable <code>headPointer</code> from the animation, write a function <code>countItems()</code> that returns the number of items in the linked list. <span class="marks">[5]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point.</p>
+          <ul>
+            <li>Sets a counter to 0</li>
+            <li>Starts at headPointer</li>
+            <li>Loops until the null pointer (&minus;1) is reached</li>
+            <li>Adds 1 to the counter for each node, and moves on by following the pointer</li>
+            <li>Returns the counter</li>
+          </ul>
+          <pre class="model-code">function countItems()
+    count = 0
+    current = headPointer
+    while current != -1
+        count = count + 1
+        current = pointer[current]
+    endwhile
+    return count
+endfunction</pre>
+        </details>
+      </div></li>
+    </ol>
+  </section>
+
+  <section class="subtopic" aria-labelledby="think-h">
+    <h2 id="think-h">Think about it</h2>
+    <ol>
+      <li>Search for an item at the end of the list, then one that isn't there. What is the best case and worst case time complexity of searching a linked list? The list is in order: how could the search stop early for a missing item, and does that change the Big-O?</li>
+      <li>Adding an item needs a search to find its place (O(n)), but linking it in only changes two pointers (O(1)). Compare inserting into an ordered <strong>array</strong>, where every later item has to shift along one place. Which one moves more data?</li>
+      <li>Every node stores a pointer as well as its data. What is the space complexity, and what is the extra cost compared with an array?</li>
+      <li>This linked list lives inside arrays with 8 spaces, so the free list can run out. Is it truly dynamic? How does a programming language with objects and references avoid a fixed size?</li>
+      <li>When an item is removed, its value stays in the data array (crossed out). Why doesn't that matter? What would happen if the code forgot to put the node back on the free list?</li>
+      <li>This code puts a removed node on the <strong>front</strong> of the free list. It could go on the <strong>end</strong> instead: both leave a working free list. How many pointers must be followed to reach the end of the free list? Which way is O(1)?</li>
+      <li><strong>Python check:</strong> the add loop is <code>while current != -1 AND data[current] &lt; item</code>. Python's <code>and</code> stops as soon as the first part is false, so <code>data[-1]</code> is never read. If you swap the two parts, <code>data[-1]</code> gives the <strong>last</strong> item in the list with no error. Also, don't call the pointer array <code>next</code>: it is a keyword in OCR pseudocode and a built-in function in Python. And Python's own <code>list</code> is not a linked list: it is a dynamic array.</li>
+      <li>Strings are compared by character code, so <code>"apple" &lt; "Banana"</code> is false. The animation capitalises each item to avoid this. Why would a real program need to decide how to handle capitals?</li>
+    </ol>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/cs-logo-full.svg" alt="Computer Science Department" width="188" height="40">
+    <p>Resources to support the OCR A-level Computer Science specification (H446). Always check the
+    <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
+  </div>
+</footer>
+<script src="../hide-code.js"></script>
+<script src="linked-list.js"></script>
+</body>
+</html>

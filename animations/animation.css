@@ -211,3 +211,43 @@ body.code-hidden .std-layout .stage { height: 280px; }
 .btn.show-code { display: none; }
 body.code-hidden .btn.show-code { display: inline-block; margin-left: auto; }
 @media print { .btn.show-code { display: none !important; } }
+
+/* Standing rule (Andy, 16 Dec 2026): question and activity tables have evenly
+   distributed rows of the same height, with content vertically centred. */
+.trace tbody tr { height: 3rem; }
+.trace th, .trace td { vertical-align: middle; }
+
+/* Stats as tiles (Andy, 16 Dec 2026): each value in its own box with a
+   background, label above, equal widths, so they line up and stand out. */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 0.4rem; }
+.stats div { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-top: 3px solid var(--orange-text); border-radius: 6px; padding: 0.3rem 0.55rem 0.35rem; align-items: center; text-align: center; justify-content: space-between; }
+.stats dt { white-space: nowrap; }
+.stats dd { line-height: 1.2; }
+.std-layout .stats { gap: 0.35rem; }
+.std-layout .stats div { padding: 0.2rem 0.4rem 0.25rem; }
+/* Keep labels in their own case so variable names match the code (partitionIndex, queue.length). */
+.stats dt { text-transform: none; letter-spacing: 0; font-size: 0.75rem; }
+.std-layout .stats dt { font-size: 0.72rem; }
+
+/* Common mistake callout + "Which is right?" picture choice (stack, queue, linked list) */
+.mistake { border-left: 4px solid #f2a65a; background: rgba(242, 166, 90, 0.08); padding: 0.75rem 1rem; margin: 0 0 1.25rem; }
+.mistake h3, .panel .mistake h3 { margin: 0 0 0.35rem; font-size: 1rem; color: #f2a65a; }
+.mistake p { margin: 0.35rem 0; max-width: none; }
+.which-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1rem; margin: 0.75rem 0; }
+.which-opt { text-align: left; font: inherit; color: inherit; background: var(--slate, #1f3236); border: 2px solid var(--border, #3c5257); border-radius: 6px; padding: 0.75rem; cursor: pointer; }
+.which-opt:hover, .which-opt:focus-visible { border-color: #35c2b0; }
+.which-opt.right { border-color: #7bc8a4; background: rgba(123, 200, 164, 0.12); }
+.which-opt.wrong { border-color: #f28b82; background: rgba(242, 139, 130, 0.12); }
+.which-opt > strong { display: block; margin-bottom: 0.5rem; }
+.mini-arr { border-collapse: collapse; font-family: var(--mono); font-size: 0.85rem; table-layout: fixed; }
+.mini-arr th, .mini-arr td { width: 3.6rem; height: 2.2rem; text-align: center; vertical-align: middle; }
+.mini-arr thead th { height: 1.4rem; color: #ffd166; font-weight: 400; font-size: 0.75rem; }
+.mini-arr tbody td { border: 1px solid var(--border, #3c5257); background: var(--surface, #273a3e); }
+.mini-arr tbody td.old { color: var(--muted); opacity: 0.6; font-style: italic; }
+.mini-arr tfoot td { height: 1.6rem; font-size: 0.72rem; color: #35c2b0; }
+.mini-arr tfoot td.t { color: #ffd166; }
+.which-before { margin: 0.5rem 0; }
+.which-fb { min-height: 1.5rem; margin: 0.25rem 0 0; max-width: none; }
+.which-fb.right strong { color: #7bc8a4; }
+.which-fb.wrong strong { color: #f28b82; }
+@media print { .which-opt { background: #fff; } .mistake { background: #fff; } }
