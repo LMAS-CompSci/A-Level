@@ -800,6 +800,6 @@
     else if (e.key === "r" || e.key === "R") { reset(); }
   });
 
-  load([2, 12, 1, 9, 3, 5, 15, 7]);
+  load([8, 3, 11, 6, 2, 14, 5, 9]);
   buildSheet(values.slice(), descending);
 })();

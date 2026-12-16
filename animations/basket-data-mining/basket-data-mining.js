@@ -144,7 +144,7 @@ function cmp(){
   const rules=[...Q1,["Bread","Butter"]];
   $("#cmp").innerHTML=rules.map(([a,b])=>{const o=stats(a,b,ORIG),c=stats(a,b,data);const d=c.conf===null?0:Math.round(c.conf*100)-Math.round(o.conf*100);return`<tr><td>${a} → ${b}</td><td>${pct(o.conf)}</td><td class="${d>0?"up":d<0?"dn":""}">${c.conf===null?"n/a":pct(c.conf)}${d?` (${d>0?"+":""}${d})`:""}</td><td>${pct(c.sup)}</td></tr>`}).join("");
   const same=JSON.stringify(data)===JSON.stringify(ORIG);
-  $("#cmpn").textContent=same?"Using the page 7 data. Try the quick add and watch Jam → Bread.":`Now using ${data.length} basket${data.length>1?"s":""} (page 7 had ${ORIG.length}).`;
+  $("#cmpn").textContent=same?"Using the original data. Try the quick add and watch Jam → Bread.":`Now using ${data.length} basket${data.length>1?"s":""} (the original data had ${ORIG.length}).`;
   $("#mod").classList.toggle("on",!same);
   $("#chips").innerHTML=items().map(x=>`<label><input type="checkbox" value="${esc(x)}">${esc(x)}</label>`).join("");
 }

@@ -91,7 +91,7 @@
         <label><input type="radio" name="pivot" value="first"> First item</label>
         <label><input type="radio" name="pivot" value="middle"> Middle item</label>
       </fieldset>
-      <p class="desc-toggle no-print"><label><input type="checkbox" id="descending"> <span>Sort into descending order (exam part (iv): line 05 uses <code>&gt;</code>)</span></label></p>
+      <p class="desc-toggle no-print"><label><input type="checkbox" id="descending"> <span>Sort into descending order (line 05 uses <code>&gt;</code>)</span></label></p>
       <form class="custom-input no-print" id="custom-form">
         <div>
           <label for="custom">Your own list for <code>numbers</code> (2 to 10 whole numbers from 1 to 99, separated by commas)</label>
@@ -104,47 +104,52 @@
   </section>
 
   <section class="panel exam-q" aria-labelledby="exam-h">
-    <h2 id="exam-h">The exam question</h2>
-    <p class="source">Source: OCR H446/02 question paper, June 2025, Q1(c) (known in the department as V2).</p>
-    <p>The questions refer to OCR's code above, with its line numbers. Write your answer first, then open the mark scheme.</p>
+    <h2 id="exam-h">Exam-style questions</h2>
+    <p>These questions are written in the style of OCR's exam papers and refer to the code above, with its line numbers. Write your answer first, then open the mark points.</p>
     <ol class="parts">
-      <li><span class="part">(i)</span><div>
-        <p>Identify which of the <strong>two</strong> functions is recursive <strong>and</strong> give all of the line numbers where recursive calls are made. <span class="marks">[2]</span></p>
+      <li><span class="part">(a)</span><div>
+        <p>Give the line numbers where <code>quickSort()</code> calls itself, <strong>and</strong> explain how the recursion eventually stops. <span class="marks">[3]</span></p>
         <button type="button" class="btn small" data-jump="21">Show me in the animation</button>
-        <details><summary>Mark scheme</summary><ul>
-          <li>1 mark for the name <code>quickSort</code> // <code>quickSort()</code></li>
+        <details><summary>Mark points</summary><ul>
           <li>1 mark for <strong>both</strong> lines 21 <strong>and</strong> 22</li>
+          <li>Each call works on a smaller part of the array (either side of the pivot)&hellip;</li>
+          <li>&hellip;until <code>low &lt; high</code> on line 19 is False / the part has fewer than two items (the base case), so no more calls are made</li>
         </ul><p class="ms-note">Watch out: line 20 calls <code>partition</code>, which is a different function, so it is not a recursive call.</p></details>
       </div></li>
-      <li><span class="part">(ii)</span><div>
-        <p>Identify the type of iteration used in the function <code>partition()</code>. <span class="marks">[1]</span></p>
+      <li><span class="part">(b)</span><div>
+        <p>Identify the line numbers where the loop in <code>partition()</code> starts and ends, <strong>and</strong> state the type of loop. <span class="marks">[2]</span></p>
         <button type="button" class="btn small" data-jump="4">Show me in the animation</button>
-        <details><summary>Mark scheme</summary><ul>
-          <li>Count controlled // <code>for</code> loop</li>
+        <details><summary>Mark points</summary><ul>
+          <li>1 mark for lines 04 <strong>and</strong> 11</li>
+          <li>1 mark for count-controlled // <code>for</code> loop</li>
         </ul><p class="ms-note">"Iteration" or "a loop" on its own is not enough: say which type.</p></details>
       </div></li>
-      <li><span class="part">(iii)</span><div>
-        <p>Describe the role of the function <code>partition()</code> in the quick sort algorithm. <span class="marks">[3]</span></p>
+      <li><span class="part">(c)</span><div>
+        <p>Describe what the function <code>partition()</code> does to the part of the array from <code>low</code> to <code>high</code>. <span class="marks">[3]</span></p>
         <button type="button" class="btn small" data-jump="2">Show me in the animation</button>
-        <details><summary>Mark scheme</summary><p class="ms-note">1 mark each, to a maximum of 3:</p><ul>
-          <li>Select a pivot</li>
-          <li>Compare each value to the pivot</li>
-          <li>Values less than the pivot are placed to the left of it</li>
-          <li>Values greater than the pivot are placed to the right of it</li>
-        </ul>
-        <div class="also"><p class="also-h">Also worth knowing (not on the mark scheme)</p><ul>
-          <li>The pivot here is the last item in the part being sorted, <code>array[high]</code> (line 02).</li>
-          <li>After partitioning, the pivot is in its final position (lines 12 to 14).</li>
-          <li><code>partition</code> returns the pivot's position (line 15), so <code>quickSort</code> knows where to split the list for its two recursive calls.</li>
-        </ul></div></details>
+        <details><summary>Mark points</summary><p class="ms-note">1 mark each, to a maximum of 3:</p><ul>
+          <li>Selects a pivot (the last item, <code>array[high]</code>)</li>
+          <li>Compares each value with the pivot</li>
+          <li>Values less than the pivot are moved to the left of it</li>
+          <li>Values not less than the pivot end up to the right of it</li>
+          <li>Returns the pivot's final position</li>
+        </ul></details>
       </div></li>
-      <li><span class="part">(iv)</span><div>
-        <p>The algorithm needs to be changed to sort the integer array into <strong>descending</strong> numerical order. Identify the line number that needs to be changed <strong>and</strong> write the amended line of code. <span class="marks">[2]</span></p>
+      <li><span class="part">(d)</span><div>
+        <p>The array <code>numbers</code> holds <code>7, 2, 9, 4</code>. State the value returned by <code>partition(numbers, 0, 3)</code> <strong>and</strong> the contents of <code>numbers</code> afterwards. <span class="marks">[2]</span></p>
+        <button type="button" class="btn small" data-load="7, 2, 9, 4">Load this list</button>
+        <details><summary>Mark points</summary><ul>
+          <li>1 mark for the value returned: 1</li>
+          <li>1 mark for the array: <code>2, 4, 9, 7</code></li>
+        </ul><p class="ms-note">The pivot is 4. Only 2 is less than 4, so it moves to index 0, and the pivot is swapped into index 1.</p></details>
+      </div></li>
+      <li><span class="part">(e)</span><div>
+        <p>Line 05 is changed to <code>if array[count] &gt; pivot then</code>. Describe the effect of this change on the sorted array. <span class="marks">[2]</span></p>
         <button type="button" class="btn small" id="try-desc">Try it in the animation</button>
-        <details><summary>Mark scheme</summary><ul>
-          <li>1 mark for line number 05 // 5</li>
-          <li>1 mark for the amended line: <code>if array[count] &gt; pivot then</code></li>
-        </ul><p class="ms-note">Write out the full amended line of code, not just the new operator.</p></details>
+        <details><summary>Mark points</summary><ul>
+          <li>Values greater than the pivot are now moved to the left of it&hellip;</li>
+          <li>&hellip;so the array is sorted into descending order (largest first)</li>
+        </ul></details>
       </div></li>
     </ol>
   </section>

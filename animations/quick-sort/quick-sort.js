@@ -69,7 +69,7 @@
     first: ["    pivotIndex = low"],
     middle: ["    pivotIndex = (low + high) DIV 2"],
     move: ["    temp = array[pivotIndex]", "    array[pivotIndex] = array[high]", "    array[high] = temp"]
-  };   // exam part (iv): line 05 changed to >
+  };
   var values = [];
   var steps = [];
   var current = 0;
@@ -439,6 +439,14 @@
     stop();
     document.getElementById("vis-h").scrollIntoView({ behavior: "smooth", block: "start" });
   }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-load]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var vals = btn.getAttribute("data-load").split(/\s*,\s*/).map(Number);
+      if (descBox.checked) { descBox.checked = false; descBox.dispatchEvent(new Event("change")); }
+      load(vals);
+      jumpToLine(1);
+    });
+  });
   Array.prototype.forEach.call(document.querySelectorAll("[data-jump]"), function (btn) {
     btn.addEventListener("click", function () { jumpToLine(parseInt(btn.getAttribute("data-jump"), 10)); });
   });

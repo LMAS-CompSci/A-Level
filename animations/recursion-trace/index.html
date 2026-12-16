@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tracing recursiveAlgorithm(10) | A-Level Computer Science resources</title>
+<title>Tracing a recursive function | A-Level Computer Science resources</title>
 <link rel="stylesheet" href="../../assets/css/style.css">
 <link rel="stylesheet" href="../standalone.css">
 <link rel="stylesheet" href="recursion-trace.css">
@@ -25,33 +25,32 @@
 <main id="main" class="wrap c02">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-2-problem-solving-programming.html">2.2 Problem solving and programming</a></li><li aria-current="page">Tracing recursion</li></ol></nav>
 
-  <h1><span class="spec-code">2.2.1</span> Tracing recursiveAlgorithm(10)</h1>
+  <h1><span class="spec-code">2.2.1</span> Tracing a recursive function</h1>
   <p class="lead">Step through the function one line at a time. Watch each call wait on the stack on the way down, then get its answer on the way back up.</p>
 
   <div class="am am-rec">
   <section class="panel exam-q" aria-labelledby="q-h">
-    <h2 id="q-h">The exam question</h2>
+    <h2 id="q-h">Exam-style question</h2>
     <ol class="parts">
-      <li><span class="part">(a)</span><div>Describe the key features of a recursive algorithm. Refer to the function, <code>recursiveAlgorithm()</code>, in your answer. <span class="marks">[3]</span></div></li>
-      <li><span class="part">(b)</span><div>Trace the recursive function, <code>recursiveAlgorithm()</code>, and give the final return value when called with <code>recursiveAlgorithm(10)</code>. <span class="marks">[5]</span></div></li>
+      <li><span class="part">(a)</span><div>Explain how the function <code>recursiveTotal()</code> shows the features of a recursive algorithm. Refer to line numbers in your answer. <span class="marks">[3]</span></div></li>
+      <li><span class="part">(b)</span><div>Complete a trace of <code>recursiveTotal(9)</code> and state the value it finally returns. <span class="marks">[5]</span></div></li>
     </ol>
-    <p class="source">Source: OCR H446/02 question paper, June 2023, Q5(a) and (b) (known in the department as R2).</p>
-    <p class="tip-box"><strong>Part (a):</strong> the mark scheme points (below the trace table) light up as the trace shows each feature. Name the line numbers: the marks for "such as line 05 / 07" and "condition in line 02" need them.</p>
-    <p class="tip-box"><strong>Part (b): don't stop halfway.</strong> Students often write the calls on the way down, then stop, which earns only half the table. Every "value + recursiveAlgorithm(…)" row must be replaced by a number on the way back up. That is the <em>unwinding</em>.</p>
+    <p class="tip-box"><strong>Part (a):</strong> the mark points (below the trace table) light up as the trace shows each feature. Name the line numbers: the marks for "such as line 05 / 07" and "condition in line 02" need them.</p>
+    <p class="tip-box"><strong>Part (b): don't stop halfway.</strong> Students often write the calls on the way down, then stop, which earns only half the table. Every "value + recursiveTotal(…)" row must be replaced by a number on the way back up. That is the <em>unwinding</em>.</p>
   </section>
 
   <section class="panel try" aria-labelledby="try-h">
     <h2 id="try-h">Predict, then trace</h2>
-    <p class="hint-top">The exam traces <code>recursiveAlgorithm(10)</code>. Change the value to practise on a new trace.</p>
+    <p class="hint-top">The question traces <code>recursiveTotal(9)</code>. Change the value to practise on a new trace.</p>
     <form class="try-row" id="param-form">
       <label for="param">Call it with <code>value =</code></label>
-      <input type="text" id="param" inputmode="numeric" value="10" maxlength="3" aria-describedby="param-err">
+      <input type="text" id="param" inputmode="numeric" value="9" maxlength="3" aria-describedby="param-err">
       <button type="submit">Load</button>
       <label for="guess">Your prediction for the final return value</label>
       <input type="text" id="guess" inputmode="numeric" maxlength="4" autocomplete="off">
       <p class="input-error" id="param-err" aria-live="polite"></p>
     </form>
-    <p class="hint">Change the value, write down your prediction, then step through to check it. Try an odd number, an even number and 0.</p>
+    <p class="hint">Change the value, write down your prediction, then step through to check it. Try a multiple of 3, a number that is not, and 1.</p>
   </section>
 
   <div class="bar no-print">
@@ -86,13 +85,13 @@
       <tbody id="rows"></tbody>
     </table>
     <p class="resolved" id="resolved"></p>
-    <div class="final">Final return value of <code id="final-h">recursiveAlgorithm(10)</code> <span class="dots" id="final"></span></div>
+    <div class="final">Final return value of <code id="final-h">recursiveTotal(9)</code> <span class="dots" id="final"></span></div>
     <p class="tip"><b>Method for the exam:</b> on the way down, write one row per call with its value. Leave the return column as “value + the next call”. When you reach the base case, work back up from the bottom row, replacing each call with the number it returned.</p>
     <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward.</p>
   </section>
 
   <section class="panel ms" aria-labelledby="ms-h">
-    <h2 id="ms-h">Mark scheme</h2>
+    <h2 id="ms-h">Mark points</h2>
     <div class="ms-cols">
       <div>
         <h3>Part (a) <span class="marks">[3]</span></h3>

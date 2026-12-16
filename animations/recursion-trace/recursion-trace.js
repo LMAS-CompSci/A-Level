@@ -1,23 +1,23 @@
 /*
-  Tracing recursiveAlgorithm(value): call stack and trace table
-  (exam version: recursiveAlgorithm(10), OCR H446/02 June 2023 Q5)
+  Tracing recursiveTotal(value): call stack and trace table
+  (exam-style question: recursiveTotal(9))
   OCR A-level Computer Science (H446) 2.2.1 Recursion
   Original animation and teaching content by Andy; restyled for the site.
   Every step is worked out in advance, so Back is always exact.
 */
 {
 const CODE=[
- "function recursiveAlgorithm(value)",
- "  if value <= 0 then",
- "    return 1",
- "  elseif value MOD 2 = 0 then",
- "    return value + recursiveAlgorithm(value - 3)",
+ "function recursiveTotal(value)",
+ "  if value <= 1 then",
+ "    return 2",
+ "  elseif value MOD 3 = 0 then",
+ "    return value + recursiveTotal(value - 2)",
  "  else",
- "    return value + recursiveAlgorithm(value - 1)",
+ "    return value + recursiveTotal(value - 1)",
  "  endif",
  "endfunction"];
-const fn=v=>`recursiveAlgorithm(${v})`;
-let steps=[],START=10;
+const fn=v=>`recursiveTotal(${v})`;
+let steps=[],START=9;
 let S;
 function buildSteps(start){
 steps=[];START=start;
@@ -36,27 +36,27 @@ while(true){
     ?`The program calls <b>${fn(start)}</b>. A frame is pushed onto the stack with <code>value = ${start}</code>.`
     :`Line ${prevLn} calls <b>${fn(v)}</b>. The caller is paused. A new frame is pushed with its own <code>value = ${v}</code>.`);
   S.stack.forEach(f=>f.isNew=false);
-  const base=v<=0;
-  snap(2,`${v} <= 0 → ${base?'True':'False'}`,base
-    ?`<b>${v} &lt;= 0 is True.</b> This is the <b>base case</b>, so no more recursive calls will be made.`
-    :`<b>${v} &lt;= 0 is False</b>, so this is not the base case. Check the elseif.`,
+  const base=v<=1;
+  snap(2,`${v} <= 1 → ${base?'True':'False'}`,base
+    ?`<b>${v} &lt;= 1 is True.</b> This is the <b>base case</b>, so no more recursive calls will be made.`
+    :`<b>${v} &lt;= 1 is False</b>, so this is not the base case. Check the elseif.`,
     {ask:base?'':''});
   if(base){
-    top.st='ret';top.ret=1;row.ret='1';row.kind='k';
-    snap(3,'return 1','Line 3 returns <b>1</b>. This is the first value we actually know. Now the stack can <b>unwind</b>.',{r:true,ask:S.stack.length>1?`Predict: what will ${fn(S.stack[S.stack.length-2].v)} return?`:''});
+    top.st='ret';top.ret=2;row.ret='2';row.kind='k';
+    snap(3,'return 2','Line 3 returns <b>2</b>. This is the first value we actually know. Now the stack can <b>unwind</b>.',{r:true,ask:S.stack.length>1?`Predict: what will ${fn(S.stack[S.stack.length-2].v)} return?`:''});
     break;
   }
-  const even=v%2===0,n=even?v-3:v-1,ln=even?5:7;
-  snap(4,`${v} MOD 2 = ${v%2} → ${even?'True':'False'}`,even
-    ?`<b>${v} MOD 2 = 0</b>, so ${v} is even. Line 5 runs, which subtracts <b>3</b>.`
-    :`<b>${v} MOD 2 = 1</b>, so ${v} is odd. The else branch runs: line 7 subtracts <b>1</b>.`);
+  const even=v%3===0,n=even?v-2:v-1,ln=even?5:7;
+  snap(4,`${v} MOD 3 = ${((v%3)+3)%3} → ${even?'True':'False'}`,even
+    ?`<b>${v} MOD 3 = 0</b>, so ${v} is a multiple of 3. Line 5 runs, which subtracts <b>2</b>.`
+    :`<b>${v} MOD 3 = ${((v%3)+3)%3}</b>, not 0, so ${v} is not a multiple of 3. The else branch runs: line 7 subtracts <b>1</b>.`);
   top.st='wait';top.n=n;top.ln=ln;row.ret=`${v} + ${fn(n)}`;row.kind='p';
   snap(ln,`${v} + ${fn(n)}`,`To return, this call needs the answer to <b>${fn(n)}</b>. It cannot finish yet, so it <b>waits</b> on the stack while a new call is made.`,
     {ask:v===start?'Predict: which value will the next call receive?':''});
   prevLn=ln;v=n;
 }
 
-let r=1;
+let r=2;
 for(let i=S.stack.length-2;i>=0;i--){
   const child=S.stack.pop(),f=S.stack[i],sum=f.v+r;
   f.st='ret';f.ret=sum;f.calc=`${f.v} + ${r}`;
@@ -69,7 +69,7 @@ for(let i=S.stack.length-2;i>=0;i--){
 S.stack.pop();S.final=String(r);
 snap(9,'',`The first call, <b>${fn(start)}</b>, returns <b>${r}</b>. Its frame is popped and the stack is empty. <b>Final return value: ${r}</b>.`);
 }
-buildSteps(10);
+buildSteps(9);
 
 const $=id=>document.getElementById(id);
 let i=0,timer=null,revealed=false;
@@ -89,19 +89,19 @@ function nowPoints(s){const n=new Set();
   if(s.line===1&&s.stack.length>1)n.add(2).add(3);
   if(s.line===2&&/True/.test(s.badge))n.add(4).add(5);
   return n}
-const MSB=['1 mark for final return value 29 (in working or answer space)','First call with 10 and second call with 7','Remainder of calls 6, 3, 2','Final call value -1','Adding/showing return values (1 + 2 + 3 + 6 + 7 + 10)'];
+const MSB=['1 mark for the final return value 31 (in working or answer space)','First call with 9 and second call with 7','Remaining calls 6, 4, 3','Final call value 1','Adding/showing return values (2 + 3 + 4 + 6 + 7 + 9)'];
 function earnedB(s){const g=new Set(),vs=s.rows.map(r=>r.v);
   if(vs.includes(7))g.add(1);
-  if(vs.includes(2))g.add(2);
-  if(vs.includes(-1))g.add(3);
+  if(vs.includes(4)&&vs.includes(3))g.add(2);
+  if(vs.includes(1))g.add(3);
   if(s.rows.length&&s.rows.every(r=>r.kind==='k'))g.add(4);
-  if(s.final==='29')g.add(0);
+  if(s.final==='31')g.add(0);
   return g}
 function renderB(){
   const s=steps[i],p=steps[i-1];
-  if(START!==10){
+  if(START!==9){
     $('msb').innerHTML=MSB.map(t=>`<li><i></i><span>${t}</span></li>`).join('');
-    $('tallyb').textContent='This mark scheme is for recursiveAlgorithm(10). Load 10 to watch it tick off.';return}
+    $('tallyb').textContent='These mark points are for recursiveTotal(9). Load 9 to watch them tick off.';return}
   const g=earnedB(s),before=p?earnedB(p):new Set();
   $('msb').innerHTML=MSB.map((t,k)=>`<li class="${g.has(k)?'got':''}${g.has(k)&&!before.has(k)?' now':''}"><i>${g.has(k)?'✓':''}</i><span>${t}</span></li>`).join('');
   $('tallyb').textContent=g.size?`${g.size} of 5 marks so far.`+(g.size===3?' Stopping here, without unwinding, is the "half the table" answer.':''):'1 mark for the answer, 4 for working. Points light up as the table fills in.';
