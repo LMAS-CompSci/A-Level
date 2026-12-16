@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-branch trees | A-Level Computer Science resources</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../animation.css">
+<link rel="stylesheet" href="mbt.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../index.html"><img src="../../assets/img/cs-logo.svg" alt="" width="46" height="46"><span class="site-name">Computer Science<span>A-Level resources · OCR H446</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../component-01/index.html">Component 01</a></li>
+      <li><a href="../../component-02/index.html">Component 02</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap c02">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-3-algorithms.html">2.3 Algorithms</a></li><li aria-current="page">Multi-branch trees</li></ol></nav>
+
+  <h1><span class="spec-code">2.3.1</span> Multi-branch trees: adding and deleting nodes</h1>
+  <p class="lead">In a <strong>multi-branch</strong> (general) tree, a node can have any number of children, not just two as in a binary tree. Each node is stored with its data and a <strong>list of pointers to its children</strong>; a leaf node has no children, so it holds a <strong>null pointer</strong>. To add or delete a node you follow pointers from the root, then change one list of pointers: the other nodes never move. Deleting a node that has children removes its whole <strong>subtree</strong>.</p>
+
+  <div class="anim-layout std-layout" id="anim-area">
+    <section class="panel vis-panel" aria-labelledby="vis-h">
+      <h2 id="vis-h" class="visually-hidden">Animation</h2>
+      <div class="controls" role="group" aria-label="Animation controls">
+        <button type="button" class="btn primary" id="play">Play</button>
+        <button type="button" class="btn" id="back" aria-label="Step back">◀ Step</button>
+        <button type="button" class="btn" id="forward" aria-label="Step forward">Step ▶</button>
+        <button type="button" class="btn" id="reset">Reset</button>
+        <label class="speed" for="speed">Speed
+          <input type="range" id="speed" min="1" max="5" step="1" value="3" aria-valuetext="Medium">
+        </label>
+        <button type="button" class="btn show-code" id="show-code" aria-controls="code-panel">Show steps</button>
+      </div>
+      <form class="op-form" id="op-form">
+        <label for="op-value">New</label>
+        <input type="text" id="op-value" autocomplete="off" value="Z" maxlength="3">
+        <button type="submit" class="btn small" id="op-child">Add child</button>
+        <button type="button" class="btn small" id="op-right">Add to right</button>
+        <button type="button" class="btn small" id="op-del">Delete</button>
+        <span class="op-error" id="op-note" aria-live="polite"></span>
+      </form>
+      <div class="key-row">
+        <ul class="legend strip" aria-label="Key">
+          <li><span class="swatch k-sel"></span> Selected</li>
+          <li><span class="swatch k-path"></span> Pointers followed</li>
+          <li><span class="swatch k-new"></span> New node</li>
+          <li><span class="swatch k-del"></span> Being removed</li>
+        </ul>
+      </div>
+      <div class="tree-wrap"><svg class="tree" id="tree" role="img" aria-label="The tree. Click a node to select it."></svg></div>
+      <p class="status" id="status" aria-live="polite"></p>
+      <dl class="stats">
+        <div><dt>Nodes in tree</dt><dd id="stat-nodes">10</dd></div>
+        <div><dt>Free rows</dt><dd id="stat-free">4</dd></div>
+        <div><dt>root</dt><dd id="stat-root">P</dd></div>
+        <div><dt>Selected</dt><dd id="stat-sel">Q</dd></div>
+        <div><dt>Step</dt><dd id="stat-step">1</dd></div>
+      </dl>
+    </section>
+    <section class="panel code-panel" id="code-panel" aria-labelledby="code-h">
+      <div class="code-head">
+        <h2 id="code-h">The steps in words</h2>
+        <button type="button" class="btn hide-code" id="hide-code" aria-controls="code-panel">Hide steps</button>
+      </div>
+      <ol class="steps" id="steps" aria-label="Steps. The current step is highlighted."></ol>
+      <h3 class="tbl-h">How the tree is stored</h3>
+      <table class="mbt-table" aria-label="The tree stored in an array">
+        <colgroup><col class="c-i"><col class="c-d"><col class="c-k"></colgroup>
+        <thead><tr><th scope="col">Row</th><th scope="col">data</th><th scope="col">children (pointers)</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <section class="panel setup-panel no-print" aria-labelledby="setup-h">
+    <h2 id="setup-h">Try it yourself</h2>
+    <p class="kbd-help">Click a node to select it, type the data for a new node, then choose <strong>Add child</strong>, <strong>Add to right</strong> (as the next sibling, with the same parent) or <strong>Delete</strong>. Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward, <kbd>R</kbd> reset, <kbd>C</kbd> hide or show the steps.</p>
+    <label class="pred-toggle"><input type="checkbox" id="predict-on" checked> Predict first: before a delete, click the nodes you think will be removed</label>
+    <div class="pred-box" id="pred-box" hidden>
+      <p id="pred-q"></p>
+      <div class="ws-buttons"><button type="button" class="btn small" id="pred-check">Check and run</button><span class="ws-result" id="pred-result" aria-live="polite"></span></div>
+    </div>
+    <p class="ms-note">Try deleting a leaf (such as Y), then a node with children (such as S, or Q). Add a node to the right of V, then delete a row and add again: the new node takes the first free row, wherever it is in the array.</p>
+  </section>
+
+  <section class="panel ws-panel" aria-labelledby="mv-h">
+    <h2 id="mv-h">What really happens in memory</h2>
+    <div class="mistake">
+      <h3>Common mistakes</h3>
+      <p><strong>Nothing moves.</strong> Adding or deleting a node changes one list of pointers (the parent's). The rows of the other nodes stay where they are, and a deleted node's data is not wiped: its row simply becomes free.</p>
+      <p><strong>Deleting a node with children deletes the children too.</strong> Once the parent's pointer has gone, nothing points to them, so they can no longer be reached from the root. If a question wants the children kept, it will say where they should go.</p>
+      <p><strong>"To the right of" means the next sibling,</strong> not a child: the new node gets the same parent and is placed straight after that node in the parent's list.</p>
+    </div>
+    <p>A multi-branch tree can only be searched by visiting the nodes one by one, for example with a <a href="../tree-traversal/">breadth-first traversal</a>: unlike a binary search tree, the data is not in order.</p>
+  </section>
+
+  <section class="panel ws-panel" aria-labelledby="tog-h">
+    <h2 id="tog-h">Exam practice: what kind of structure is it?</h2>
+    <p>Exam diagrams are not always drawn neatly from the top down. Decide what each one is, then press <strong>Check</strong>. A <strong>tree</strong> is connected and has no cycles; if you can go round in a loop it is a <strong>graph</strong>. A <strong>binary tree</strong> has at most two children per node; a <strong>binary search tree</strong> also keeps smaller values to the left and larger to the right; a <strong>multi-branch tree</strong> has a node with more than two children. For a tree, press <strong>Redraw as a tree</strong> to see it hang from its root.</p>
+    <div class="tog-nav" role="group" aria-label="Choose a diagram">
+      <button type="button" class="btn small" data-tog-show="1" aria-pressed="true">Diagram 1</button>
+      <button type="button" class="btn small" data-tog-show="2" aria-pressed="false">Diagram 2</button>
+      <button type="button" class="btn small" data-tog-show="3" aria-pressed="false">Diagram 3</button>
+      <button type="button" class="btn small" data-tog-show="4" aria-pressed="false">Diagram 4</button>
+      <button type="button" class="btn small" data-tog-show="5" aria-pressed="false">Diagram 5</button>
+    </div>
+      <div class="tog-case" data-tog="a" id="tog-1">
+        <svg class="tog-svg" role="img" aria-label="Diagram 1: M joined to G, W, Q, R and V; G to C and H; H to E and F; Q to S; R to U; V to Y; Y to X and Z. Drawn at odd angles."></svg>
+        <fieldset class="tog-pick"><legend>Diagram 1 is a:</legend>
+          <label><input type="radio" name="tog1" value="graph"> Graph (not a tree)</label>
+          <label><input type="radio" name="tog1" value="binary"> Binary tree</label>
+          <label><input type="radio" name="tog1" value="bst"> Binary search tree</label>
+          <label><input type="radio" name="tog1" value="multi"> Multi-branch tree</label>
+        </fieldset>
+        <div class="ws-buttons"><button type="button" class="btn small tog-check">Check</button><button type="button" class="btn small tog-redraw" disabled>Redraw as a tree</button><button type="button" class="btn small tog-back" disabled>Back to the original drawing</button></div>
+        <p class="ws-result tog-result" aria-live="polite"></p>
+      </div>
+      <div class="tog-case" data-tog="c" id="tog-2" hidden>
+        <svg class="tog-svg" role="img" aria-label="Diagram 2: J joined to K and L; K to N and O; L to P; N to D; O to B. J is drawn at the bottom."></svg>
+        <fieldset class="tog-pick"><legend>Diagram 2 is a:</legend>
+          <label><input type="radio" name="tog2" value="graph"> Graph (not a tree)</label>
+          <label><input type="radio" name="tog2" value="binary"> Binary tree</label>
+          <label><input type="radio" name="tog2" value="bst"> Binary search tree</label>
+          <label><input type="radio" name="tog2" value="multi"> Multi-branch tree</label>
+        </fieldset>
+        <div class="ws-buttons"><button type="button" class="btn small tog-check">Check</button><button type="button" class="btn small tog-redraw" disabled>Redraw as a tree</button><button type="button" class="btn small tog-back" disabled>Back to the original drawing</button></div>
+        <p class="ws-result tog-result" aria-live="polite"></p>
+      </div>
+      <div class="tog-case" data-tog="b" id="tog-3" hidden>
+        <svg class="tog-svg" role="img" aria-label="Diagram 3: P joined to Q and U; Q to R; R to S and V; S back to Q; S to T."></svg>
+        <fieldset class="tog-pick"><legend>Diagram 3 is a:</legend>
+          <label><input type="radio" name="tog3" value="graph"> Graph (not a tree)</label>
+          <label><input type="radio" name="tog3" value="binary"> Binary tree</label>
+          <label><input type="radio" name="tog3" value="bst"> Binary search tree</label>
+          <label><input type="radio" name="tog3" value="multi"> Multi-branch tree</label>
+        </fieldset>
+        <div class="ws-buttons"><button type="button" class="btn small tog-check">Check</button><button type="button" class="btn small tog-redraw" disabled>Redraw as a tree</button><button type="button" class="btn small tog-back" disabled>Back to the original drawing</button></div>
+        <p class="ws-result tog-result" aria-live="polite"></p>
+      </div>
+      <div class="tog-case" data-tog="d" id="tog-4" hidden>
+        <svg class="tog-svg" role="img" aria-label="Diagram 4: 50 joined to 30 (left) and 70 (right); 30 to 20 (left) and 40 (right); 40 to 35 (left); 70 to 60 (left) and 85 (right). Drawn at odd heights."></svg>
+        <fieldset class="tog-pick"><legend>Diagram 4 is a:</legend>
+          <label><input type="radio" name="tog4" value="graph"> Graph (not a tree)</label>
+          <label><input type="radio" name="tog4" value="binary"> Binary tree</label>
+          <label><input type="radio" name="tog4" value="bst"> Binary search tree</label>
+          <label><input type="radio" name="tog4" value="multi"> Multi-branch tree</label>
+        </fieldset>
+        <div class="ws-buttons"><button type="button" class="btn small tog-check">Check</button><button type="button" class="btn small tog-redraw" disabled>Redraw as a tree</button><button type="button" class="btn small tog-back" disabled>Back to the original drawing</button></div>
+        <p class="ws-result tog-result" aria-live="polite"></p>
+      </div>
+      <div class="tog-case" data-tog="e" id="tog-5" hidden>
+        <svg class="tog-svg" role="img" aria-label="Diagram 5: A joined to B and C; B to F; F to G, H and I; C to K."></svg>
+        <fieldset class="tog-pick"><legend>Diagram 5 is a:</legend>
+          <label><input type="radio" name="tog5" value="graph"> Graph (not a tree)</label>
+          <label><input type="radio" name="tog5" value="binary"> Binary tree</label>
+          <label><input type="radio" name="tog5" value="bst"> Binary search tree</label>
+          <label><input type="radio" name="tog5" value="multi"> Multi-branch tree</label>
+        </fieldset>
+        <div class="ws-buttons"><button type="button" class="btn small tog-check">Check</button><button type="button" class="btn small tog-redraw" disabled>Redraw as a tree</button><button type="button" class="btn small tog-back" disabled>Back to the original drawing</button></div>
+        <p class="ws-result tog-result" aria-live="polite"></p>
+      </div>
+  </section>
+
+  <section class="panel exam-q" aria-labelledby="exam-h">
+    <h2 id="exam-h">Exam-style questions</h2>
+    <p>These questions are written in the style of OCR's exam papers. Answer each one first, then open the mark points.</p>
+    <ol class="parts">
+      <li><span class="part">Q1</span><div>
+        <p>A program stores data in the tree shown below.</p>
+        <div class="q-tree" data-pickq data-answer="2,6,8,9">
+          <svg class="tree q" data-tree='[["K",[1,2,3]],["L",[4,5]],["M",[6]],["N",[7]],["P",[]],["Q",[]],["R",[8,9]],["S",[]],["T",[]],["U",[]]]' data-pick role="img" aria-label="Tree: K has children L, M and N. L has children P and Q. M has child R. N has child S. R has children T and U."></svg>
+          <p>(a) Node M is to be deleted, along with any nodes below it. Click every node that will be removed.</p>
+          <div class="ws-buttons"><button type="button" class="btn small pick-check">Check</button><button type="button" class="btn small pick-clear">Clear</button><span class="ws-result pick-result" aria-live="polite"></span></div>
+        </div>
+        <p>Describe how node M and the nodes below it are deleted from the tree. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>Start at the root (K) and follow the pointers to find M / M's parent</li>
+            <li>Remove the pointer to M from K's list of children</li>
+            <li>M's children (R, and R's children T and U) are also removed / no longer reachable</li>
+            <li>The spaces used by M, R, T and U are returned to free storage</li>
+          </ul>
+          <p class="ms-note">Don't say the nodes are moved or shuffled: only K's list of pointers changes.</p>
+        </details>
+        <p>(b) A new node, V, is added to the tree to the right of S. Describe how V is added. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>Start at the root and follow the pointers to N (the parent of S)</li>
+            <li>Store V in a free space, with a null child pointer</li>
+            <li>Add a pointer to V to N's list of children, after the pointer to S</li>
+          </ul>
+          <p class="ms-note">"To the right of S" means V becomes S's sibling (a child of N), not a child of S.</p>
+        </details>
+        <p>(c) Each node is stored in an array with its data and a list of pointers to its children. Before (a), K is in row 0 and its list of children is <code>1, 2, 3</code>; M is in row 2; N is in row 3 and S is in row 7. After (a), V is stored in the <strong>first</strong> free row. Complete the answers. <span class="marks">[3]</span></p>
+        <div class="fill" data-fill>
+          <p class="vars-row"><label>Row V is stored in <input class="ptr-in" data-a="2"></label></p>
+          <p class="vars-row"><label>K's list of children <input class="wide-in" data-a="1,3"></label></p>
+          <p class="vars-row"><label>N's list of children <input class="wide-in" data-a="7,2"></label></p>
+          <div class="ws-buttons"><button type="button" class="btn small fill-check">Check</button><button type="button" class="btn small fill-show">Show answers</button><span class="ws-result fill-result" aria-live="polite"></span></div>
+        </div>
+        <details><summary>Mark points</summary>
+          <ul><li>Row 2 (M's old row is the first free row)</li><li>K: 1, 3</li><li>N: 7, 2</li></ul>
+        </details>
+        <p>(d) State the order the nodes in the <strong>original</strong> tree are visited in a breadth-first traversal, starting at K. <span class="marks">[2]</span></p>
+        <div class="fill" data-fill>
+          <p class="vars-row"><label>Order <input class="wide-in long" data-a="K,L,M,N,P,Q,R,S,T,U"></label></p>
+          <div class="ws-buttons"><button type="button" class="btn small fill-check">Check</button><button type="button" class="btn small fill-show">Show answers</button><span class="ws-result fill-result" aria-live="polite"></span></div>
+        </div>
+        <details><summary>Mark points</summary>
+          <ul><li>K, L, M, N (the root, then its children left to right)</li><li>P, Q, R, S, T, U (each level, left to right)</li></ul>
+          <p class="ms-note">See the <a href="../tree-traversal/">traversal page</a>. Depth-first traversal is only asked on binary trees.</p>
+        </details>
+        <p>(e) State why the tree is <strong>not</strong> a binary search tree. <span class="marks">[1]</span></p>
+        <details><summary>Mark points</summary>
+          <ul><li>One node (K) has more than 2 connections (children) / the nodes aren't ordered (e.g. P is L's left child, but P comes after L)</li></ul>
+        </details>
+        <p>(f) State what type of pointer is used by nodes P, Q, S, T and U so that they do not point to any other nodes. <span class="marks">[1]</span></p>
+        <details><summary>Mark points</summary>
+          <ul><li>Null pointers</li></ul>
+          <p class="ms-note">These are the leaf nodes: they have no children. In the animation's storage table their child pointer shows <code>null</code>.</p>
+        </details>
+      </div></li>
+
+      <li><span class="part">Q2</span><div>
+        <p>A phone keyboard suggests words as the user types. The words it knows are stored in a tree, where each node holds one letter and each path from the root spells a word. The tree below holds four words: <code>CORAL</code>, <code>COMET</code>, <code>CLASH</code> and <code>CLAMP</code>.</p>
+        <div class="q-tree" data-pickq data-answer="9,13">
+          <svg class="tree q" data-tree='[["C",[1,2]],["O",[3,4]],["L",[5]],["R",[6]],["M",[7]],["A",[8,9]],["A",[10]],["E",[11]],["S",[12]],["M",[13]],["L",[]],["T",[]],["H",[]],["P",[]]]' data-pick role="img" aria-label="Letter tree: C has children O and L. O has children R and M. R leads to A then L. M leads to E then T. L leads to A, which has children S and M. S leads to H. M leads to P."></svg>
+          <p>(a) The word <code>CLAMP</code> is removed from the tree. Click every node that is removed. <span class="marks">[2]</span></p>
+          <div class="ws-buttons"><button type="button" class="btn small pick-check">Check</button><button type="button" class="btn small pick-clear">Clear</button><span class="ws-result pick-result" aria-live="polite"></span></div>
+        </div>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 2.</p>
+          <ul><li>M and P removed / the link between A and M removed&hellip;</li><li>&hellip; no further nodes removed (C, L and A are still needed for CLASH)</li></ul>
+          <p class="ms-note">Only remove the nodes no other word uses: work back from the end of the word and stop at the first node that is shared.</p>
+        </details>
+        <p>(b) The words <code>COMMA</code> and <code>CHESS</code> are added to the tree. Complete the answers. <span class="marks">[2]</span></p>
+        <div class="fill" data-fill>
+          <p class="vars-row"><label>COMMA: number of new nodes <input class="ptr-in" data-a="2"></label><label>joined to the existing letter <input class="ptr-in" data-a="M"></label></p>
+          <p class="vars-row"><label>CHESS: number of new nodes <input class="ptr-in" data-a="4"></label><label>joined to the existing letter <input class="ptr-in" data-a="C"></label></p>
+          <div class="ws-buttons"><button type="button" class="btn small fill-check">Check</button><button type="button" class="btn small fill-show">Show answers</button><span class="ws-result fill-result" aria-live="polite"></span></div>
+        </div>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 2.</p>
+          <ul>
+            <li>COMMA added (new nodes M then A below the existing C, O, M)</li>
+            <li>CHESS added (a new branch from the root C: H, E, S, S)</li>
+          </ul>
+          <p class="ms-note">Reuse the nodes that are already there and don't repeat letters: each word must be readable from the root. It doesn't matter which side a new branch is drawn on.</p>
+        </details>
+      </div></li>
+
+      <li><span class="part">Q3</span><div>
+        <p>A binary tree stores each node with a left pointer and a right pointer. Explain why a multi-branch tree stores each node with a list of pointers instead. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul><li>A node in a multi-branch tree can have any number of children / more than two children</li><li>so it needs one pointer per child, and the number of pointers varies from node to node</li></ul>
+        </details>
+      </div></li>
+      <li><span class="part">Q4</span><div>
+        <p>A data structure is shown below.</p>
+        <div class="tog-case exam" data-tog="q">
+          <svg class="tog-svg" role="img" aria-label="R joined to D, N, H, P and W; D to B and K; K to A and E; P to S; W to L and Y. Drawn at odd angles with D and N level with R."></svg>
+          <fieldset class="tog-pick"><legend>(a) Identify the data structure shown. <span class="marks">[1]</span></legend>
+            <label><input type="radio" name="togq" value="graph"> Graph (not a tree)</label>
+            <label><input type="radio" name="togq" value="binary"> Binary tree</label>
+            <label><input type="radio" name="togq" value="bst"> Binary search tree</label>
+            <label><input type="radio" name="togq" value="multi"> Multi-branch tree</label>
+          </fieldset>
+          <div class="ws-buttons"><button type="button" class="btn small tog-check">Check</button><button type="button" class="btn small tog-redraw" disabled>Redraw as a tree</button><button type="button" class="btn small tog-back" disabled>Back to the original drawing</button></div>
+          <p class="ws-result tog-result" aria-live="polite"></p>
+        </div>
+        <details><summary>Mark points</summary>
+          <ul><li>(Multi-branch) tree</li></ul>
+          <p class="ms-note">D and N are drawn level with R, but they are R's children: R is the root. Check which node has no parent before you decide.</p>
+        </details>
+        <p>(b) State the number of leaf nodes in the structure. <span class="marks">[1]</span></p>
+        <div class="fill" data-fill>
+          <p class="vars-row"><label>Leaf nodes <input class="ptr-in" data-a="8"></label></p>
+          <div class="ws-buttons"><button type="button" class="btn small fill-check">Check</button><span class="ws-result fill-result" aria-live="polite"></span></div>
+        </div>
+        <details><summary>Mark points</summary><ul><li>8 (N, H, B, A, E, S, L and Y)</li></ul>
+          <p class="ms-note">A leaf is a node with no children. N and H are leaves even though they are drawn near the top.</p></details>
+      </div></li>
+    </ol>
+  </section>
+
+  <section class="subtopic" aria-labelledby="think-h">
+    <h2 id="think-h">Think about it</h2>
+    <ol>
+      <li>To find a node you may have to visit every node in the tree. What is the time complexity of a search? Why can a binary search tree do better?</li>
+      <li>Deleting a leaf changes one pointer. What about deleting a node with a large subtree: how many rows become free? Does the time depend on the size of the subtree?</li>
+      <li>Some programs store a general tree with just two pointers per node: <strong>first child</strong> and <strong>next sibling</strong>. Draw the tree in the animation this way. How would "add to the right" work?</li>
+      <li><strong>Python check:</strong> <code>def __init__(self, data, children=[])</code> looks like a sensible way to give each node an empty list of children, but every node ends up sharing the <em>same</em> list. Why? Use <code>children=None</code> and create the list inside the method instead.</li>
+    </ol>
+  </section>
+
+  <p class="no-print"><a href="../../component-02/2-3-algorithms.html#s2-3-1">Back to 2.3.1 Algorithms</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/cs-logo-full.svg" alt="Computer Science Department" width="188" height="40">
+    <p>Resources to support the OCR A-level Computer Science specification (H446). Always check the
+    <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
+  </div>
+</footer>
+<script src="../hide-code.js"></script>
+<script src="mbt.js"></script>
+</body>
+</html>

@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stacks | A-Level Computer Science resources</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../animation.css">
+<link rel="stylesheet" href="stack.css">
+</head>
+<body data-version="free">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../index.html"><img src="../../assets/img/cs-logo.svg" alt="" width="46" height="46"><span class="site-name">Computer Science<span>A-Level resources · OCR H446</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../component-01/index.html">Component 01</a></li>
+      <li><a href="../../component-02/index.html">Component 02</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap c02">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-3-algorithms.html">2.3 Algorithms</a></li><li aria-current="page">Stacks</li></ol></nav>
+
+  <h1><span class="spec-code">2.3.1</span> Stacks</h1>
+  <p class="lead">A <strong>stack</strong> is a <strong>last in, first out (LIFO)</strong> data structure: the last item pushed on is the first item popped off. It uses one pointer, <strong>top</strong>. Here the stack is stored in a <strong>static array</strong> with a fixed size, so it can become full (<strong>overflow</strong>) or be popped when empty (<strong>underflow</strong>).</p>
+
+  <div class="version-tabs" role="tablist" aria-label="How the stack is stored">
+    <button type="button" role="tab" id="tab-static" class="version-tab" aria-selected="true" aria-controls="anim-area">Static array<span>Fixed size, so it can overflow</span></button>
+    <button type="button" role="tab" id="tab-dyn" class="version-tab" aria-selected="false" aria-controls="dyn-area" tabindex="-1">Dynamic: linked nodes<span>Grows and shrinks as items are pushed and popped</span></button>
+  </div>
+  <div class="anim-layout std-layout" id="anim-area" role="tabpanel" aria-labelledby="tab-static">
+    <section class="panel vis-panel" aria-labelledby="vis-h">
+      <h2 id="vis-h" class="visually-hidden">Animation</h2>
+      <div class="controls" role="group" aria-label="Animation controls">
+        <button type="button" class="btn primary" id="play">Play</button>
+        <button type="button" class="btn" id="back" aria-label="Step back">◀ Step</button>
+        <button type="button" class="btn" id="forward" aria-label="Step forward">Step ▶</button>
+        <button type="button" class="btn" id="reset">Reset</button>
+        <label class="speed" for="speed">Speed
+          <input type="range" id="speed" min="1" max="5" step="1" value="3" aria-valuetext="Medium">
+        </label>
+        <button type="button" class="btn show-code" id="show-code" aria-controls="code-panel">Show code</button>
+      </div>
+
+      <form class="op-form" id="op-form">
+        <label for="op-value" class="visually-hidden">Value to push</label>
+        <input type="text" id="op-value" autocomplete="off" size="8" value="Lime">
+        <button type="submit" class="btn small" id="op-push">push</button>
+        <button type="button" class="btn small" id="op-pop">pop</button>
+        <button type="button" class="btn small" id="op-peek">peek</button>
+        <span class="op-error" id="op-error" aria-live="polite"></span>
+      </form>
+
+      <ul class="legend strip " aria-label="Key">
+        <li><span class="swatch in"></span> In the stack</li>
+        <li><span class="swatch stale"></span> Old value, not in the stack</li>
+        <li><span class="swatch current"></span> Being used now</li>
+      </ul>
+      <div class="stk-row">
+        <div class="stk" id="stk" role="img" aria-label="The stack"></div>
+        <div class="stk-side">
+          <div class="out-box">
+            <p class="ds-title">Output</p>
+            <ol class="out" id="out" aria-live="polite"></ol>
+          </div>
+        </div>
+      </div>
+
+      <p class="status" id="status" aria-live="polite"></p>
+      <dl class="stats">
+        <div><dt>top</dt><dd id="stat-top">0</dd></div>
+        <div><dt>Items in stack</dt><dd id="stat-items">0</dd></div>
+        <div><dt>max</dt><dd id="stat-max">6</dd></div>
+        <div><dt>Step</dt><dd id="stat-step">0</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel code-panel" id="code-panel" aria-labelledby="code-h">
+      <div class="code-head">
+        <h2 id="code-h">OCR-style pseudocode</h2>
+        <button type="button" class="btn hide-code" id="hide-code" aria-controls="code-panel">Hide code</button>
+      </div>
+      <div class="order-switch" role="group" aria-label="What top points to">
+        <span class="order-h">top points to:</span>
+        <button type="button" class="btn small" data-version-btn="free" aria-pressed="true">The next free space</button>
+        <button type="button" class="btn small" data-version-btn="item" aria-pressed="false">The top item</button>
+      </div>
+      <p class="code-note" id="code-note"></p>
+      <ol class="code" id="code" aria-label="Pseudocode. The current line is highlighted."></ol>
+      <h3 class="main-h">Main program</h3>
+      <ol class="code main-code" id="main-code" aria-label="Main program"></ol>
+    </section>
+  </div>
+
+  <section class="panel setup-panel no-print" id="static-setup" aria-labelledby="setup-h">
+    <h2 id="setup-h">Try it yourself</h2>
+    <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward, <kbd>R</kbd> reset, <kbd>C</kbd> hide or show the code. Type a value and press <strong>push</strong>, or press <strong>pop</strong> or <strong>peek</strong>. The stack keeps its contents between operations.</p>
+    <div class="presets" role="group" aria-label="Start again">
+      <button type="button" class="btn small" data-start="Red, Blue, Green">Start again: Red, Blue, Green</button>
+      <button type="button" class="btn small" data-start="">Start again: empty stack</button>
+      <button type="button" class="btn small" data-start="Red, Blue, Green, Pink, Gold, Grey, Teal, Navy" data-full>Start again: full stack</button>
+      <label class="max-pick">max <select id="max"><option>4</option><option>5</option><option selected>6</option><option>8</option></select></label>
+    </div>
+    <p class="ms-note">Try popping an empty stack (underflow) and pushing onto a full one (overflow). Then switch what <strong>top</strong> points to and watch how the code changes.</p>
+  </section>
+
+  <div id="dyn-wrap" hidden>
+  <div class="anim-layout std-layout" id="dyn-area" role="tabpanel" aria-labelledby="tab-dyn">
+    <section class="panel vis-panel" aria-labelledby="d-vis-h">
+      <h2 id="d-vis-h" class="visually-hidden">Dynamic stack animation</h2>
+      <div class="controls" role="group" aria-label="Animation controls">
+        <button type="button" class="btn primary" id="d-play">Play</button>
+        <button type="button" class="btn" id="d-back" aria-label="Step back">◀ Step</button>
+        <button type="button" class="btn" id="d-forward" aria-label="Step forward">Step ▶</button>
+        <button type="button" class="btn" id="d-reset">Reset</button>
+        <label class="speed" for="d-speed">Speed
+          <input type="range" id="d-speed" min="1" max="5" step="1" value="3" aria-valuetext="Medium">
+        </label>
+        <button type="button" class="btn show-code" id="d-show-code" aria-controls="d-code-panel">Show code</button>
+      </div>
+      <form class="op-form" id="d-op-form">
+        <label for="d-op-value" class="visually-hidden">Value to push</label>
+        <input type="text" id="d-op-value" autocomplete="off" size="8" value="Lime">
+        <button type="submit" class="btn small">push</button>
+        <button type="button" class="btn small" id="d-op-pop">pop</button>
+        <span class="op-error" id="d-op-error" aria-live="polite"></span>
+      </form>
+      <ul class="legend strip" aria-label="Key">
+        <li><span class="swatch in"></span> In the stack</li>
+        <li><span class="swatch free"></span> Free memory (old values crossed out)</li>
+        <li><span class="swatch loose"></span> Not linked in yet</li>
+      </ul>
+      <div class="lanes" id="d-lanes" role="img" aria-label="The stack as linked nodes"></div>
+      <p class="view-cap">The same nodes as they are stored in memory:</p>
+      <div class="arr-wrap"><table class="arr" id="d-arr" aria-label="The arrays data and pointer"></table></div>
+      <p class="status" id="d-status" aria-live="polite"></p>
+      <dl class="stats">
+        <div><dt>top</dt><dd id="d-stat-top">-1</dd></div>
+        <div><dt>freeListPointer</dt><dd id="d-stat-free">0</dd></div>
+        <div><dt>Items in stack</dt><dd id="d-stat-items">0</dd></div>
+        <div><dt>Step</dt><dd id="d-stat-step">0</dd></div>
+      </dl>
+    </section>
+    <section class="panel code-panel" id="d-code-panel" aria-labelledby="d-code-h">
+      <div class="code-head">
+        <h2 id="d-code-h">OCR-style pseudocode</h2>
+        <button type="button" class="btn hide-code" id="d-hide-code" aria-controls="d-code-panel">Hide code</button>
+      </div>
+      <p class="code-note" id="d-code-note"></p>
+      <ol class="code" id="d-code" aria-label="Pseudocode. The current line is highlighted."></ol>
+      <h3 class="main-h">Main program</h3>
+      <ol class="code main-code" id="d-main-code" aria-label="Main program"></ol>
+      <p class="out-h">Output:</p>
+      <ol class="out" id="d-out" aria-live="polite"></ol>
+    </section>
+  </div>
+  <section class="panel setup-panel no-print" aria-labelledby="d-setup-h">
+    <h2 id="d-setup-h">Try it yourself</h2>
+    <p class="kbd-help">Each node holds an item and a pointer to the node <strong>below</strong> it. <strong>top</strong> points to the top node, and the bottom node holds the null pointer (&minus;1). Push takes a node from free memory and links it on top; pop unlinks the top node and gives its memory back. Nothing is ever moved, and there is no fixed limit: the stack only fills up when the computer runs out of memory (here, the 8 nodes run out).</p>
+    <div class="presets" role="group" aria-label="Start again">
+      <button type="button" class="btn small" data-dstart="Red, Blue, Green">Start again: Red, Blue, Green</button>
+      <button type="button" class="btn small" data-dstart="">Start again: empty stack</button>
+    </div>
+    <div class="order-switch" role="group" aria-label="Diagram style">
+      <span class="order-h">Diagram style:</span>
+      <button type="button" class="btn small" data-boxes="simple" aria-pressed="true">Simple boxes</button>
+      <button type="button" class="btn small" data-boxes="split" aria-pressed="false">Data | pointer boxes</button>
+    </div>
+    <p class="ms-note">Compare with the static array: here there is no <code>max</code> to test, top is &minus;1 (null) when the stack is empty, and each item needs extra memory for its pointer. See the <a href="../linked-list/">linked list page</a> for how the free list works.</p>
+  </section>
+  </div>
+
+  <section class="panel ws-panel" aria-labelledby="mv-h">
+    <h2 id="mv-h">Move the pointer, not the items</h2>
+    <div class="mistake">
+      <h3>Common mistake</h3>
+      <p>Many exam answers move the items in the array. <strong>A stack never moves its items.</strong> The bottom of the stack is always index 0, so a new item goes in the next space above the top, not at index 0 with everything shuffled up. When an item is popped, only <code>top</code> changes; the old value stays in the array until a later push overwrites it.</p>
+    </div>
+    <p><strong>Which is right?</strong> This stack uses <code>top</code> to point to the next free space.</p>
+    <div class="which-before"><table class="mini-arr"><thead><tr><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead><tbody><tr><td>A</td><td>B</td><td>C</td><td></td><td></td></tr></tbody><tfoot><tr><td></td><td></td><td></td><td class="t">&uarr; top</td><td></td></tr></tfoot></table></div>
+    <p><code>push("E")</code> is called. Which picture shows the stack afterwards? Choose one.</p>
+    <div data-which>
+      <div class="which-pick">
+        <button type="button" class="which-opt" data-ok="1" data-fb="E goes in the space top pointed to (index 3), then top goes up by 1. A, B and C have not moved.">
+          <strong>Picture A</strong><table class="mini-arr"><thead><tr><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead><tbody><tr><td>A</td><td>B</td><td>C</td><td>E</td><td></td></tr></tbody><tfoot><tr><td></td><td></td><td></td><td></td><td class="t">&uarr; top</td></tr></tfoot></table>
+        </button>
+        <button type="button" class="which-opt" data-fb="E has been put at index 0 and every other item shuffled up. The bottom of a stack never changes: the new item goes on the top, at the index top points to, and only top changes.">
+          <strong>Picture B</strong><table class="mini-arr"><thead><tr><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead><tbody><tr><td>E</td><td>A</td><td>B</td><td>C</td><td></td></tr></tbody><tfoot><tr><td></td><td></td><td></td><td></td><td class="t">&uarr; top</td></tr></tfoot></table>
+        </button>
+      </div>
+      <p class="which-fb" aria-live="polite"></p>
+    </div>
+    <p>Now <code>pop()</code> is called on the original stack (A, B, C). Which picture shows the stack afterwards?</p>
+    <div data-which>
+      <div class="which-pick">
+        <button type="button" class="which-opt" data-fb="The bottom item has gone and the others have moved down. A stack is last in, first out: pop takes the TOP item (C), and only top changes.">
+          <strong>Picture A</strong><table class="mini-arr"><thead><tr><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead><tbody><tr><td>B</td><td>C</td><td></td><td></td><td></td></tr></tbody><tfoot><tr><td></td><td></td><td class="t">&uarr; top</td><td></td><td></td></tr></tfoot></table>
+        </button>
+        <button type="button" class="which-opt" data-ok="1" data-fb="pop returns C and takes 1 from top. C is still in the array (shown faded) but it is not on the stack any more: the next push will overwrite it.">
+          <strong>Picture B</strong><table class="mini-arr"><thead><tr><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead><tbody><tr><td>A</td><td>B</td><td class="old">C</td><td></td><td></td></tr></tbody><tfoot><tr><td></td><td></td><td class="t">&uarr; top</td><td></td><td></td></tr></tfoot></table>
+        </button>
+      </div>
+      <p class="which-fb" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="panel ws-panel" aria-labelledby="ws-h">
+    <h2 id="ws-h">Exam practice: trace the stack</h2>
+    <div class="order-switch" role="group" aria-label="What top points to in this trace">
+      <span class="order-h">In this trace, top points to:</span>
+      <button type="button" class="btn small" data-trace-ver="free" aria-pressed="true">The next free space</button>
+      <button type="button" class="btn small" data-trace-ver="item" aria-pressed="false">The top item</button>
+    </div>
+    <p>A stack is stored in an array with <strong>max = 5</strong>, and <strong>top</strong> points to <strong id="trace-ver-text">the next free space</strong>. At the start it holds <strong>Red, Blue</strong> (Red at the bottom), so <strong>top = <span id="trace-top0">2</span></strong>. Show the stack after each operation, as you would in an exam: one item per box, bottom box first. Give the value of top, and anything printed or returned (output). Then press <strong>Check</strong>.</p>
+    <div class="snap-strip" id="trace-strip"></div>
+    <div class="ws-buttons">
+      <button type="button" class="btn small" id="trace-check">Check</button>
+      <button type="button" class="btn small" id="trace-clear">Clear</button>
+      <button type="button" class="btn small" id="trace-show">Show answers</button>
+      <button type="button" class="btn small" id="trace-load">Load this stack into the animation</button>
+      <span class="ws-result" id="trace-result" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="panel ws-panel" aria-labelledby="spot-h">
+    <h2 id="spot-h">Exam practice: read the code, then trace</h2>
+    <p>Exam questions use both versions of the top pointer, and the array often still holds <strong>old values</strong> left behind by earlier pops. You can't tell where the stack ends just by looking at the array: use the <strong>pointer</strong> and the <strong>code</strong>. For each case, decide what the pointer points to, then trace the operations.</p>
+    <div class="case-list" id="spot"></div>
+    <div class="ws-buttons">
+      <button type="button" class="btn small" id="spot-check">Check</button>
+      <button type="button" class="btn small" id="spot-clear">Clear</button>
+      <span class="ws-result" id="spot-result" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="panel ws-panel" aria-labelledby="calc-h">
+    <h2 id="calc-h">Exam practice: a stack calculator</h2>
+    <p>Theo writes a program that works out sums using a stack called <code>values</code>, which starts empty. The user enters one value at a time, and the program acts on each one:</p>
+    <table class="trace rules">
+      <colgroup><col class="rules-k"><col></colgroup>
+      <thead><tr><th scope="col">Value entered</th><th scope="col">Action</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">M</th><td>Pop two values. Multiply them. Push the result.</td></tr>
+        <tr><th scope="row">T</th><td>Pop two values. Take the first value popped away from the second. Push the result.</td></tr>
+        <tr><th scope="row">R</th><td>Pop one value. Output it. End the program.</td></tr>
+        <tr><th scope="row">Any other value</th><td>Push the value.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>(a) Show the stack after each input</h3>
+    <p>The inputs are <code>6 4 T 3 M</code>. The first one has been done for you.</p>
+    <div class="snap-strip" id="calc-strip"></div>
+    <div class="ws-buttons">
+      <button type="button" class="btn small" id="calc-check">Check</button>
+      <button type="button" class="btn small" id="calc-clear">Clear</button>
+      <button type="button" class="btn small" id="calc-show">Show answers</button>
+      <span class="ws-result" id="calc-result" aria-live="polite"></span>
+    </div>
+
+    <h3>(b) What is output?</h3>
+    <table class="trace" id="calc-out">
+      <thead><tr><th scope="col">Inputs (left to right)</th><th scope="col">Output</th></tr></thead>
+      <tbody>
+        <tr data-seq="5 7 M R"><td><code>5 7 M R</code></td><td><input type="text" autocomplete="off" aria-label="Output for 5 7 M R"></td></tr>
+        <tr data-seq="9 2 T 4 M R"><td><code>9 2 T 4 M R</code></td><td><input type="text" autocomplete="off" aria-label="Output for 9 2 T 4 M R"></td></tr>
+        <tr data-seq="3 8 2 T M 10 T R"><td><code>3 8 2 T M 10 T R</code></td><td><input type="text" autocomplete="off" aria-label="Output for 3 8 2 T M 10 T R"></td></tr>
+      </tbody>
+    </table>
+    <div class="ws-buttons">
+      <button type="button" class="btn small" id="calc-out-check">Check</button>
+      <span class="ws-result" id="calc-out-result" aria-live="polite"></span>
+    </div>
+
+    <h3>(c) Complete the program</h3>
+    <div class="gap-code" data-gaps>
+<pre>do
+    entry = input("Enter a value")
+    if entry == <input type="text" class="gap" data-ans="&quot;R&quot;|R" size="5" autocomplete="off" aria-label="Gap 1"> then
+        result = values.pop()
+        print(result)
+    elseif entry == "M" or entry == <input type="text" class="gap" data-ans="&quot;T&quot;|T" size="5" autocomplete="off" aria-label="Gap 2"> then
+        first = values.pop()
+        second = values.pop()
+        if entry == "M" then
+            values.push(<input type="text" class="gap" data-ans="first*second|second*first" size="14" autocomplete="off" aria-label="Gap 3">)
+        else
+            values.push(second - first)
+        endif
+    else
+        values.push(<input type="text" class="gap" data-ans="entry" size="7" autocomplete="off" aria-label="Gap 4">)
+    endif
+until entry == <input type="text" class="gap" data-ans="&quot;R&quot;|R" size="5" autocomplete="off" aria-label="Gap 5"></pre>
+      <div class="ws-buttons"><button type="button" class="btn small gap-check">Check gaps</button><span class="ws-result gap-result" aria-live="polite"></span></div>
+    </div>
+    <p class="ms-note"><strong>Python check:</strong> <code>input()</code> always gives a string. Pushing <code>"6"</code> and <code>"4"</code> and then multiplying would fail, so in Python you would push <code>int(entry)</code>.</p>
+
+    <h3>(d) Why does this break?</h3>
+    <p>If the user enters <code>7 T 2 M R</code>, the program does not work. Explain what goes wrong and why. <span class="marks">[3]</span></p>
+    <details class="calc-ms"><summary>Mark points</summary>
+      <ul>
+        <li>The stack underflows / the program tries to pop from an empty stack (and crashes)</li>
+        <li>When T is entered there is only one value (7) on the stack</li>
+        <li>T needs to pop two values, so the second pop has nothing to remove</li>
+        <li>The program does not check that the stack holds enough values before it pops</li>
+      </ul>
+    </details>
+
+    <h3>Run it</h3>
+    <p>Type any inputs, or pick one below, and watch the stack after each input.</p>
+    <form class="op-form" id="calc-run-form">
+      <label for="calc-seq" class="visually-hidden">Inputs</label>
+      <input type="text" id="calc-seq" value="6 4 T 3 M R" autocomplete="off" size="22">
+      <button type="submit" class="btn small">Run</button>
+      <button type="button" class="btn small" data-run="7 T 2 M R">Run the broken input</button>
+    </form>
+    <div class="snap-strip run" id="calc-run-strip"></div>
+    <p class="ws-result" id="calc-run-result" aria-live="polite"></p>
+  </section>
+
+  <section class="panel ws-panel" aria-labelledby="sq-h">
+    <h2 id="sq-h">Exam practice: stack or queue?</h2>
+    <p>For each situation, choose the data structure that fits best. Think: does the <strong>most recent</strong> item come out first (stack), or the item that has <strong>waited longest</strong> (queue)?</p>
+    <table class="trace which" id="sq">
+      <colgroup><col class="which-st"><col class="which-opt"><col class="which-opt"></colgroup>
+      <thead><tr><th scope="col">Situation</th><th scope="col">Stack</th><th scope="col">Queue</th></tr></thead>
+      <tbody>
+        <tr data-answer="stack"><th scope="row">The undo button in a drawing app</th><td><input type="radio" name="sq0" value="stack" aria-label="Stack"></td><td><input type="radio" name="sq0" value="queue" aria-label="Queue"></td></tr>
+        <tr data-answer="queue"><th scope="row">Print jobs sent to a shared printer</th><td><input type="radio" name="sq1" value="stack" aria-label="Stack"></td><td><input type="radio" name="sq1" value="queue" aria-label="Queue"></td></tr>
+        <tr data-answer="stack"><th scope="row">The back button in a web browser</th><td><input type="radio" name="sq2" value="stack" aria-label="Stack"></td><td><input type="radio" name="sq2" value="queue" aria-label="Queue"></td></tr>
+        <tr data-answer="queue"><th scope="row">Keys pressed before the program is ready to read them (keyboard buffer)</th><td><input type="radio" name="sq3" value="stack" aria-label="Stack"></td><td><input type="radio" name="sq3" value="queue" aria-label="Queue"></td></tr>
+        <tr data-answer="stack"><th scope="row">Remembering where to return to when one subroutine calls another</th><td><input type="radio" name="sq4" value="stack" aria-label="Stack"></td><td><input type="radio" name="sq4" value="queue" aria-label="Queue"></td></tr>
+        <tr data-answer="queue"><th scope="row">Customers waiting to speak to the next free call centre worker</th><td><input type="radio" name="sq5" value="stack" aria-label="Stack"></td><td><input type="radio" name="sq5" value="queue" aria-label="Queue"></td></tr>
+        <tr data-answer="stack"><th scope="row">Reversing the letters of a word</th><td><input type="radio" name="sq6" value="stack" aria-label="Stack"></td><td><input type="radio" name="sq6" value="queue" aria-label="Queue"></td></tr>
+        <tr data-answer="queue"><th scope="row">Nodes waiting to be visited in a breadth-first traversal</th><td><input type="radio" name="sq7" value="stack" aria-label="Stack"></td><td><input type="radio" name="sq7" value="queue" aria-label="Queue"></td></tr>
+      </tbody>
+    </table>
+    <div class="ws-buttons">
+      <button type="button" class="btn small" id="sq-check">Check</button>
+      <button type="button" class="btn small" id="sq-clear">Clear</button>
+      <span class="ws-result" id="sq-result" aria-live="polite"></span>
+    </div>
+    <p class="ms-note">In an exam, justify your choice: say which item comes out next and why that suits the situation. For example, the back button needs the page you visited <strong>most recently</strong>, so a stack (LIFO) fits.</p>
+  </section>
+
+  <section class="panel ws-panel" aria-labelledby="pz-h">
+    <h2 id="pz-h">Exam practice: put the code in order</h2>
+    <p>The lines of the <strong>pop</strong> function (top points to the next free space) have been mixed up. Use the arrows to move each line into the right place, then press <strong>Check</strong>. Indentation is shown to help you.</p>
+    <ol class="puzzle" id="puzzle"></ol>
+    <div class="ws-buttons">
+      <button type="button" class="btn small" id="pz-check">Check</button>
+      <button type="button" class="btn small" id="pz-shuffle">Shuffle again</button>
+      <span class="ws-result" id="pz-result" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="panel exam-q" aria-labelledby="exam-h">
+    <h2 id="exam-h">Exam-style questions</h2>
+    <p>These questions are written in the style of OCR's exam papers. Answer each one first, then open the mark points.</p>
+    <ol class="parts">
+      <li><span class="part">Q1</span><div>
+        <p>(a) A stack is described as a LIFO data structure. Explain what this means. <span class="marks">[1]</span></p>
+        <details><summary>Mark points</summary>
+          <ul><li>Last in, first out: the last item added (pushed) is the first item removed (popped)</li></ul>
+        </details>
+        <p>(b) A web browser uses a stack to store the pages a user has visited. Explain why a stack is a suitable data structure for the back button. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>Each page visited is pushed onto the stack</li>
+            <li>The back button needs the most recently visited page</li>
+            <li>That page is at the top, so it is popped first (LIFO)</li>
+          </ul>
+        </details>
+        <p>(c) Describe <strong>one</strong> difference between a stack and a queue. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 2. Make a full comparison: say what the stack does <strong>and</strong> what the queue does.</p>
+          <ul>
+            <li>A queue is FIFO / a stack is LIFO</li>
+            <li>A queue adds and removes data at different ends / a stack adds and removes at the same end</li>
+            <li>A queue needs two pointers / a stack needs one pointer</li>
+            <li>A queue can be circular / a stack can only be linear</li>
+          </ul>
+        </details>
+        <p>(d) State the purpose of the top pointer. <span class="marks">[1]</span></p>
+        <details><summary>Mark points</summary>
+          <ul><li>It points to the item at the top of the stack / the last item pushed / the next item that will be popped (or, in the other version, to the next free space)</li></ul>
+        </details>
+      </div></li>
+      <li><span class="part">Q2</span><div>
+        <p>A stack is stored in a static array. Describe the steps taken to pop an item from the stack. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 3.</p>
+          <ul>
+            <li>Check if the stack is empty (e.g. top pointer is &minus;1, or 0 if it points to the next free space)</li>
+            <li>If it is empty, return a suitable value (e.g. false) / give a warning</li>
+            <li>If not, take the data at the index the top pointer gives</li>
+            <li>Decrement the top pointer</li>
+          </ul>
+          <p class="ms-note">Say that the pointer changes. Don't describe moving or deleting the items in the array.</p>
+        </details>
+      </div></li>
+      <li><span class="part">Q3</span><div>
+        <p>A stack is stored in an array called <code>plates</code>. The variable <code>pointer</code> stores <strong>2</strong>, and the array holds:</p>
+        <table class="mini-stk q-stk" aria-label="Array plates, highest index first">
+          <tr><th scope="row">5</th><td></td></tr><tr><th scope="row">4</th><td></td></tr><tr><th scope="row">3</th><td></td></tr>
+          <tr><th scope="row">2</th><td class="in">9</td></tr><tr><th scope="row">1</th><td class="in">17</td></tr><tr><th scope="row">0</th><td class="in">4</td></tr>
+        </table>
+        <p>(a) State whether <code>pointer</code> points to the top item or to the next free space. Explain how you can tell. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul><li>The top item</li><li>The highest filled index is 2, and pointer = 2 (if it pointed to the next free space it would be 3)</li></ul>
+        </details>
+        <p>(b) The values 30 and then 6 are pushed onto the stack. Show the contents of the array and the value of <code>pointer</code> afterwards. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul><li>Stack contents: 4, 17, 9, 30, 6 in indexes 0 to 4</li><li>pointer = 4</li></ul>
+          <p class="ms-note">The items already in the stack don't move: new items go above them and only the pointer changes.</p>
+        </details>
+        <p>(c) Two items are then popped. State the values returned, in order. <span class="marks">[1]</span></p>
+        <details><summary>Mark points</summary>
+          <ul><li>6, then 30</li></ul>
+        </details>
+      </div></li>
+      <li><span class="part">Q4</span><div>
+        <p>A stack of web addresses is stored in an array called <code>history</code> with 50 elements, numbered from 0. The variable <code>topIndex</code> points to the <strong>top item</strong> and is &minus;1 when the stack is empty. Complete the function <code>push()</code>. Type in the gaps, then press <strong>Check gaps</strong>. <span class="marks">[4]</span></p>
+        <p class="ms-note">1 mark for each completed statement.</p>
+        <div class="gap-code" data-gaps>
+<pre>function push(newItem)
+    if topIndex == <input type="text" class="gap" data-ans="49" size="5" autocomplete="off" aria-label="Gap"> then
+        return false
+    else
+        topIndex = <input type="text" class="gap" data-ans="topIndex+1|1+topIndex" size="12" autocomplete="off" aria-label="Gap">
+        history[<input type="text" class="gap" data-ans="topIndex" size="9" autocomplete="off" aria-label="Gap">] = <input type="text" class="gap" data-ans="newItem" size="9" autocomplete="off" aria-label="Gap">
+        return true
+    endif
+endfunction</pre>
+          <div class="ws-buttons"><button type="button" class="btn small gap-check">Check gaps</button><span class="ws-result gap-result" aria-live="polite"></span></div>
+        </div>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li><code>49</code> (the last index: max &minus; 1)</li>
+            <li><code>topIndex + 1</code></li>
+            <li><code>topIndex</code></li>
+            <li><code>newItem</code></li>
+          </ul>
+        </details>
+      </div></li>
+      <li><span class="part">Q5</span><div>
+        <p>A stack of scores is stored in an array called <code>scores</code> with 30 elements, numbered from 0. The variable <code>nextFree</code> points to the <strong>next free space</strong>. Complete the function <code>push()</code>. <span class="marks">[4]</span></p>
+        <div class="gap-code" data-gaps>
+<pre>function push(<input type="text" class="gap" data-ans="value" size="7" autocomplete="off" aria-label="Gap">)
+    if <input type="text" class="gap" data-ans="nextFree" size="9" autocomplete="off" aria-label="Gap"> &lt; 30 then
+        scores[<input type="text" class="gap" data-ans="nextFree" size="9" autocomplete="off" aria-label="Gap">] = value
+        nextFree = nextFree + <input type="text" class="gap" data-ans="1" size="3" autocomplete="off" aria-label="Gap">
+        return true
+    else
+        return false
+    endif
+endfunction</pre>
+          <div class="ws-buttons"><button type="button" class="btn small gap-check">Check gaps</button><span class="ws-result gap-result" aria-live="polite"></span></div>
+        </div>
+        <details><summary>Mark points</summary>
+          <ul><li><code>value</code></li><li><code>nextFree</code></li><li><code>nextFree</code></li><li><code>1</code></li></ul>
+          <p class="ms-note">Compare with Q4: here the item is stored first, then the pointer moves, because nextFree already points to an empty space.</p>
+        </details>
+      </div></li>
+      <li><span class="part">Q6</span><div>
+        <p>The stack from Q4 is used again (<code>topIndex</code> is &minus;1 when empty). Write the function <code>pop()</code>. It returns the top item and updates <code>topIndex</code>. If the stack is empty it returns <code>false</code>. <span class="marks">[6]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point.</p>
+          <ul>
+            <li>Function <code>pop()</code> declared</li>
+            <li>Checks if the stack is empty&hellip;</li>
+            <li>&hellip;and returns <code>false</code> if it is</li>
+            <li>Otherwise accesses the data at <code>topIndex</code></li>
+            <li>Decrements <code>topIndex</code> before returning</li>
+            <li>Returns the data accessed</li>
+          </ul>
+          <pre class="model-code">function pop()
+    if topIndex == -1 then
+        return false
+    else
+        item = history[topIndex]
+        topIndex = topIndex - 1
+        return item
+    endif
+endfunction</pre>
+        </details>
+      </div></li>
+      <li><span class="part">Q7</span><div>
+        <p>A stack of whole numbers is stored in an array called <code>stack</code>. The variable <code>top</code> points to the next free space and <code>max</code> is the size of the array. Write a function <code>peek()</code> that returns the item at the top of the stack without removing it. If the stack is empty it should print a suitable message and return <code>false</code>. <span class="marks">[4]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 4.</p>
+          <ul>
+            <li>Function called <code>peek</code> with no parameters</li>
+            <li>Checks if the stack is empty: <code>if top == 0 then</code></li>
+            <li>If empty: prints a message and returns <code>false</code></li>
+            <li>Otherwise returns <code>stack[top-1]</code></li>
+            <li><code>top</code> is not changed</li>
+          </ul>
+          <pre class="model-code">function peek()
+    if top == 0 then
+        print("Stack is Empty")
+        return false
+    else
+        return stack[top-1]
+    endif
+endfunction</pre>
+        </details>
+      </div></li>
+      <li><span class="part">Q8</span><div>
+        <p>A program uses the stack and its <code>push()</code> and <code>pop()</code> functions to reverse a word. The user types 6 letters, one at a time, and each is pushed onto the stack. Once all 6 have been pushed, the program pops and outputs each letter. Write the main program. <span class="marks">[5]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 5.</p>
+          <ul>
+            <li>Loop 6 times&hellip;</li>
+            <li>&hellip;to take inputs&hellip;</li>
+            <li>&hellip;calling <code>push()</code> with each value input</li>
+            <li>Calling <code>pop()</code> for each pushed value&hellip;</li>
+            <li>&hellip;and outputting each value in the correct order</li>
+          </ul>
+          <pre class="model-code">for count = 0 to 5
+    push(input("Enter a letter"))
+next count
+for count = 0 to 5
+    print(pop())
+next count</pre>
+          <p class="ms-note">The loops must be complete and run the right number of times. In Python, <code>for count in range(0, 6)</code> runs 6 times.</p>
+        </details>
+      </div></li>
+      <li><span class="part">Q9</span><div>
+        <p><code>push()</code> returns <code>true</code> if the item was added and <code>false</code> if the stack was full. Write an algorithm that pushes the value <code>"Tea"</code> and outputs <code>"Saved"</code> if it worked or <code>"Stack full"</code> if it did not. <span class="marks">[4]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>Calls <code>push()</code> with the value <code>"Tea"</code>&hellip;</li>
+            <li>&hellip;storing or using the return value in selection&hellip;</li>
+            <li>&hellip;comparing it with true / false&hellip;</li>
+            <li>&hellip;outputting a suitable message if false and if true</li>
+          </ul>
+          <p class="ms-note">Compare with the Boolean values true and false, not the strings "true" and "false".</p>
+          <pre class="model-code">if push("Tea") == true then
+    print("Saved")
+else
+    print("Stack full")
+endif</pre>
+          <p class="ms-note">Don't call push twice (once to test and once to add): that would push the item twice.</p>
+        </details>
+      </div></li>
+      <li><span class="part">Q10</span><div>
+        <p>(a) Explain the difference between a static and a dynamic data structure. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>A static data structure has a fixed size, set when it is created / it cannot grow or shrink</li>
+            <li>A dynamic data structure can change size while the program runs / grows and shrinks as items are added and removed</li>
+          </ul>
+        </details>
+        <p>(b) A stack can be implemented using a static array. Give <strong>one</strong> disadvantage of this. <span class="marks">[1]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>The stack can become full (overflow) even if more memory is available</li>
+            <li>Memory is reserved for the whole array even when the stack is nearly empty</li>
+          </ul>
+        </details>
+      </div></li>
+    </ol>
+  </section>
+
+  <section class="subtopic" aria-labelledby="think-h">
+    <h2 id="think-h">Think about it</h2>
+    <ol>
+      <li>Push, pop and peek each take the same number of steps however many items are in the stack. What is their time complexity? Why does a stack never need to search?</li>
+      <li>The array reserves <strong>max</strong> spaces even when the stack is nearly empty. What is the space complexity? How does a dynamic stack (for example one built from a linked list) avoid this?</li>
+      <li>When an item is popped it is not wiped from the array: the old value is still there (shown faded). Why doesn't that matter? When will it be overwritten?</li>
+      <li>Switch what <strong>top</strong> points to. Which lines of push and pop swap places, and why does the full test change from <code>top == max</code> to <code>top == max - 1</code>?</li>
+      <li>A recursive function with no base case causes a <strong>stack overflow</strong>. Which stack is it, and what fills it up?</li>
+      <li><strong>Python check:</strong> if you forget the empty check, <code>stack[top-1]</code> with <code>top = 0</code> becomes <code>stack[-1]</code>. Python does not give an error: it returns the <strong>last</strong> item in the list. Why is that a dangerous bug? Also, Python's own list <code>append()</code> and <code>pop()</code> make a dynamic stack. Why might an exam still ask you to use a fixed-size array?</li>
+    </ol>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/cs-logo-full.svg" alt="Computer Science Department" width="188" height="40">
+    <p>Resources to support the OCR A-level Computer Science specification (H446). Always check the
+    <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
+  </div>
+</footer>
+<script src="../hide-code.js"></script>
+<script src="../which-right.js"></script>
+<script src="stack.js"></script>
+<script src="dyn-stack.js"></script>
+</body>
+</html>

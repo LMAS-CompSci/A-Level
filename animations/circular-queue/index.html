@@ -28,6 +28,70 @@
   <h1><span class="spec-code">1.4.2</span> Circular queue: enqueue() step by step</h1>
   <p class="lead">A circular queue stores its items in a fixed-size array. When the rear pointer reaches the last index, MOD sends it back to index 0 so freed slots at the start can be reused. Every step below is tied to the mark point it earns.</p>
 
+  <div class="anim-layout std-layout cq" id="anim-area">
+    <section class="panel vis-panel" aria-labelledby="vis-h">
+      <h2 id="vis-h" class="visually-hidden">Animation</h2>
+      <div class="controls" role="group" aria-label="Animation controls">
+        <button type="button" class="btn primary" id="play">Play</button>
+        <button type="button" class="btn" id="back" aria-label="Step back">◀ Step</button>
+        <button type="button" class="btn" id="forward" aria-label="Step forward">Step ▶</button>
+        <button type="button" class="btn" id="reset">Reset</button>
+        <label class="speed" for="speed">Speed
+          <input type="range" id="speed" min="1" max="5" step="1" value="3" aria-valuetext="Medium">
+        </label>
+        <button type="button" class="btn show-code" id="show-code" aria-controls="code-panel">Show code</button>
+      </div>
+      <div class="ops no-print" id="ops" role="group" aria-label="Jump to an operation"></div>
+      <div class="key-row">
+        <ul class="legend strip" aria-label="Key">
+          <li><span class="swatch cq-fill"></span> In queue</li>
+          <li><span class="swatch cq-empty"></span> Free (faded: old value)</li>
+          <li><span class="swatch cq-hot"></span> This step</li>
+          <li><span class="swatch cq-front"></span> front</li>
+          <li><span class="swatch cq-rear"></span> rear</li>
+        </ul>
+        <div class="view no-print" role="group" aria-label="Choose how the queue is drawn">
+          <button type="button" id="vS" aria-pressed="true">Array</button>
+          <button type="button" id="vC" aria-pressed="false">Circle</button>
+        </div>
+      </div>
+      <svg class="dial" id="dial" viewBox="0 0 400 400" role="img" aria-label="Six-slot circular queue drawn as a clock face"></svg>
+      <div class="strip" id="strip" role="img" aria-label="The same queue as an array">
+        <div class="mk f" id="mkF"><span>front</span></div>
+        <div class="mk r" id="mkR"><span>rear</span></div>
+        <div class="cells" id="cells"></div>
+        <div class="cq-idx" id="idx"></div>
+        <div class="wrapA" id="wrapA" aria-hidden="true"><div class="u"></div><p id="wrapT">MOD sends the pointer from [5] back to [0]</p></div>
+      </div>
+      <p class="cap" id="cap">The array as it sits in memory. The last index leads back to the first.</p>
+      <p class="calc" id="calc" aria-live="polite"></p>
+      <p class="status" id="say" aria-live="polite"></p>
+      <dl class="stats" id="vars"></dl>
+    </section>
+    <section class="panel code-panel" id="code-panel" aria-labelledby="code-h">
+      <div class="code-head">
+        <h2 id="code-h">OCR-style pseudocode</h2>
+        <button type="button" class="btn hide-code" id="hide-code" aria-controls="code-panel">Hide code</button>
+      </div>
+      <ol class="code" id="code" aria-label="Pseudocode. The current line is highlighted."></ol>
+      <div class="ms" id="ms"></div>
+    </section>
+  </div>
+
+  <section class="panel setup-panel no-print" aria-labelledby="setup-h">
+    <h2 id="setup-h">Try it yourself</h2>
+    <p class="kbd-help">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward, <kbd>R</kbd> reset, <kbd>C</kbd> hide or show the code. <span id="prog"></span></p>
+    <form class="custom-input" id="try-form">
+      <div>
+        <label for="item">Item to add (up to 3 characters)</label>
+        <input type="text" id="item" maxlength="3" value="H" autocomplete="off">
+      </div>
+      <button type="submit" class="btn" id="enq">enqueue()</button>
+      <button type="button" class="btn" id="deq">dequeue()</button>
+    </form>
+    <p class="ms-note">Your operations carry on from the current step. Fill the queue until enqueue reports "Queue is full", then dequeue and enqueue again to watch rear wrap round to index 0 and reuse a freed slot.</p>
+  </section>
+
   <section class="panel exam-q" aria-labelledby="q-h">
     <h2 id="q-h">Exam-style question</h2>
     <p>A school print server holds the jobs waiting to be printed in a circular queue. The queue is stored in an array with 6 spaces.</p>
@@ -39,67 +103,20 @@
     <p class="tip"><strong>Part (b)</strong> is the one the animation steps through. Students often miss the "is it full?" check and the MOD wrap. The mark points light up as each step is carried out.</p>
   </section>
 
-  <div class="anim-layout cq">
-    <section class="panel" aria-labelledby="vis-h">
-      <h2 id="vis-h">Animation</h2>
-
-      <div class="controls" role="group" aria-label="Animation controls">
-        <button type="button" class="btn primary" id="play">Play</button>
-        <button type="button" class="btn" id="back" aria-label="Step back">◀ Step</button>
-        <button type="button" class="btn" id="forward" aria-label="Step forward">Step ▶</button>
-        <button type="button" class="btn" id="reset">Reset</button>
-        <label class="speed" for="speed">Speed
-          <input type="range" id="speed" min="1" max="5" step="1" value="3" aria-valuetext="Medium">
-        </label>
-      </div>
-
-      <div class="ops no-print" id="ops" role="group" aria-label="Jump to an operation"></div>
-
-      <div class="view no-print" role="group" aria-label="Choose how the queue is drawn">
-        <button type="button" id="vS" aria-pressed="true">Straight array</button>
-        <button type="button" id="vC" aria-pressed="false">Circle</button>
-      </div>
-
-      <svg class="dial" id="dial" viewBox="0 0 400 400" role="img" aria-label="Six-slot circular queue drawn as a clock face"></svg>
-      <div class="strip" id="strip" role="img" aria-label="The same queue as an array">
-        <div class="mk f" id="mkF"><span>front</span></div>
-        <div class="mk r" id="mkR"><span>rear</span></div>
-        <div class="cells" id="cells"></div>
-        <div class="cq-idx" id="idx"></div>
-        <div class="wrapA" id="wrapA" aria-hidden="true"><div class="u"></div><p id="wrapT">MOD sends the pointer from [5] back to [0]</p></div>
-      </div>
-      <p class="cap" id="cap">The array as it sits in memory. The last index leads back to the first.</p>
-
-      <ul class="legend" aria-label="Key">
-        <li><span class="swatch cq-fill"></span> Slot in use</li>
-        <li><span class="swatch cq-empty"></span> Free slot</li>
-        <li><span class="swatch cq-hot"></span> Slot used by this step</li>
-        <li><span class="swatch cq-front"></span> front</li>
-        <li><span class="swatch cq-rear"></span> rear</li>
-      </ul>
-
-      <form class="custom-input no-print" id="try-form">
-        <div>
-          <label for="item">Try your own (up to 3 characters)</label>
-          <input type="text" id="item" maxlength="3" value="H" autocomplete="off">
-        </div>
-        <button type="submit" class="btn" id="enq">enqueue()</button>
-        <button type="button" class="btn" id="deq">dequeue()</button>
-        <p class="kbd-help">Your operations carry on from the current step.</p>
-      </form>
-    </section>
-
-    <section class="panel" aria-labelledby="code-h">
-      <h2 id="code-h">What is happening?</h2>
-      <p class="calc" id="calc" aria-live="polite"></p>
-      <p class="status" id="say" aria-live="polite"></p>
-      <dl class="stats" id="vars"></dl>
-      <h2>OCR-style pseudocode</h2>
-      <ol class="code" id="code" aria-label="Pseudocode. The current line is highlighted."></ol>
-      <div class="ms" id="ms"></div>
-      <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward, <kbd>R</kbd> reset. <span id="prog"></span></p>
-    </section>
+  <div class="mistake">
+    <h3>Common mistake: move the pointers, not the items</h3>
+    <p>A circular queue never moves its items. Dequeue only moves <code>front</code> on by 1, and enqueue only moves <code>rear</code> on by 1 and stores the new item there. When a pointer passes the last index, MOD sends it back to index 0, so the freed spaces at the start are reused. The items themselves stay where they were put. See the <a href="../queue/">linear queue page</a> for a "Which is right?" activity.</p>
   </div>
+
+  <section class="subtopic" aria-labelledby="think-h">
+    <h2 id="think-h">Think about it</h2>
+    <ol>
+      <li>What is the time complexity of enqueue and dequeue in a circular queue? Does it change as the queue gets longer? What is the space complexity?</li>
+      <li>A linear queue can report "full" when most of the array is empty. Why can't that happen here?</li>
+      <li>This version keeps a <code>size</code> variable. Why can't front and rear on their own tell a full queue from an empty one?</li>
+      <li><strong>Python check:</strong> <code>%</code> is Python's MOD. What does <code>(5 + 1) % 6</code> give, and why is that the line that makes the queue circular?</li>
+    </ol>
+  </section>
 
   <p class="no-print"><a href="../../component-01/1-4-data-types-structures.html#s1-4-2">Back to 1.4.2 Data structures</a></p>
 </main>
@@ -110,6 +127,7 @@
     <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
   </div>
 </footer>
+<script src="../hide-code.js"></script>
 <script src="circular-queue.js"></script>
 </body>
 </html>
