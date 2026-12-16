@@ -30,7 +30,7 @@
 
   <div class="am am-basket">
   <div class="intro"><p>Pick a rule, predict the counts, then step through the code. Press ✎ beside any basket to change what is in it, or add your own baskets. Each <code>if</code> asks a yes/no question about one basket. Watch the table light up as it answers.</p>
-  <div class="mod" id="mod">You have changed the basket data. The tracer, rule finder and Q3 now use your data. Q1 is still marked against the page 7 data. <button id="rst2" style="margin-left:6px">Back to page 7 data</button></div></div>
+  <div class="mod" id="mod">You have changed the basket data. The tracer, rule finder and Q3 now use your data. Q1 is still marked against the original data. <button id="rst2" style="margin-left:6px">Back to original data</button></div></div>
 <section class="panel" id="tracer">
   <h2>Trace the code</h2>
   <div class="ctrl">
@@ -117,9 +117,9 @@
   <div class="build">
     <h3>Add a basket</h3>
     <div class="chips" id="chips"></div>
-    <div class="row" style="margin-top:4px"><button class="primary" id="add">Add basket</button><button id="addjm">Quick add: Jam, Milk</button><button id="rst">Back to page 7 data</button></div>
+    <div class="row" style="margin-top:4px"><button class="primary" id="add">Add basket</button><button id="addjm">Quick add: Jam, Milk</button><button id="rst">Back to original data</button></div>
     
-    <div class="scroll"><table class="cmp"><thead><tr><th>Rule</th><th>Confidence (page 7)</th><th>Confidence (now)</th><th>Support (now)</th></tr></thead><tbody id="cmp"></tbody></table></div>
+    <div class="scroll"><table class="cmp"><thead><tr><th>Rule</th><th>Confidence (original)</th><th>Confidence (now)</th><th>Support (now)</th></tr></thead><tbody id="cmp"></tbody></table></div>
     <p class="hint" id="cmpn"></p>
   </div>
   <textarea id="q3a" aria-label="Your answer to Q3" placeholder="Your answer: 10 baskets are not enough because…"></textarea>

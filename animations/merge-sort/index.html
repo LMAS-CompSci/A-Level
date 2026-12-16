@@ -88,9 +88,9 @@
     <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward, <kbd>R</kbd> reset, <kbd>C</kbd> hide or show the code.</p>
     <div class="presets" role="group" aria-labelledby="presets-h">
       <p id="presets-h" class="presets-h">Lists from the exam questions below:</p>
-      <button type="button" class="btn small" data-list="2, 18, 6, 4, 12, 3" data-desc="1">K2: 2, 18, 6, 4, 12, 3 (descending)</button>
-      <button type="button" class="btn small" data-list="2, 12, 1, 9, 3, 5, 15, 7">P2: 2, 12, 1, 9, 3, 5, 15, 7</button>
-      <button type="button" class="btn small" data-list="sky, cloud, fluff, grass, window, ocean, fly">X2: sky, cloud, fluff … (words)</button>
+      <button type="button" class="btn small" data-list="5, 21, 9, 14, 30, 7" data-desc="1">Q1: 5, 21, 9, 14, 30, 7 (descending)</button>
+      <button type="button" class="btn small" data-list="8, 3, 11, 6, 2, 14, 5, 9">Q2: 8, 3, 11, 6, 2, 14, 5, 9</button>
+      <button type="button" class="btn small" data-list="river, apple, moon, desk, tiger, lamp, bird">Q3: river, apple, moon … (words)</button>
     </div>
     <p class="order-note"><strong>Row by row or follow the code?</strong> Both give the same result with the same comparisons. <em>Row by row</em> splits a whole row at a time, then merges a whole row at a time (pairs, then fours, and so on): this is how you draw it in the exam. The code is recursive, so the computer really works <em>depth first</em>: it sorts the whole left half before it even splits the right half. Choose <em>Follow the code</em> to see that order, with the call stack.</p>
     <p class="desc-toggle"><label><input type="checkbox" id="descending"> <span>Sort into descending order (line 16 uses <code>&gt;=</code>)</span></label></p>
@@ -142,97 +142,91 @@
   </section>
 
   <section class="panel exam-q" aria-labelledby="exam-h">
-    <h2 id="exam-h">Exam questions</h2>
-    <p>OCR has asked about merge sort in several papers. Answer each one first, then open OCR's mark scheme. Aim to hit the mark points exactly as written: don't rely on examiners accepting something close, because what is allowed changes from year to year.</p>
+    <h2 id="exam-h">Exam-style questions</h2>
+    <p>These questions are written in the style of OCR's exam papers. Answer each one first, then open the mark points. Aim to hit the mark points exactly as written: don't rely on examiners accepting something close.</p>
     <ol class="parts">
-      <li><span class="part">K2</span><div>
-        <p class="source">OCR H446/02 June 2019, Q5(a) and (b)</p>
-        <p>A 1-dimensional array stores the data <code>2, 18, 6, 4, 12, 3</code> (indexes 0 to 5).</p>
-        <p>(a) The array needs sorting into descending order. Describe how a merge sort would sort the given array into descending order. <span class="marks">[6]</span></p>
-        <button type="button" class="btn small" data-load="2, 18, 6, 4, 12, 3" data-desc="1">Load this list (descending)</button>
-        <details><summary>Mark scheme</summary>
+      <li><span class="part">Q1</span><div>
+        <p>A 1-dimensional array stores the data <code>5, 21, 9, 14, 30, 7</code> (indexes 0 to 5).</p>
+        <p>(a) The array needs sorting into descending order. Describe how a merge sort would sort this array into descending order. <span class="marks">[6]</span></p>
+        <button type="button" class="btn small" data-load="5, 21, 9, 14, 30, 7" data-desc="1">Load this list (descending)</button>
+        <details><summary>Mark points</summary>
           <p class="ms-rule">1 mark per point, to a maximum of 6. A description that is not applied to this data, or a diagram with no description, gets a maximum of 4. So describe the steps <strong>and</strong> use the numbers from the question.</p>
           <ul>
-          <li>Splits the list in half repeatedly&hellip;</li>
-          <li>&hellip;until it is in independent arrays / elements, e.g. 2, 18, 6, 4, 12, 3</li>
-          <li>Compare the first two items (index 0 and 1), e.g. 2, 18&hellip;</li>
-          <li>&hellip;and combine to create a new array in descending order, i.e. 18, 2</li>
-          <li>Repeat with indexes 2 and 3 (6, 4), then 4 and 5 (12, 3)</li>
-          <li>Compare the first element in the first two new arrays&hellip;</li>
-          <li>&hellip;choose the largest element, writing this to the new array first&hellip;</li>
-          <li>&hellip;repeat until no elements are left</li>
-          <li>Combine the two remaining lists into one list</li>
+          <li>Split the list in half repeatedly&hellip;</li>
+          <li>&hellip;until each item is in its own list: 5, 21, 9, 14, 30, 7</li>
+          <li>Compare the first two items (index 0 and 1), 5 and 21&hellip;</li>
+          <li>&hellip;and combine them into a new list in descending order: 21, 5</li>
+          <li>Repeat with 14 and 30 to give 30, 14 (9 and 7 are each on their own)</li>
+          <li>Compare the first item in each of the two lists being merged&hellip;</li>
+          <li>&hellip;choose the larger item and write it to the new list first&hellip;</li>
+          <li>&hellip;repeat until no items are left: 21, 9, 5 and 30, 14, 7</li>
+          <li>Merge the two remaining lists into one list: 30, 21, 14, 9, 7, 5</li>
         </ul>
-        <div class="exam-diagram" data-diagram="2, 18, 6, 4, 12, 3" data-diagram-desc="1"></div></details>
-        <p>(b) An insertion sort can be used to sort the array instead of a merge sort. Explain why an insertion sort might use less memory than a merge sort. <span class="marks">[2]</span></p>
-        <details><summary>Mark scheme</summary>
+        <div class="exam-diagram" data-diagram="5, 21, 9, 14, 30, 7" data-diagram-desc="1"></div></details>
+        <p>(b) Explain why a merge sort may need more memory than an insertion sort when sorting this array. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
           <p class="ms-rule">1 mark per point.</p>
           <ul>
-          <li>Merge sort might create a new array each time it splits and merges / it is often implemented recursively, which places additional data on the stack</li>
-          <li>Insertion sort does not use any additional arrays / insertion sort is an in-place algorithm</li>
+          <li>Merge sort creates new arrays when it splits and merges / it is usually recursive, so each call adds data to the stack</li>
+          <li>Insertion sort does not need any extra arrays / it sorts the array in place</li>
         </ul></details>
       </div></li>
-      <li><span class="part">P2</span><div>
-        <p class="source">OCR H446/02 June 2022, Q3(c)</p>
-        <p>One section of <code>numberArray</code> is: <code>2, 12, 1, 9, 3, 5, 15, 7</code>. Show how a merge sort will sort this section of the array <code>numberArray</code> into ascending numerical order. <span class="marks">[4]</span></p>
-        <button type="button" class="btn small" data-load="2, 12, 1, 9, 3, 5, 15, 7">Load this list</button>
-        <details><summary>Mark scheme</summary>
+      <li><span class="part">Q2</span><div>
+        <p>An array holds the data <code>8, 3, 11, 6, 2, 14, 5, 9</code>. Show how a merge sort will sort this array into ascending numerical order. <span class="marks">[4]</span></p>
+        <button type="button" class="btn small" data-load="8, 3, 11, 6, 2, 14, 5, 9">Load this list</button>
+        <details><summary>Mark points</summary>
           <p class="ms-rule">1 mark for each stage shown. Show <strong>every</strong> stage: the final sorted list on its own does not earn the last mark.</p>
           <ul>
-          <li>Splitting into individual items: 2 &nbsp;12 &nbsp;1 &nbsp;9 &nbsp;3 &nbsp;5 &nbsp;15 &nbsp;7</li>
-          <li>Combining in pairs: 2 12 &nbsp;&nbsp;1 9 &nbsp;&nbsp;3 5 &nbsp;&nbsp;7 15</li>
-          <li>Merge pairs: 1 2 9 12 &nbsp;&nbsp;3 5 7 15</li>
-          <li>Merge for final: 1 2 3 5 7 9 12 15</li>
+          <li>Splitting into individual items: 8 &nbsp;3 &nbsp;11 &nbsp;6 &nbsp;2 &nbsp;14 &nbsp;5 &nbsp;9</li>
+          <li>Combining in pairs: 3 8 &nbsp;&nbsp;6 11 &nbsp;&nbsp;2 14 &nbsp;&nbsp;5 9</li>
+          <li>Merging the pairs: 3 6 8 11 &nbsp;&nbsp;2 5 9 14</li>
+          <li>Final merge: 2 3 5 6 8 9 11 14</li>
         </ul>
-        <p class="ms-note">Our diagram also shows the splitting rows in between. Drawing them is a good habit.</p>
-        <div class="exam-diagram" data-diagram="2, 12, 1, 9, 3, 5, 15, 7"></div></details>
+        <div class="exam-diagram" data-diagram="8, 3, 11, 6, 2, 14, 5, 9"></div></details>
       </div></li>
-      <li><span class="part">X2</span><div>
-        <p class="source">OCR H446/02 June 2026, Q3(a)</p>
-        <p>Show how a merge sort will put the given data into <strong>ascending</strong> alphabetical order: <code>sky, cloud, fluff, grass, window, ocean, fly</code>. <span class="marks">[3]</span></p>
-        <button type="button" class="btn small" data-load="sky, cloud, fluff, grass, window, ocean, fly">Load this list</button>
-        <details><summary>Mark scheme</summary>
+      <li><span class="part">Q3</span><div>
+        <p>Show how a merge sort will put this data into <strong>ascending</strong> alphabetical order: <code>river, apple, moon, desk, tiger, lamp, bird</code>. <span class="marks">[3]</span></p>
+        <button type="button" class="btn small" data-load="river, apple, moon, desk, tiger, lamp, bird">Load this list</button>
+        <details><summary>Mark points</summary>
           <p class="ms-rule">1 mark each. When you split into single items, keep them in the <strong>original order</strong>.</p>
           <ul>
-          <li>Splitting the data into individual items: sky &nbsp;cloud &nbsp;fluff &nbsp;grass &nbsp;window &nbsp;ocean &nbsp;fly</li>
-          <li>Rejoining in pairs in order (leaving 1 item separate): cloud-sky &nbsp;&nbsp;fluff-grass &nbsp;&nbsp;ocean-window &nbsp;&nbsp;fly</li>
-          <li>Repeated rejoining until in order: cloud-fluff-grass-sky &nbsp;&nbsp;fly-ocean-window, then cloud-fluff-fly-grass-ocean-sky-window</li>
+          <li>Splitting the data into individual items: river &nbsp;apple &nbsp;moon &nbsp;desk &nbsp;tiger &nbsp;lamp &nbsp;bird</li>
+          <li>Rejoining in pairs in order (leaving 1 item on its own): apple-river &nbsp;&nbsp;desk-moon &nbsp;&nbsp;lamp-tiger &nbsp;&nbsp;bird</li>
+          <li>Repeated rejoining until in order: apple-desk-moon-river &nbsp;&nbsp;bird-lamp-tiger, then apple-bird-desk-lamp-moon-river-tiger</li>
         </ul>
-        <div class="exam-diagram" data-diagram="sky, cloud, fluff, grass, window, ocean, fly"></div></details>
+        <div class="exam-diagram" data-diagram="river, apple, moon, desk, tiger, lamp, bird"></div></details>
       </div></li>
-      <li><span class="part">R2</span><div>
-        <p class="source">OCR H446/02 June 2023, Q7(c)</p>
-        <p>(i) Describe how a merge sort works. <span class="marks">[5]</span></p>
+      <li><span class="part">Q4</span><div>
+        <p>(a) Describe the stages of a merge sort. <span class="marks">[5]</span></p>
         <button type="button" class="btn small" data-jump="2">Show me in the animation</button>
-        <details><summary>Mark scheme</summary>
+        <details><summary>Mark points</summary>
           <p class="ms-rule">1 mark each, to a maximum of 5.</p>
           <ul>
-          <li>The data list is split into two lists</li>
-          <li>These sublists continue to be (recursively) split&hellip;</li>
-          <li>&hellip;until each sublist is one item</li>
-          <li>The first element in two different sublists is compared&hellip;</li>
-          <li>&hellip;the smaller item is then selected&hellip;</li>
+          <li>The list is split into two lists</li>
+          <li>These lists continue to be (recursively) split&hellip;</li>
+          <li>&hellip;until each list holds one item</li>
+          <li>The first items of two lists are compared&hellip;</li>
+          <li>&hellip;the smaller item is selected&hellip;</li>
           <li>&hellip;and written to a new list</li>
-          <li>&hellip;until both sublists are fully merged</li>
-          <li>Repeated until all sorted sublists are recombined</li>
+          <li>&hellip;until both lists are fully merged</li>
+          <li>This repeats until all the sorted lists are combined into one</li>
         </ul></details>
-        <p>(ii) Give <strong>one</strong> benefit and <strong>one</strong> drawback of the programmer using a merge sort instead of a bubble sort. <span class="marks">[2]</span></p>
-        <details><summary>Mark scheme</summary>
-          <p class="ms-rule">1 mark for a benefit, 1 mark for a drawback.</p>
-          <p>Benefit, e.g.</p><ul>
-          <li>More efficient time complexity (for large data sets) / takes fewer steps to sort the data</li>
+        <p>(b) State <strong>one</strong> advantage and <strong>one</strong> disadvantage of using a merge sort rather than a bubble sort to sort a large data set. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark for an advantage, 1 mark for a disadvantage.</p>
+          <p>Advantage, e.g.</p><ul>
+          <li>Better time complexity for large data sets / takes fewer steps to sort the data</li>
           <li>Time complexity O(n log n), rather than O(n&sup2;)</li>
           <li>Uses divide and conquer</li>
-          <li>Can apply concurrent processing to reduce sorting time</li>
-          </ul><p>Drawback, e.g.</p><ul>
-          <li>More difficult to implement / needs more complex code</li>
-          <li>Less efficient space complexity / uses more memory with more data items</li>
-          <li>Space complexity of O(n) / linear, rather than O(1) / constant</li>
-          <li>Merge sort is always O(n log n), whereas the best case for bubble sort is O(n)</li>
+          <li>The halves can be sorted at the same time (concurrent processing)</li>
+          </ul><p>Disadvantage, e.g.</p><ul>
+          <li>Harder to program / needs more complex code</li>
+          <li>Worse space complexity / uses more memory as the data set grows</li>
+          <li>Space complexity O(n), rather than O(1)</li>
+          <li>Merge sort is always O(n log n), but bubble sort's best case is O(n)</li>
         </ul></details>
       </div></li>
     </ol>
-    <p class="ms-note">Mark points from OCR's published mark schemes.</p>
   </section>
 
   <p class="no-print"><a href="../../component-02/2-3-algorithms.html#s2-3-1">Back to 2.3.1 Algorithms</a></p>

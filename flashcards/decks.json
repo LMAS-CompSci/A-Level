@@ -2780,22 +2780,22 @@
     {
      "img": "cards/2.3.1c/03.webp",
      "qt": "Describe the steps involved in a breadth-first traversal + state the data structure used",
-     "at": "Uses a queue data structure to perform the traversal\n- Visit root node\n- Visit all direct children\n- Visit all children of first child\n- Repeat three points for each child visited"
+     "at": "Uses a queue data structure to perform the traversal\n- 1. Visit root node\n- 2. Visit all direct children (left to right)\n- 3. Visit all children of first child, then all children of the second child, and so on\n- 4. Repeat for each level down, until every node has been visited"
     },
     {
      "img": "cards/2.3.1c/04.webp",
      "qt": "Describe the steps involved in a depth-first traversal + state the data structure used",
-     "at": "Uses a stack data structure to perform the traversal\n- Traverse the left subtree\n- Traverse the right subtree\n- Visit the root node\n- Repeat three points for each child visited"
+     "at": "Uses a stack data structure to perform the traversal\n- 1. Traverse the left subtree\n- 2. Traverse the right subtree\n- 3. Visit the root node\n- 4. Repeat steps 1 to 3 for each child visited"
     },
     {
      "img": "cards/2.3.1c/05.webp",
      "qt": "In what situation would a depth-first traversal be chosen over a breadth-first traversal?",
-     "at": "Depth\n- Requires less memory than breadth first search.\n- Quicker than breadth if you are looking at deep parts of tree\nBreadth\n- Is more efficient when the data searched for is closer to the root."
+     "at": "Depth\n- Usually needs less memory, because it stores one path rather than a whole level.\n- Reaches deep nodes sooner.\nBreadth\n- Finds items near the root sooner.\n- Finds the shortest route in an unweighted graph."
     },
     {
      "img": "cards/2.3.1c/06.webp",
      "qt": "How does a depth-first (post-order) traversal use a stack for backtracking?",
-     "at": "- Push each node onto the stack (starting with root node) when it is first found\n- Continue doing this until a leaf node is reached and mark that node as visited\n- Pop the stack to backtrack to the parent node:\n if that node has an unvisited child, selecte it\n if that node has no unvisited children, pop the stack again to backtrack\n repeat until all nodes have been marked as visited"
+     "at": "- Push each node onto the stack (starting with root node) when it is first found\n- Continue doing this until a leaf node is reached, mark that node as visited (output it) and pop it off the stack\n- This backtracks to the parent node, now on top of the stack:\n if that node has an unvisited child, select it (push it)\n if that node has no unvisited children, mark it as visited (output it) and pop the stack again to backtrack\n- Repeat until all nodes have been marked as visited"
     },
     {
      "img": "cards/2.3.1c/07.webp",

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary search trees | A-Level Computer Science resources</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../animation.css">
+<link rel="stylesheet" href="bst.css">
+</head>
+<body data-mode="search">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../index.html"><img src="../../assets/img/cs-logo.svg" alt="" width="46" height="46"><span class="site-name">Computer Science<span>A-Level resources · OCR H446</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../component-01/index.html">Component 01</a></li>
+      <li><a href="../../component-02/index.html">Component 02</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap c01">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-01/index.html">Component 01</a></li><li><a href="../../component-01/1-4-data-types-structures.html">1.4 Data types, data structures and algorithms</a></li><li aria-current="page">Binary search trees</li></ol></nav>
+
+  <h1><span class="spec-code">1.4.2</span> Binary search trees</h1>
+  <p class="lead">In a <strong>binary search tree</strong> every node has at most two children. Everything in a node's <strong>left</strong> subtree is smaller than it, and everything in its <strong>right</strong> subtree is bigger. Watch how a value is <strong>searched for</strong>, <strong>added</strong> and <strong>removed</strong>, and how the same tree is stored in a 2D array of left pointers, data and right pointers.</p>
+
+  <div class="version-tabs" role="tablist" aria-label="Operation">
+    <button type="button" role="tab" id="tab-search" class="version-tab" aria-selected="true" aria-controls="anim-area">Search<span>Left if smaller, right if bigger</span></button>
+    <button type="button" role="tab" id="tab-add" class="version-tab" aria-selected="false" aria-controls="anim-area" tabindex="-1">Add a node<span>Find the empty space it belongs in</span></button>
+    <button type="button" role="tab" id="tab-remove" class="version-tab" aria-selected="false" aria-controls="anim-area" tabindex="-1">Remove a node<span>Leaf, one child or two children</span></button>
+  </div>
+
+  <div class="anim-layout std-layout" id="anim-area" role="tabpanel" aria-labelledby="tab-search">
+    <section class="panel vis-panel" aria-labelledby="vis-h">
+      <h2 id="vis-h" class="visually-hidden">Animation</h2>
+      <div class="controls" role="group" aria-label="Animation controls">
+        <button type="button" class="btn primary" id="play">Play</button>
+        <button type="button" class="btn" id="back" aria-label="Step back">◀ Step</button>
+        <button type="button" class="btn" id="forward" aria-label="Step forward">Step ▶</button>
+        <button type="button" class="btn" id="reset">Reset</button>
+        <label class="speed" for="speed">Speed
+          <input type="range" id="speed" min="1" max="5" step="1" value="3" aria-valuetext="Medium">
+        </label>
+        <button type="button" class="btn show-code" id="show-code" aria-controls="code-panel">Show code</button>
+      </div>
+
+      <div class="op-bar" id="op-bar">
+        <form id="op-form" class="op-form">
+          <label for="op-value" id="op-label">Search for</label>
+          <input type="text" id="op-value" autocomplete="off" size="7">
+          <button type="submit" class="btn small" id="op-go">Search</button>
+          <span class="op-error" id="op-error" aria-live="polite"></span>
+        </form>
+      </div>
+
+      <ul class="legend strip" aria-label="Key">
+        <li><span class="swatch path"></span> Checked on the way</li>
+        <li><span class="swatch current"></span> Current node</li>
+        <li><span class="swatch found"></span> <span data-only="search">Found</span><span data-only="add">New node</span><span data-only="remove">Being removed</span></li>
+        <li><span class="swatch idx">3</span> Index in the array</li>
+      </ul>
+      <div class="bst-stage" id="stage" role="img" aria-label="Binary search tree"></div>
+
+      <div class="arr-box">
+        <p class="ds-title">Stored in a 2D array <span class="root-ptr">root = <output id="root-ptr">0</output></span> <span class="arr-note">&minus;1 means null (no child)</span></p>
+        <div class="arr-scroll"><table class="arr" id="arr" aria-label="The tree stored in an array"></table></div>
+      </div>
+
+      <p class="status" id="status" aria-live="polite"></p>
+      <dl class="stats">
+        <div><dt>Nodes checked</dt><dd id="stat-checked">0</dd></div>
+        <div><dt>Nodes</dt><dd id="stat-n">0</dd></div>
+        <div><dt>Levels</dt><dd id="stat-levels">0</dd></div>
+        <div><dt>Step</dt><dd id="stat-step">0</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel code-panel" id="code-panel" aria-labelledby="code-h">
+      <div class="code-head">
+        <h2 id="code-h">OCR-style pseudocode</h2>
+        <button type="button" class="btn hide-code" id="hide-code" aria-controls="code-panel">Hide code</button>
+      </div>
+      <p class="code-note" id="code-note"></p>
+      <ol class="code" id="code" aria-label="Pseudocode. The current line is highlighted."></ol>
+      <h3 class="main-h" data-only-not="remove">Main program</h3>
+      <ol class="code main-code" id="main-code" aria-label="Main program"></ol>
+    </section>
+  </div>
+
+  <section class="panel setup-panel no-print" aria-labelledby="setup-h">
+    <h2 id="setup-h">Try it yourself</h2>
+    <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward, <kbd>R</kbd> reset, <kbd>C</kbd> hide or show the code. Type a value in the box above the tree and press the button to run it. Once a change has played to the end, it stays in the tree, so you can keep adding and removing.</p>
+
+    <div class="presets" role="group" aria-labelledby="presets-h">
+      <h3 id="presets-h">Start again with a tree</h3>
+      <p>The values are added one at a time, in the order shown. <strong>The order matters.</strong></p>
+      <button type="button" class="btn small" data-build="50, 30, 70, 20, 40, 60, 80">Balanced: 50, 30, 70, 20, 40, 60, 80</button>
+      <button type="button" class="btn small" data-build="20, 30, 40, 50, 60, 70, 80">Same values, sorted order</button>
+      <button type="button" class="btn small" data-build="Mango, Fig, Plum, Apple, Kiwi, Pear, Date, Lime, Grape">Fruit</button>
+      <button type="button" class="btn small" id="random">Random</button>
+    </div>
+    <form class="custom" id="custom-form">
+      <label for="custom">Or type your own values (2 to 15, all numbers or all words):</label>
+      <div class="predict-row">
+        <input type="text" id="custom" autocomplete="off" placeholder="e.g. 45, 12, 78, 33">
+        <button type="submit" class="btn">Build tree</button>
+      </div>
+      <p class="op-error" id="custom-error" aria-live="polite"></p>
+    </form>
+    <p class="ms-note">Try the balanced tree, then the same values in sorted order. Search for 80 in each and compare <strong>Nodes checked</strong> and <strong>Levels</strong>.</p>
+  </section>
+
+  <section class="panel ws-panel" aria-labelledby="ws-h">
+    <h2 id="ws-h">Exam practice: draw the tree from the array</h2>
+    <p>Exam questions often give a binary search tree stored in a 2D array and ask you to draw it. <strong>Start at the root pointer and follow the pointers.</strong> Do not add the rows in index order: the array order is not the tree order. Type each value into its box. Leave a box empty if there is no node there. Then press <strong>Check</strong>.</p>
+    <div class="ws-grid">
+      <div>
+        <p class="root-line">root = <strong>4</strong></p>
+        <table class="arr ws-arr" id="ws-arr" aria-label="Array: index, left pointer, data, right pointer"></table>
+      </div>
+      <div class="slots" id="slots"></div>
+    </div>
+    <div class="ws-buttons">
+      <button type="button" class="btn small" id="ws-check">Check</button>
+      <button type="button" class="btn small" id="ws-clear">Clear</button>
+      <button type="button" class="btn small" id="ws-show">Show answers</button>
+      <button type="button" class="btn small" id="ws-load">Load this tree into the animation</button>
+      <span class="ws-result" id="ws-result" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="panel exam-q" aria-labelledby="exam-h">
+    <h2 id="exam-h">Exam-style questions</h2>
+    <p>These questions are written in the style of OCR's exam papers. Answer each one first, then open the mark points.</p>
+    <ol class="parts">
+      <li><span class="part">Q1</span><div>
+        <p>Use the tree stored in the array in <strong>Exam practice</strong> above.</p>
+        <p>(a) Draw the binary search tree stored in the array. <span class="marks">[4]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point. Every node must be in the right place, linked to the right parent.</p>
+          <ul>
+            <li>Mango at the root</li>
+            <li>Fig as Mango's left child, Plum as Mango's right child</li>
+            <li>Apple and Kiwi as Fig's left and right children, Pear as Plum's left child</li>
+            <li>Date as Apple's right child, Grape and Lime as Kiwi's left and right children</li>
+          </ul>
+        </details>
+        <p>(b) State how many nodes are checked when the tree is searched for Lime. <span class="marks">[1]</span></p>
+        <details><summary>Mark points</summary>
+          <ul><li>4 (Mango, Fig, Kiwi, Lime)</li></ul>
+        </details>
+        <p>(c) Kiwi is removed from the tree. Describe how the tree and the array change. <span class="marks">[3]</span></p>
+        <button type="button" class="btn small" id="q1c-show">Show me in the animation</button>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 3.</p>
+          <ul>
+            <li>Kiwi has two children, so it is replaced by the smallest value in its right subtree</li>
+            <li>That value is Lime</li>
+            <li>Lime is copied into Kiwi's place (index 8)</li>
+            <li>Lime's old node is removed: the right pointer at index 8 is set to &minus;1 / null</li>
+            <li>Index 2 is now free to be reused</li>
+          </ul>
+        </details>
+      </div></li>
+      <li><span class="part">Q2</span><div>
+        <p>Describe how a new value is added to a binary search tree. <span class="marks">[4]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 4.</p>
+          <ul>
+            <li>Start at the root</li>
+            <li>Compare the new value with the value in the current node</li>
+            <li>If it is smaller, follow the left pointer. If it is bigger, follow the right pointer</li>
+            <li>Repeat until the pointer to follow is null (an empty space is found)</li>
+            <li>Store the new value in a free space, with null left and right pointers</li>
+            <li>Set that pointer (in the last node checked) to point to the new node</li>
+          </ul>
+        </details>
+      </div></li>
+      <li><span class="part">Q3</span><div>
+        <p>The values 15, 25, 35, 45, 55, 65 are added, in that order, to an empty binary search tree.</p>
+        <button type="button" class="btn small" data-build-q="15, 25, 35, 45, 55, 65">Load this tree</button>
+        <p>(a) Explain why searching this tree is inefficient. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 3.</p>
+          <ul>
+            <li>Each value is bigger than the last, so every node only has a right child</li>
+            <li>The tree is unbalanced: it is like a linked list</li>
+            <li>A search may have to check every node: up to n checks, O(n)</li>
+            <li>A balanced tree halves the nodes left to check at each step: O(log n)</li>
+          </ul>
+        </details>
+        <p>(b) Suggest an order for adding the same six values that would give a better tree. <span class="marks">[1]</span></p>
+        <details><summary>Mark points</summary>
+          <ul><li>Any order that adds a middle value first, then the middle of each half, e.g. 35, 15, 55, 25, 45, 65</li></ul>
+        </details>
+      </div></li>
+      <li><span class="part">Q4</span><div>
+        <p>A binary search tree stores whole numbers in ascending order.</p>
+        <p>(a) Define the terms <strong>root node</strong> and <strong>leaf node</strong>. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>Root node: the node at the top of the tree, the only node with no parent (the first node added)</li>
+            <li>Leaf node: a node with no children</li>
+          </ul>
+        </details>
+        <p>(b) The tree is stored in a 2D array. State why some pointers in the array are &minus;1. <span class="marks">[1]</span></p>
+        <details><summary>Mark points</summary>
+          <ul><li>&minus;1 means null: there is no child in that direction / the end of that branch</li></ul>
+        </details>
+        <p>(c) Give <strong>two</strong> features of a binary search tree. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 2.</p>
+          <ul>
+            <li>Each node has at most two children (a left child and a right child)</li>
+            <li>Values in a node's left subtree are smaller than the node</li>
+            <li>Values in a node's right subtree are bigger than the node</li>
+            <li>The nodes are joined by pointers</li>
+          </ul>
+        </details>
+        <p>(d) Give <strong>one</strong> advantage of storing the values in a binary search tree instead of a 1D array. <span class="marks">[1]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>Faster to search: each check rules out a whole subtree, so not every item is checked (O(log n) when balanced)</li>
+            <li>New values can be added in order without moving the other values along</li>
+          </ul>
+        </details>
+      </div></li>
+      <li><span class="part">Q5</span><div>
+        <p>A delivery company stores parcels in a binary search tree, ordered by their delivery slot number. A parcel with the <strong>same</strong> slot number as a parcel already in the tree is treated as having a <strong>higher</strong> slot number, so it goes to the right. For example, parcel W has the same slot as parcel P, so it was placed in P's right subtree.</p>
+        <div class="q-tree" id="parcel-tree" role="img" aria-label="Parcel P slot 8 is the root. P's left child is Q slot 4 and its right child is R slot 12. Q's children are S slot 2 and T slot 6. R's children are U slot 10 and V slot 14. U's left child is W slot 8."></div>
+        <p>Show the tree after these parcels are added, in this order: X with slot 13, Y with slot 8, Z with slot 9. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>X (13): left child of V (14)</li>
+            <li>Y (8): right child of W (8)</li>
+            <li>Z (9): right child of Y (8)</li>
+          </ul>
+          <p class="ms-note">Each new parcel starts at the root. Y goes right at P (8 is not smaller than 8), left at R and U, then right at W. Z follows the same path, then goes right at Y.</p>
+        </details>
+      </div></li>
+    </ol>
+  </section>
+
+  <section class="subtopic" aria-labelledby="think-h">
+    <h2 id="think-h">Think about it</h2>
+    <ol>
+      <li>Searching checks one node on each level, so the worst case is the number of levels. For a balanced tree of n nodes that is about log<sub>2</sub> n, so search is <strong>O(log n)</strong>. Build the sorted tree and search for 80. Why is the worst case now <strong>O(n)</strong>? What is the best case, and when does it happen?</li>
+      <li>Adding a node follows the same path as a search. What is the time complexity of adding a node to a balanced tree? To the sorted tree?</li>
+      <li>A binary search on a sorted array is also O(log n). Why might a binary search tree be a better choice when values are added and removed often? (Think about what has to move in an array.)</li>
+      <li>Each node stores two pointers as well as its data. What is the space complexity of a binary search tree? After a few removals, what happens to the free rows in the array, and how does adding a node reuse them?</li>
+      <li>When a node with two children is removed, it is replaced by the smallest value in its right subtree. Why does that keep every left value smaller and every right value bigger?</li>
+      <li><strong>Python check:</strong> in Python, <code>"Zebra" &lt; "apple"</code> is <code>True</code>, because capital letters come before lower case letters in the character set. What would happen to a tree of words with mixed capitals? Also, in a recursive search written in Python, forgetting <code>return</code> before <code>search(node.left, target)</code> makes the function give back <code>None</code>. Why?</li>
+    </ol>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/cs-logo-full.svg" alt="Computer Science Department" width="188" height="40">
+    <p>Resources to support the OCR A-level Computer Science specification (H446). Always check the
+    <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
+  </div>
+</footer>
+<script src="../hide-code.js"></script>
+<script src="bst.js"></script>
+</body>
+</html>

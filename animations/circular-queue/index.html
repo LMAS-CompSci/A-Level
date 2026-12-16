@@ -26,18 +26,17 @@
   <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-01/index.html">Component 01</a></li><li><a href="../../component-01/1-4-data-types-structures.html">1.4 Data types, data structures and algorithms</a></li><li aria-current="page">Circular queue</li></ol></nav>
 
   <h1><span class="spec-code">1.4.2</span> Circular queue: enqueue() step by step</h1>
-  <p class="lead">A circular queue stores its items in a fixed-size array. When the rear pointer reaches the last index, MOD sends it back to index 0 so freed slots at the start can be reused. Every step below is tied to the mark scheme point it earns.</p>
+  <p class="lead">A circular queue stores its items in a fixed-size array. When the rear pointer reaches the last index, MOD sends it back to index 0 so freed slots at the start can be reused. Every step below is tied to the mark point it earns.</p>
 
   <section class="panel exam-q" aria-labelledby="q-h">
-    <h2 id="q-h">The exam question</h2>
-    <p>Lucas writes a program that makes use of a circular queue. The queue stores the data entered into the program. An array is used to represent the queue.</p>
+    <h2 id="q-h">Exam-style question</h2>
+    <p>A school print server holds the jobs waiting to be printed in a circular queue. The queue is stored in an array with 6 spaces.</p>
     <ol class="parts">
-      <li><span class="part">(a)</span><div>The program needs two pointers to access and manipulate the data in the queue.<br>State the purpose of the two pointers and give an appropriate identifier for each. <span class="marks">[4]</span></div></li>
-      <li><span class="part">(b)</span><div>Lucas wants a procedure, <code>enqueue()</code>, that will add the parameter it is passed to the queue.<br>Describe the steps the procedure <code>enqueue()</code> will follow when adding new items to the queue. <span class="marks">[5]</span></div></li>
+      <li><span class="part">(a)</span><div>The queue uses two pointers.<br>Give a suitable identifier for each pointer <strong>and</strong> explain what each one is used for. <span class="marks">[4]</span></div></li>
+      <li><span class="part">(b)</span><div>A procedure, <code>enqueue()</code>, takes a print job as its parameter.<br>Describe how <code>enqueue()</code> adds the job to the circular queue. <span class="marks">[5]</span></div></li>
     </ol>
-    <p class="source">Source: OCR H446/02 question paper, October 2021 (known in the department as N2).</p>
     <p class="tip"><strong>Part (a): be precise about what a pointer holds.</strong> Students often lose marks here. A pointer does not hold the item itself. It stores an <em>index</em>: <code>front</code> holds the index of the first (oldest) item in the array and <code>rear</code> holds the index of the last (newest) item. Watch the <strong>front</strong> and <strong>rear</strong> values in the animation: they are always numbers from 0 to 5, never letters.</p>
-    <p class="tip"><strong>Part (b)</strong> is the one the animation steps through. Students did poorly on it, often missing the full check and the MOD wrap. The mark scheme points light up as each step is carried out.</p>
+    <p class="tip"><strong>Part (b)</strong> is the one the animation steps through. Students often miss the "is it full?" check and the MOD wrap. The mark points light up as each step is carried out.</p>
   </section>
 
   <div class="anim-layout cq">

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breadth-first and depth-first traversal | A-Level Computer Science resources</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../animation.css">
+<link rel="stylesheet" href="tree-traversal.css">
+</head>
+<body data-mode="bfs">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../index.html"><img src="../../assets/img/cs-logo.svg" alt="" width="46" height="46"><span class="site-name">Computer Science<span>A-Level resources · OCR H446</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../component-01/index.html">Component 01</a></li>
+      <li><a href="../../component-02/index.html">Component 02</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap c02">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-3-algorithms.html">2.3 Algorithms</a></li><li aria-current="page">Breadth-first and depth-first traversal</li></ol></nav>
+
+  <h1><span class="spec-code">2.3.1</span> Breadth-first and depth-first traversal</h1>
+  <p class="lead">A traversal visits every node in a tree once. <strong>Breadth-first</strong> uses a <strong>queue</strong> and visits the tree level by level, from left to right. <strong>Depth-first (post-order)</strong> uses a <strong>stack</strong>: it traverses the left subtree, then the right subtree, then visits the root node. It goes as deep as it can, then <strong>backtracks</strong>. The box under the animation shows which step of your revision card is happening.</p>
+
+  <div class="version-tabs" role="tablist" aria-label="Type of traversal">
+    <button type="button" role="tab" id="tab-bfs" class="version-tab" aria-selected="true" aria-controls="anim-area">Breadth-first<span>Level by level, with a queue</span></button>
+    <button type="button" role="tab" id="tab-dfs" class="version-tab" aria-selected="false" aria-controls="anim-area" tabindex="-1">Depth-first (post-order)<span>Left, right, then the node, with a stack</span></button>
+  </div>
+
+  <div class="anim-layout std-layout" id="anim-area" role="tabpanel" aria-labelledby="tab-bfs">
+    <section class="panel vis-panel" aria-labelledby="vis-h">
+      <h2 id="vis-h" class="visually-hidden">Animation</h2>
+      <div class="controls" role="group" aria-label="Animation controls">
+        <button type="button" class="btn primary" id="play">Play</button>
+        <button type="button" class="btn" id="back" aria-label="Step back">◀ Step</button>
+        <button type="button" class="btn" id="forward" aria-label="Step forward">Step ▶</button>
+        <button type="button" class="btn" id="reset">Reset</button>
+        <label class="speed" for="speed">Speed
+          <input type="range" id="speed" min="1" max="5" step="1" value="3" aria-valuetext="Medium">
+        </label>
+        <button type="button" class="btn show-code" id="show-code" aria-controls="code-panel">Show code</button>
+      </div>
+
+      <ul class="legend strip" aria-label="Key">
+        <li><span class="swatch unsorted"></span> Not visited yet</li>
+        <li><span class="swatch waiting"></span> <span data-only="bfs">In the queue</span><span data-only="dfs">On the stack</span></li>
+        <li><span class="swatch current"></span> Current node</li>
+        <li><span class="swatch sorted"></span> Output (visited)</li>
+      </ul>
+      <p class="gt-note" id="gt-note">This tree is not a binary tree. Depth-first (post-order) is only used on binary trees in this course, so it is switched off for this tree.</p>
+      <div class="tt-stage" id="stage" role="img" aria-label="Tree"></div>
+
+
+      <div class="ds-panel">
+        <div class="ds-box" data-only="bfs">
+          <p class="ds-title">Queue</p>
+          <div class="ds-line"><span class="ds-end">front</span><ol class="ds-items" id="queue" aria-label="Queue, front first" aria-live="polite"></ol><span class="ds-end">back</span></div>
+        </div>
+        <div class="ds-box" data-only="dfs">
+          <p class="ds-title" id="stack-label">Stack</p>
+          <div class="ds-line"><span class="ds-end">bottom</span><ol class="ds-items stack" id="callstack" aria-label="Stack, bottom first" aria-live="polite"></ol><span class="ds-end">top</span></div>
+        </div>
+        <div class="ds-box">
+          <p class="ds-title">Output</p>
+          <output class="ds-out" id="console" aria-live="polite"></output>
+        </div>
+      </div>
+      <div class="card-box for-tree" aria-live="polite">
+        <p class="ds-title" id="card-title">Revision card</p>
+        <ol class="card-steps" id="card-steps"></ol>
+        <p class="card-note" id="card-note"></p>
+      </div>
+      <p class="phase" id="phase" data-only="dfs" aria-live="polite"></p>
+      <p class="status" id="status" aria-live="polite"></p>
+      <dl class="stats">
+        <div><dt>node</dt><dd id="stat-node">–</dd></div>
+        <div data-only="bfs"><dt>Items in queue</dt><dd id="stat-size">0</dd></div>
+        <div data-only="dfs"><dt>On the stack</dt><dd id="stat-depth">0</dd></div>
+        <div><dt>Step</dt><dd id="stat-step">0</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel code-panel" id="code-panel" aria-labelledby="code-h">
+      <div class="code-head">
+        <h2 id="code-h">OCR-style pseudocode</h2>
+        <button type="button" class="btn hide-code" id="hide-code" aria-controls="code-panel">Hide code</button>
+      </div>
+      <p class="code-note">OCR has not published traversal code, so this is our own version in OCR style. <code>getData(node)</code> gives the value stored in a node.
+        <span class="for-tree" data-only="bfs"><code>node.children()</code> gives its children from left to right.</span>
+        <span class="for-tree" data-only="dfs"><code>node.left()</code> and <code>node.right()</code> give its children (or <code>null</code>).</span>
+        <span class="for-graph"><code>node.neighbours()</code> gives the nodes joined to it, in alphabetical order.</span></p>
+      <div class="order-switch dfs-version" role="group" aria-label="Depth-first version" data-only="dfs">
+        <span class="order-h">Version:</span>
+        <button type="button" class="btn small" data-dfs-btn="stack" aria-pressed="true">With a stack</button>
+        <button type="button" class="btn small" data-dfs-btn="dfs" aria-pressed="false">Recursive (call stack)</button>
+      </div>
+      <ol class="code" id="code" aria-label="Pseudocode. The current line is highlighted."></ol>
+      <h3 class="main-h">Main program</h3>
+      <ol class="code main-code" id="main-code" aria-label="Main program"></ol>
+    </section>
+  </div>
+
+  <section class="panel setup-panel no-print" aria-labelledby="setup-h">
+    <h2 id="setup-h">Try it yourself</h2>
+    <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward, <kbd>R</kbd> reset, <kbd>C</kbd> hide or show the code.</p>
+
+    <div class="order-switch struct-switch" role="group" aria-label="What to traverse">
+      <span class="order-h">Traverse a:</span>
+      <button type="button" class="btn small" data-struct-btn="tree" aria-pressed="true">Tree</button>
+      <button type="button" class="btn small" data-struct-btn="graph" aria-pressed="false">Graph</button>
+    </div>
+    <form class="predict no-print" id="predict-form" aria-labelledby="predict-h">
+      <h3 id="predict-h">Predict first</h3>
+      <p>Before you press Play: in what order will the nodes be output by a <strong id="predict-kind">breadth-first</strong> traversal of this tree? Type them in order.</p>
+      <div class="predict-row">
+        <label for="predict" class="visually-hidden">Output order</label>
+        <input type="text" id="predict" autocomplete="off" placeholder="e.g. 50, 30, 70" aria-describedby="predict-result">
+        <button type="submit" class="btn">Check my prediction</button>
+      </div>
+      <details>
+        <summary>Hint</summary>
+        <p data-only="bfs">Breadth-first: write the root, then every node on the next level from <strong>left to right</strong>, then the next level, and so on.</p>
+        <p data-only="dfs">Post-order: for each node, write its whole <strong>left</strong> subtree, then its whole <strong>right</strong> subtree, and only then the node itself. So the root always comes <strong>last</strong>. A quick check: trace round the outside of the tree anticlockwise from the root and write each node when you pass its <strong>right-hand</strong> side.</p>
+      </details>
+      <div class="predict-result" id="predict-result" aria-live="polite"></div>
+    </form>
+
+    <div class="presets" role="group" aria-labelledby="presets-h">
+      <p id="presets-h" class="presets-h">Trees to try:</p>
+      <button type="button" class="btn small" data-tree="50, 30, 70, 20, 40, 60, 80">Balanced (7 nodes)</button>
+      <button type="button" class="btn small" data-tree="50, 30, 70, 20, 40, 60, 80, 35, 65, 90">Bigger (10 nodes)</button>
+      <button type="button" class="btn small" data-tree="M, F, T, C, H, P, W, A">Letters</button>
+      <button type="button" class="btn small" data-tree="10, 20, 15, 30, 25, 40">Lopsided</button>
+      <button type="button" class="btn small" data-pairs="R-K, R-L, R-M, K-N, K-P, L-Q, M-S, M-T, M-U, Q-V">General tree (any number of children)</button>
+    </div>
+    <form class="custom-input no-print" id="custom-form">
+      <div>
+        <label for="custom">Build your own tree. Either type values to add to a binary search tree in this order (e.g. <code>8, 3, 10, 1, 6</code>), or type parent-child pairs for any tree, children from left to right (e.g. <code>A-B, A-C, A-D, B-E</code>).</label>
+        <input type="text" id="custom" autocomplete="off" placeholder="e.g. 8, 3, 10, 1, 6, 14" aria-describedby="custom-error">
+      </div>
+      <button type="submit" class="btn">Build my tree</button>
+      <button type="button" class="btn" id="random">Random tree</button>
+      <p class="input-error" id="custom-error" aria-live="polite"></p>
+    </form>
+    <div class="presets graph-only" role="group" aria-labelledby="gpresets-h">
+      <p id="gpresets-h" class="presets-h">Graphs to try (start node A; neighbours are taken in alphabetical order):</p>
+      <button type="button" class="btn small" data-graph="g1">Graph 1 (6 nodes)</button>
+      <button type="button" class="btn small" data-graph="g2">Graph 2 (7 nodes)</button>
+    </div>
+    <form class="custom-input graph-only" id="graph-form">
+      <div>
+        <label for="edges">Your own graph: type the edges (the first node typed is the start node)</label>
+        <input type="text" id="edges" autocomplete="off" placeholder="e.g. A-B, A-C, B-D, C-D" aria-describedby="edges-error">
+      </div>
+      <button type="submit" class="btn">Build my graph</button>
+      <p class="input-error" id="edges-error" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="panel learn-panel" aria-labelledby="learn-h">
+    <h2 id="learn-h">What to learn</h2>
+    <p>These match your revision cards. Learn the card version. Where there is a <strong>Going deeper</strong> box, open it for a fuller version that explains why it works.</p>
+    <div class="learn-grid">
+      <div class="learn-card">
+        <h3>Breadth-first</h3>
+        <p>Uses a <strong>queue</strong> data structure to perform the traversal</p>
+        <ol>
+          <li>Visit root node</li>
+          <li>Visit all direct children (left to right)</li>
+          <li>Visit all children of first child, then all children of the second child, and so on</li>
+          <li>Repeat for each level down, until every node has been visited</li>
+        </ol>
+        <details class="deeper"><summary>Going deeper</summary>
+          <ol>
+            <li>Visit the root node and add its children to the queue, left to right.</li>
+            <li>Remove the node at the front of the queue and visit it.</li>
+            <li>Add that node's children to the back of the queue.</li>
+            <li>Repeat steps 2 and 3 until the queue is empty, so each level is visited left to right before the next.</li>
+          </ol>
+          <p class="ms-note">The queue is what keeps it level by level: a node's children join the back, so they wait behind every node already on the level above.</p>
+        </details>
+      </div>
+      <div class="learn-card">
+        <h3>Depth-first (post-order)</h3>
+        <p>Uses a <strong>stack</strong> data structure to perform the traversal</p>
+        <ol>
+          <li>Traverse the left subtree</li>
+          <li>Traverse the right subtree</li>
+          <li>Visit the root node</li>
+          <li>Repeat steps 1 to 3 for each child visited</li>
+        </ol>
+        <details class="deeper"><summary>Going deeper</summary>
+          <ol>
+            <li>Traverse the left subtree.</li>
+            <li>Traverse the right subtree.</li>
+            <li>Visit (output) the root node.</li>
+            <li>Apply these steps to every subtree, so the root is always visited last.</li>
+          </ol>
+        </details>
+      </div>
+      <div class="learn-card">
+        <h3>Depth-first or breadth-first?</h3>
+        <p><strong>Depth</strong></p>
+        <ul>
+          <li>Usually needs less memory, because it stores one path rather than a whole level.</li>
+          <li>Reaches deep nodes sooner.</li>
+        </ul>
+        <p><strong>Breadth</strong></p>
+        <ul>
+          <li>Finds items near the root sooner.</li>
+          <li>Finds the shortest route in an unweighted graph.</li>
+        </ul>
+      </div>
+      <div class="learn-card">
+        <h3>Using a stack for backtracking</h3>
+        <ul>
+          <li>Push each node onto the stack (starting with root node) when it is first found</li>
+          <li>Continue doing this until a leaf node is reached, mark that node as visited (output it) and pop it off the stack</li>
+          <li>This backtracks to the parent node, now on top of the stack:<br>if that node has an unvisited child, select it (push it)<br>if that node has no unvisited children, mark it as visited (output it) and pop the stack again to backtrack</li>
+          <li>Repeat until all nodes have been marked as visited</li>
+        </ul>
+        <details class="deeper"><summary>Going deeper</summary>
+          <ul>
+            <li>Push the root onto the stack.</li>
+            <li>Push the next unvisited child (left first), and keep going down until a leaf is reached.</li>
+            <li>Pop the leaf and mark it as visited (output it).</li>
+            <li>Backtrack by looking at the node now on top of the stack. If it has an unvisited child, push that child and go down again. Otherwise, pop it and mark it as visited.</li>
+            <li>Repeat until the stack is empty.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel exam-q" aria-labelledby="exam-h">
+    <h2 id="exam-h">Exam-style questions</h2>
+    <p>These questions are written in the style of OCR's exam papers. Answer each one first, then open the mark points.</p>
+    <ol class="parts">
+      <li><span class="part">Q1</span><div>
+        <p>A program needs to visit every node in the tree below.</p>
+        <div class="q-tree" data-pairs-fig="R-K, R-L, R-M, K-N, K-P, L-Q, M-S, M-T, M-U, Q-V" role="img" aria-label="A tree. R has children K, L and M. K has children N and P. L has child Q. M has children S, T and U. Q has child V."></div>
+        <p>Show how a breadth-first traversal would traverse this tree. <span class="marks">[4]</span></p>
+        <button type="button" class="btn small" data-load-pairs="R-K, R-L, R-M, K-N, K-P, L-Q, M-S, M-T, M-U, Q-V">Load this tree</button>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 4. Show the order, level by level, from left to right.</p>
+          <ul>
+            <li>Starts at the root, R</li>
+            <li>Then visits every node on the next level, left to right: K, L, M</li>
+            <li>Then the next level: N, P, Q, S, T, U</li>
+            <li>Then the last level: V</li>
+            <li>Order: R, K, L, M, N, P, Q, S, T, U, V</li>
+          </ul>
+          <p class="ms-note">A queue makes this happen: each node's children join the back of the queue when the node is taken from the front.</p>
+        </details>
+      </div></li>
+      <li><span class="part">Q2</span><div>
+        <p>Describe how a stack is used to backtrack during a depth-first (post-order) traversal of a binary tree. <span class="marks">[4]</span></p>
+        <button type="button" class="btn small" id="show-backtrack">Show me in the animation</button>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 4.</p>
+          <ul>
+            <li>Push each node onto the stack (starting with root node) when it is first found</li>
+            <li>Continue doing this until a leaf node is reached, mark that node as visited (output it) and pop it off the stack</li>
+            <li>This backtracks to the parent node, now on top of the stack</li>
+            <li>If that node has an unvisited child, select it (push it)</li>
+            <li>If that node has no unvisited children, mark it as visited (output it) and pop the stack again to backtrack</li>
+            <li>Repeat until all nodes have been marked as visited</li>
+          </ul>
+          <details class="deeper"><summary>Going deeper</summary>
+            <ul>
+              <li>Push the root onto the stack.</li>
+              <li>Push the next unvisited child (left first), and keep going down until a leaf is reached.</li>
+              <li>Pop the leaf and mark it as visited (output it).</li>
+              <li>Backtrack by looking at the node now on top of the stack. If it has an unvisited child, push that child and go down again. Otherwise, pop it and mark it as visited.</li>
+              <li>Repeat until the stack is empty.</li>
+            </ul>
+            <p class="ms-note">This makes clear when each node is output: only once it has no unvisited children. That is what makes it post-order.</p>
+          </details>
+          <p class="ms-note">Stacks are LIFO (last in, first out), so popping always takes you back to the most recent node on the path. In the recursive version the call stack does the same job: each call is pushed, and returning from a call is the backtrack.</p>
+        </details>
+      </div></li>
+    </ol>
+  </section>
+
+  <section class="panel ws-panel" aria-labelledby="ws-h">
+    <h2 id="ws-h">Exam practice: trace the queue</h2>
+    <p>Exam questions often ask you to show the contents of the queue during a breadth-first traversal. Fill in the table for the tree above: for each node taken off the front of the queue, write what is left in the queue after its children have been added (front first). Then press <strong>Check</strong>.</p>
+    <table class="trace" id="trace">
+      <thead><tr><th scope="col">Node dequeued and output</th><th scope="col">Queue afterwards (front first)</th></tr></thead>
+      <tbody id="trace-body"></tbody>
+    </table>
+    <div class="ws-buttons">
+      <button type="button" class="btn small" id="trace-check">Check</button>
+      <button type="button" class="btn small" id="trace-clear">Clear</button>
+      <button type="button" class="btn small" id="trace-show">Show answers</button>
+      <span class="ws-result" id="trace-result" aria-live="polite"></span>
+    </div>
+    <p class="ms-note">Separate the items in the queue with commas. Leave the box empty if the queue is empty.</p>
+  </section>
+
+  <section class="panel ws-panel" aria-labelledby="wt-h">
+    <h2 id="wt-h">Exam practice: which traversal?</h2>
+    <p>For each statement, choose whether it is true of a depth-first (post-order) traversal, a breadth-first traversal, or neither, when used on a binary search tree. Then press <strong>Check</strong>.</p>
+    <table class="trace which" id="which">
+      <colgroup><col class="which-st"><col class="which-opt"><col class="which-opt"><col class="which-opt"></colgroup>
+      <thead><tr><th scope="col">Statement</th><th scope="col">Depth-first<br>(post-order)</th><th scope="col">Breadth-first</th><th scope="col">Neither</th></tr></thead>
+      <tbody>
+        <tr data-answer="bfs"><th scope="row">Visits every node on one level before any node on the level below</th><td><input type="radio" name="wt0" value="dfs" aria-label="Depth-first (post-order)"></td><td><input type="radio" name="wt0" value="bfs" aria-label="Breadth-first"></td><td><input type="radio" name="wt0" value="neither" aria-label="Neither"></td></tr>
+        <tr data-answer="dfs"><th scope="row">Follows one branch all the way down before trying another branch</th><td><input type="radio" name="wt1" value="dfs" aria-label="Depth-first (post-order)"></td><td><input type="radio" name="wt1" value="bfs" aria-label="Breadth-first"></td><td><input type="radio" name="wt1" value="neither" aria-label="Neither"></td></tr>
+        <tr data-answer="dfs"><th scope="row">Uses a stack to go back to earlier nodes (backtracking)</th><td><input type="radio" name="wt2" value="dfs" aria-label="Depth-first (post-order)"></td><td><input type="radio" name="wt2" value="bfs" aria-label="Breadth-first"></td><td><input type="radio" name="wt2" value="neither" aria-label="Neither"></td></tr>
+        <tr data-answer="neither"><th scope="row">Outputs the values in a binary search tree in ascending order</th><td><input type="radio" name="wt3" value="dfs" aria-label="Depth-first (post-order)"></td><td><input type="radio" name="wt3" value="bfs" aria-label="Breadth-first"></td><td><input type="radio" name="wt3" value="neither" aria-label="Neither"></td></tr>
+        <tr data-answer="bfs"><th scope="row">Always outputs the root node first</th><td><input type="radio" name="wt4" value="dfs" aria-label="Depth-first (post-order)"></td><td><input type="radio" name="wt4" value="bfs" aria-label="Breadth-first"></td><td><input type="radio" name="wt4" value="neither" aria-label="Neither"></td></tr>
+      </tbody>
+    </table>
+    <div class="ws-buttons">
+      <button type="button" class="btn small" id="which-check">Check</button>
+      <button type="button" class="btn small" id="which-clear">Clear</button>
+      <span class="ws-result" id="which-result" aria-live="polite"></span>
+    </div>
+    <details class="deeper"><summary>Why?</summary>
+      <ul>
+        <li>Ascending order needs an <strong>in-order</strong> traversal (left, node, right). Post-order outputs a node after both subtrees, so the values are not in order.</li>
+        <li>Breadth-first starts with the root. Post-order always outputs the root <strong>last</strong>.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="subtopic" aria-labelledby="think-h">
+    <h2 id="think-h">Think about it</h2>
+    <ol>
+      <li>Count how many times each node is output. Why is the time complexity of both traversals O(n) for a tree with n nodes?</li>
+      <li>Load the Lopsided tree. Watch the call stack in depth-first and the queue in breadth-first. Which one gets bigger? For a tall, thin tree, depth-first can need O(n) memory for its stack. For a wide, bushy tree, which traversal needs more memory, and why?</li>
+      <li>In the breadth-first code, each node's children are added to the queue from left to right. What would happen to the output if they were added from right to left?</li>
+      <li>In depth-first (post-order), the root is always output last. Why? Which node is always output first?</li>
+      <li>Your card says depth-first usually needs less memory and reaches deep nodes sooner, but breadth-first finds items near the root sooner. Load the Bigger tree. How many nodes does each traversal output before it reaches a node on the bottom level? Before it reaches the root's right child? Both are O(n) in the worst case, so why can the choice still matter?</li>
+      <li>Breadth-first visits all the nodes one step from the start before any that are two steps away. Why does this make breadth-first the one to use to find the <strong>shortest</strong> route (fewest edges) in an unweighted graph?</li>
+      <li>Compare the two depth-first versions. In the recursive one, the computer's call stack does the work. What does each item on the call stack match in the stack version? Which version would be easier to get right?</li>
+      <li>Switch to <strong>Graph</strong>. Unlike a tree, a graph can have cycles. Why does the graph code need <code>visited</code> to be marked as soon as a node is queued or pushed? What would go wrong without it?</li>
+    </ol>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/cs-logo-full.svg" alt="Computer Science Department" width="188" height="40">
+    <p>Resources to support the OCR A-level Computer Science specification (H446). Always check the
+    <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
+  </div>
+</footer>
+<script src="../hide-code.js"></script>
+<script src="tree-traversal.js"></script>
+</body>
+</html>

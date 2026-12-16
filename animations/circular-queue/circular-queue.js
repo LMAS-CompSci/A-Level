@@ -148,14 +148,14 @@
 
     if (f.code === "enq" && f.line >= 0) {
       var got = f.marks.length, cap = Math.min(5, got);
-      $("ms").innerHTML = "<h2>Mark scheme for part (b)</h2><ul>" + MS.map(function (t, k) {
+      $("ms").innerHTML = "<h2>Mark points for part (b)</h2><ul>" + MS.map(function (t, k) {
         var has = f.marks.indexOf(k) !== -1;
         return "<li class=\"" + (has ? "got" : "") + (f.now === k ? " now" : "") + "\"><i>" + (has ? "✓" : "") + "</i><span>" + t + "</span></li>";
       }).join("") + "</ul><p class=\"tally\">Points described so far: " + got + " → " + cap + " of 5 marks. A full answer only needs five of the six.</p>";
     } else if (f.code === "deq") {
       $("ms").innerHTML = "<h2>Not in part (b)</h2><p class=\"tally\">dequeue() is shown so students see front move and wrap too. The same guard, move, MOD pattern would earn marks in a dequeue question.</p>";
     } else {
-      $("ms").innerHTML = "<h2>Mark scheme for part (b)</h2><ul>" + MS.map(function (t) { return "<li><i></i><span>" + t + "</span></li>"; }).join("") +
+      $("ms").innerHTML = "<h2>Mark points for part (b)</h2><ul>" + MS.map(function (t) { return "<li><i></i><span>" + t + "</span></li>"; }).join("") +
         "</ul><p class=\"tally\">Points light up as each step is carried out. 1 mark each, maximum 5.</p>";
     }
 
