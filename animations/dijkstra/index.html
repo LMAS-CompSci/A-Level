@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dijkstra&#x27;s shortest path | A-Level Computer Science resources</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../animation.css">
+<link rel="stylesheet" href="dijkstra.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../index.html"><img src="../../assets/img/cs-logo.svg" alt="" width="46" height="46"><span class="site-name">Computer Science<span>A-Level resources · OCR H446</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../component-01/index.html">Component 01</a></li>
+      <li><a href="../../component-02/index.html">Component 02</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap c02">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-3-algorithms.html">2.3 Algorithms</a></li><li aria-current="page">Dijkstra&#x27;s shortest path</li></ol></nav>
+
+  <h1><span class="spec-code">2.3.1</span> Dijkstra&#x27;s shortest path</h1>
+  <p class="lead">Dijkstra&#x27;s algorithm finds the shortest distance from a start node to <strong>every</strong> other node in a weighted graph. It always visits the <strong>unvisited</strong> node with the smallest <strong>distance travelled</strong> so far, and checks whether going through that node gives a shorter route to its neighbours. Watch the table fill in row by row, just as you would fill it in for an exam question. Some graphs have one-way edges: you can only travel the way the arrow points. (Some books call the unvisited and visited lists the <em>open</em> and <em>closed</em> lists.) See also <a href="../a-star/">A* search</a>.</p>
+
+  <div class="anim-layout std-layout" id="anim-area">
+    <section class="panel vis-panel" aria-labelledby="vis-h">
+      <h2 id="vis-h" class="visually-hidden">Animation</h2>
+      <div class="controls" role="group" aria-label="Animation controls">
+        <button type="button" class="btn primary" id="play">Play</button>
+        <button type="button" class="btn" id="back" aria-label="Step back">◀ Step</button>
+        <button type="button" class="btn" id="forward" aria-label="Step forward">Step ▶</button>
+        <button type="button" class="btn" id="reset">Reset</button>
+        <label class="speed" for="speed">Speed
+          <input type="range" id="speed" min="1" max="5" step="1" value="3" aria-valuetext="Medium">
+        </label>
+      </div>
+
+      <ul class="legend strip" aria-label="Key">
+        <li><span class="swatch unsorted"></span> Not found yet</li>
+        <li><span class="swatch open"></span> Unvisited (found)</li>
+        <li><span class="swatch closed"></span> Visited</li>
+        <li><span class="swatch current"></span> Current node</li>
+        <li><span class="swatch path"></span> Final path</li>
+      </ul>
+      <div class="as-stage" id="stage" role="img" aria-label="Graph"></div>
+      <p class="status" id="status" aria-live="polite"></p>
+
+      <div class="ds-panel">
+        <div class="ds-box">
+          <p class="ds-title">Unvisited <span class="ds-sub">(found so far, with distance)</span></p>
+          <ol class="ds-items" id="open-list" aria-label="Unvisited nodes found so far" aria-live="polite"></ol>
+        </div>
+        <div class="ds-box">
+          <p class="ds-title">Visited <span class="ds-sub">(in the order visited)</span></p>
+          <ol class="ds-items closed" id="closed-list" aria-label="Visited nodes" aria-live="polite"></ol>
+          <p class="route">Final path: <output id="route-out"></output></p>
+        </div>
+      </div>
+
+      <table class="astar-table" aria-label="Dijkstra's table, one row for each node found">
+        <colgroup><col class="c-node"><col><col></colgroup>
+        <thead><tr><th scope="col">Node</th><th scope="col">Distance travelled</th><th scope="col">Previous node</th></tr></thead>
+        <tbody id="dj-body"></tbody>
+      </table>
+
+      <dl class="stats">
+        <div><dt>Current node</dt><dd id="stat-current">–</dd></div>
+        <div><dt>New distance</dt><dd id="stat-new">–</dd></div>
+        <div><dt>Unvisited</dt><dd id="stat-open">0</dd></div>
+        <div><dt>Visited</dt><dd id="stat-closed">0</dd></div>
+        <div><dt>Step</dt><dd id="stat-step">0</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel method-panel" aria-labelledby="method-h">
+      <h2 id="method-h">Method</h2>
+      <p class="method-note">The highlighted step is the one happening now. These are the steps you follow to fill in the table in an exam.</p>
+      <ol class="method-steps" id="method-steps" aria-live="polite"></ol>
+      <p class="method-note">Neighbours are checked in alphabetical order. On a one-way edge you can only travel the way the arrow points. If two unvisited nodes have the same distance, take them in alphabetical order.</p>
+    </section>
+  </div>
+
+  <section class="panel setup-panel no-print" aria-labelledby="setup-h">
+    <h2 id="setup-h">Try it yourself</h2>
+    <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward and <kbd>R</kbd> reset.</p>
+
+    <div class="presets" role="group" aria-labelledby="presets-h">
+      <p id="presets-h" class="presets-h">Graphs to try:</p>
+      <button type="button" class="btn small" data-graph="g1" aria-pressed="true">Graph 1 (7 nodes)</button>
+      <button type="button" class="btn small" data-graph="card" aria-pressed="false">Revision card graph</button>
+      <button type="button" class="btn small" data-graph="tree" aria-pressed="false">Tree</button>
+      <button type="button" class="btn small" data-graph="oneway" aria-pressed="false">One-way roads</button>
+    </div>
+
+    <form class="predict no-print" id="predict-form" aria-labelledby="predict-h">
+      <h3 id="predict-h">Predict first</h3>
+      <p>Before you press Play: what is the shortest path from start to goal for <span id="graph-name">this graph</span>, and how long is it?</p>
+      <div class="predict-row">
+        <label for="predict-path">Path</label>
+        <input type="text" id="predict-path" autocomplete="off" placeholder="e.g. A, B, D" aria-describedby="predict-result">
+        <label for="predict-dist">Distance</label>
+        <input type="text" id="predict-dist" class="short" autocomplete="off" inputmode="numeric">
+        <button type="submit" class="btn">Check my prediction</button>
+      </div>
+      <details>
+        <summary>Hint</summary>
+        <p>Don't just follow the shortest edge each time. A route that starts with a long edge can still be the shortest overall. Check the arrows too: a one-way edge can't be used backwards.</p>
+      </details>
+      <div class="predict-result" id="predict-result" aria-live="polite"></div>
+    </form>
+
+    <form class="custom-input graph-input no-print" id="graph-form">
+      <div class="wide">
+        <label for="edges">Edges and weights (change any number, or type your own graph)</label>
+        <input type="text" id="edges" autocomplete="off" aria-describedby="graph-error edge-help">
+      </div>
+      <div>
+        <label for="start-node">Start</label>
+        <input type="text" id="start-node" class="tiny" autocomplete="off" maxlength="1">
+      </div>
+      <div>
+        <label for="goal-node">Goal</label>
+        <input type="text" id="goal-node" class="tiny" autocomplete="off" maxlength="1">
+      </div>
+      <button type="submit" class="btn">Run Dijkstra&#x27;s on this graph</button>
+      <p class="edge-help" id="edge-help">Type <code>A-B 6</code> for a two-way edge, or <code>A&gt;B 6</code> for a one-way edge from A to B.</p>
+      <p class="input-error" id="graph-error" aria-live="polite"></p>
+    </form>
+
+    <h3 class="fill-h">Fill in the table</h3>
+    <p>Complete the table for the graph above, then press <strong>Check</strong>. Write the nodes in the order they are found. When a shorter route to a node is found, either write the new value after the old one in the same row (for example <code>9 7</code>), as if you had crossed the old one out, or write the node again on a new row.</p>
+    <div id="try-fill"></div>
+  </section>
+
+  <section class="panel learn-panel" aria-labelledby="learn-h">
+    <h2 id="learn-h">What to learn</h2>
+    <p>These match your revision cards.</p>
+    <div class="learn-grid">
+      <div class="learn-card">
+        <h3>Key facts about Dijkstra&#x27;s algorithm</h3>
+        <ul>
+          <li>Uses a weight/distance</li>
+          <li>Will always visit every node</li>
+          <li>Finds the most efficient route</li>
+          <li>Doesn&#x27;t use heuristics</li>
+        </ul>
+      </div>
+      <div class="learn-card">
+        <h3>How to fill in the table</h3>
+        <ol>
+          <li>Start node: distance travelled 0, no previous node.</li>
+          <li>Pick the unvisited node with the smallest distance travelled, and mark it as visited.</li>
+          <li>For each neighbour you can travel to that is not yet visited, distance travelled = this node&#x27;s distance + the edge weight.</li>
+          <li>New node: fill in a new row, with this node as its previous node. Already in the table with a bigger distance: cross out and update. Otherwise: no change.</li>
+          <li>Repeat from step 2 until every node is visited. Then follow the previous nodes back from the goal, and write the path from start to goal.</li>
+        </ol>
+      </div>
+      <div class="learn-card">
+        <h3>Similarities between A* and Dijkstra&#x27;s</h3>
+        <ul>
+          <li>Both use graphs that have weights</li>
+          <li>Both find a route between two nodes</li>
+          <li>Both are pathfinding algorithms</li>
+        </ul>
+      </div>
+      <div class="learn-card">
+        <h3>Differences between A* and Dijkstra&#x27;s</h3>
+        <ul>
+          <li>A* is not guaranteed to find the shortest path (it depends on how accurate the heuristic is), but Dijkstra&#x27;s is</li>
+          <li>A* uses heuristics and Dijkstra&#x27;s does not</li>
+          <li>Dijkstra&#x27;s completes all calculations using edge weightings, whereas A* adds a heuristic to the weighting</li>
+          <li>A* is faster than Dijkstra&#x27;s</li>
+          <li>A* is computationally less expensive than Dijkstra&#x27;s</li>
+          <li>A* finds the shortest path between the start and the end node, whereas Dijkstra&#x27;s can find the shortest path between the start node and all the other nodes</li>
+        </ul>
+        <p><a href="../a-star/">See A* search in action</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel read-code" aria-labelledby="code-h">
+    <h2 id="code-h">Read and trace the code</h2>
+    <p>You will not have to write Dijkstra&#x27;s algorithm in the exam, but you may be asked to read and trace code for it. OCR has not published Dijkstra&#x27;s code, so this is our own version in OCR style. Each node stores its <code>distance</code> (distance travelled) and <code>previous</code> node. <code>smallestDistance(unvisited)</code> gives the unvisited node with the smallest distance. <code>neighbours()</code> only gives nodes you can travel to, in alphabetical order.</p>
+    <details class="code-box"><summary>Show the code</summary>
+        <ol class="code static-code">
+          <li>procedure dijkstra(start)</li>
+          <li>    unvisited = new List()</li>
+          <li>    visited = new List()</li>
+          <li>    start.distance = 0</li>
+          <li>    start.previous = null</li>
+          <li>    unvisited.add(start)</li>
+          <li>    while unvisited.isEmpty() == false</li>
+          <li>        current = smallestDistance(unvisited)</li>
+          <li>        unvisited.remove(current)</li>
+          <li>        visited.add(current)</li>
+          <li>        for i = 0 to current.neighbours().length - 1</li>
+          <li>            neighbour = current.neighbours()[i]</li>
+          <li>            if visited.contains(neighbour) == false then</li>
+          <li>                newDistance = current.distance + weight(current, neighbour)</li>
+          <li>                if unvisited.contains(neighbour) == false then</li>
+          <li>                    neighbour.distance = newDistance</li>
+          <li>                    neighbour.previous = current</li>
+          <li>                    unvisited.add(neighbour)</li>
+          <li>                elseif newDistance &lt; neighbour.distance then</li>
+          <li>                    neighbour.distance = newDistance</li>
+          <li>                    neighbour.previous = current</li>
+          <li>                endif</li>
+          <li>            endif</li>
+          <li>        next i</li>
+          <li>    endwhile</li>
+          <li>endprocedure</li>
+        </ol>
+    </details>
+    <ol class="parts code-qs">
+      <li><span class="part">C1</span><div>
+        <p>Give the line number that stops a node from being checked again once it has been visited. <span class="marks">[1]</span></p>
+        <details><summary>Answer</summary><ul><li>Line 13</li></ul></details>
+      </div></li>
+      <li><span class="part">C2</span><div>
+        <p>The code is run on the graph in exam-style question Q1, below. When <code>current</code> is G and <code>neighbour</code> is H, give the value of <code>newDistance</code> on line 14, and state which lines are run next. <span class="marks">[2]</span></p>
+        <details><summary>Answer</summary><ul><li><code>newDistance</code> = 17 + 4 = 21</li><li>Lines 19, 20 and 21 (H already has distance 31, and 21 is shorter, so H is updated)</li></ul></details>
+      </div></li>
+      <li><span class="part">C3</span><div>
+        <p>The procedure finds the shortest distance to every node. Describe a change that would make it stop as soon as the shortest path to a goal node has been found. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary><p class="ms-rule">1 mark per point, to a maximum of 2.</p><ul><li>Pass the goal node as a parameter</li><li>After line 08 (when a node is chosen), check whether <code>current</code> is the goal</li><li>If it is, stop / return the path by following the previous nodes back from the goal</li></ul></details>
+      </div></li>
+      <li><span class="part">C4</span><div>
+        <p>State what is stored in <code>visited</code> when the procedure ends, for a graph where every node can be reached from the start. <span class="marks">[1]</span></p>
+        <details><summary>Answer</summary><ul><li>Every node in the graph, in the order they were visited</li></ul></details>
+      </div></li>
+    </ol>
+  </section>
+
+  <section class="panel exam-q" aria-labelledby="exam-h">
+    <h2 id="exam-h">Exam-style questions</h2>
+    <p>These questions are written in the style of OCR&#x27;s exam papers. Answer each one first, then open the mark points.</p>
+    <ol class="parts">
+      <li><span class="part">Q1</span><div>
+        <p>A cycle courier needs the shortest route through a city from node A to node H. Some roads are one-way: the arrows show the direction of travel. The numbers are the times in minutes to cycle along each road.</p>
+        <div class="q-graph" data-fig="exam" role="img" aria-label="A weighted graph with some one-way edges. One-way: A to B 6, A to C 2, C to B 3, B to D 7, C to E 9, E to G 6, F to G 8, G to H 4, F to H 15, H to E 1. Two-way: D-E 2, D-F 4."></div>
+        <p>Show how Dijkstra&#x27;s algorithm would find the shortest route from A to H. Complete the table, then give the final path and its distance. <span class="marks">[7]</span></p>
+        <div data-fill="exam" id="exam-fill"></div>
+        <button type="button" class="btn small" data-load-graph="exam">Watch it in the animation</button>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark for each correct row, to a maximum of 5. 1 mark for the final path, 1 mark for the distance. Show the crossed-out values when a distance is updated.</p>
+          <ul>
+            <li>A: 0, no previous node</li>
+            <li>B: 6 updated to 5, previous A updated to C</li>
+            <li>C: 2, previous A</li>
+            <li>D: 12, previous B</li>
+            <li>E: 11, previous C</li>
+            <li>F: 16, previous D</li>
+            <li>G: 17, previous E</li>
+            <li>H: 31 updated to 21, previous F updated to G</li>
+            <li>Final path: A, C, E, G, H</li>
+            <li>Distance: 21</li>
+          </ul>
+          <p class="ms-note">The order the nodes are visited is A, C, B, E, D, F, G, H. The edge from H to E is one-way, so it can never be used to reach H.</p>
+        </details>
+      </div></li>
+      <li><span class="part">Q2</span><div>
+        <p>In the graph in Q1, B and C are joined by a road. Explain why C is not checked as a neighbour when B is visited. <span class="marks">[1]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>The road is one-way from C to B, so you cannot travel from B to C</li>
+          </ul>
+        </details>
+      </div></li>
+      <li><span class="part">Q3</span><div>
+        <p>Explain why the distance travelled to a node does not change once that node has been visited. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 2.</p>
+          <ul>
+            <li>The node visited is always the unvisited node with the smallest distance travelled</li>
+            <li>Every other route to it would go through a node that is at least as far away</li>
+            <li>Weights cannot be negative, so adding more edges can only make a route longer</li>
+          </ul>
+        </details>
+      </div></li>
+      <li><span class="part">Q4</span><div>
+        <p>Compare the A* algorithm with Dijkstra&#x27;s algorithm. <span class="marks">[4]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 4.</p>
+          <ul>
+            <li>A* uses a heuristic; Dijkstra&#x27;s does not</li>
+            <li>Dijkstra&#x27;s does all its calculations using only the edge weights; A* adds a heuristic to the weights</li>
+            <li>A* is usually faster than Dijkstra&#x27;s, depending on how good the heuristic is</li>
+            <li>A* is usually less computationally expensive than Dijkstra&#x27;s</li>
+            <li>The heuristic is an estimate of the distance from a node to the goal node</li>
+            <li>A* adds the heuristic to choose the route most likely to be in the right direction</li>
+            <li>A* finds the shortest path between the start and the goal; Dijkstra&#x27;s can find the shortest path from the start to every other node</li>
+            <li>A* is not guaranteed to find the shortest path (it depends on how accurate the heuristic is); Dijkstra&#x27;s is</li>
+            <li>Both use weighted graphs</li>
+            <li>Both find a route between two nodes</li>
+            <li>Both are pathfinding algorithms</li>
+          </ul>
+          <p class="ms-note">"Compare" means similarities as well as differences. A difference is clearest when you say what each algorithm does.</p>
+        <p class="ms-note">See A* in action on the <a href="../a-star/">A* page</a>.</p>
+        </details>
+      </div></li>
+      <li><span class="part">Q5</span><div>
+        <p>Give <strong>two</strong> real-world uses of Dijkstra&#x27;s algorithm. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per use, to a maximum of 2.</p>
+          <ul>
+            <li>Satellite navigation / route planning</li>
+            <li>Routing packets across a network (finding the quickest route between routers)</li>
+            <li>Finding routes for characters in computer games</li>
+            <li>Planning delivery or public transport routes</li>
+          </ul>
+        </details>
+      </div></li>
+    </ol>
+  </section>
+
+  <section class="subtopic" aria-labelledby="think-h">
+    <h2 id="think-h">Think about it</h2>
+    <ol>
+      <li>Run Graph 1. How many nodes are visited? Now run the same kind of search with A* on the <a href="../a-star/">A* page</a>. Why does A* often visit fewer nodes than Dijkstra&#x27;s?</li>
+      <li>Each time, Dijkstra&#x27;s checks every unvisited node to find the smallest distance. With n nodes, about how many checks can one pick take? It picks n nodes in total, so why is this O(n²) in the worst case? How could a <strong>priority queue</strong> help?</li>
+      <li>What does the algorithm need to store for each node (think about the table)? Why is its space complexity O(n)?</li>
+      <li>Load <strong>One-way roads</strong>. C is first found straight from A, but its distance is then updated. Which route does the update use, and which way along the two-way edge does it travel? The edge from E to B is never used to update anything. Why not?</li>
+      <li>Change one edge in Graph 1 into a one-way edge (for example <code>A&gt;C 3</code>) and run it again. What changes? Can you make a node impossible to reach?</li>
+      <li>Dijkstra&#x27;s finds the shortest distance to <strong>every</strong> node, not just the goal. Look at the finished table: what is the shortest path from the start to each of the other nodes? When would finding them all be useful?</li>
+      <li>Load the <strong>Tree</strong>. In a tree there is only one route between any two nodes, so no distances are ever updated. Why does Dijkstra&#x27;s still visit every node? Compare with A* on the same tree on the <a href="../a-star/">A* page</a>.</li>
+      <li>Weights in these graphs are distances or times, so they are never negative. What could go wrong if an edge had a negative weight? (Hint: think about why a visited node&#x27;s distance is never changed.)</li>
+    </ol>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/cs-logo-full.svg" alt="Computer Science Department" width="188" height="40">
+    <p>Resources to support the OCR A-level Computer Science specification (H446). Always check the
+    <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
+  </div>
+</footer>
+<script src="dijkstra.js"></script>
+</body>
+</html>
