@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A* search | A-Level Computer Science resources</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../animation.css">
+<link rel="stylesheet" href="a-star.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../index.html"><img src="../../assets/img/cs-logo.svg" alt="" width="46" height="46"><span class="site-name">Computer Science<span>A-Level resources · OCR H446</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../component-01/index.html">Component 01</a></li>
+      <li><a href="../../component-02/index.html">Component 02</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap c02">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-3-algorithms.html">2.3 Algorithms</a></li><li aria-current="page">A* search</li></ol></nav>
+
+  <h1><span class="spec-code">2.3.1</span> A* search</h1>
+  <p class="lead">A* finds a route from a start node to a goal node in a weighted graph. Each node has a <strong>heuristic</strong>: an estimate of how far it is from the goal (shown in <em>italics</em> under each node). A* always visits the <strong>unvisited</strong> node with the lowest <strong>distance travelled + heuristic</strong>, so it heads in the direction most likely to be right. Watch the table fill in row by row, just as you would fill it in for an exam question. (Some books call the unvisited and visited lists the <em>open</em> and <em>closed</em> lists.) See also <a href="../dijkstra/">Dijkstra&#x27;s shortest path</a>.</p>
+
+  <div class="anim-layout std-layout" id="anim-area">
+    <section class="panel vis-panel" aria-labelledby="vis-h">
+      <h2 id="vis-h" class="visually-hidden">Animation</h2>
+      <div class="controls" role="group" aria-label="Animation controls">
+        <button type="button" class="btn primary" id="play">Play</button>
+        <button type="button" class="btn" id="back" aria-label="Step back">◀ Step</button>
+        <button type="button" class="btn" id="forward" aria-label="Step forward">Step ▶</button>
+        <button type="button" class="btn" id="reset">Reset</button>
+        <label class="speed" for="speed">Speed
+          <input type="range" id="speed" min="1" max="5" step="1" value="3" aria-valuetext="Medium">
+        </label>
+      </div>
+
+      <ul class="legend strip" aria-label="Key">
+        <li><span class="swatch unsorted"></span> Not found yet</li>
+        <li><span class="swatch open"></span> Unvisited (found)</li>
+        <li><span class="swatch closed"></span> Visited</li>
+        <li><span class="swatch current"></span> Current node</li>
+        <li><span class="swatch path"></span> Final path</li>
+        <li><em class="h-key">12</em> Heuristic</li>
+      </ul>
+      <div class="as-stage" id="stage" role="img" aria-label="Graph"></div>
+      <p class="status" id="status" aria-live="polite"></p>
+
+      <div class="ds-panel">
+        <div class="ds-box">
+          <p class="ds-title">Unvisited <span class="ds-sub">(found so far, with total)</span></p>
+          <ol class="ds-items" id="open-list" aria-label="Unvisited nodes found so far" aria-live="polite"></ol>
+        </div>
+        <div class="ds-box">
+          <p class="ds-title">Visited <span class="ds-sub">(in the order visited)</span></p>
+          <ol class="ds-items closed" id="closed-list" aria-label="Visited nodes" aria-live="polite"></ol>
+          <p class="route">Final path: <output id="route-out"></output></p>
+        </div>
+      </div>
+
+      <table class="astar-table" aria-label="A* table, one row for each node found">
+        <colgroup><col class="c-node"><col><col><col class="c-total"><col></colgroup>
+        <thead><tr><th scope="col">Node</th><th scope="col">Distance travelled</th><th scope="col">Heuristic</th><th scope="col">Distance travelled + Heuristic</th><th scope="col">Previous node</th></tr></thead>
+        <tbody id="astar-body"></tbody>
+      </table>
+
+      <dl class="stats">
+        <div><dt>Current node</dt><dd id="stat-current">–</dd></div>
+        <div><dt>New distance</dt><dd id="stat-new">–</dd></div>
+        <div><dt>Unvisited</dt><dd id="stat-open">0</dd></div>
+        <div><dt>Visited</dt><dd id="stat-closed">0</dd></div>
+        <div><dt>Step</dt><dd id="stat-step">0</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel method-panel" aria-labelledby="method-h">
+      <h2 id="method-h">Method</h2>
+      <p class="method-note">The highlighted step is the one happening now. These are the steps you follow to fill in the table in an exam.</p>
+      <ol class="method-steps" id="method-steps" aria-live="polite"></ol>
+      <p class="method-note">Neighbours are checked in alphabetical order. If two unvisited nodes have the same total, pick the one with the lower heuristic: it is estimated to be closer to the goal.</p>
+    </section>
+  </div>
+
+  <section class="panel setup-panel no-print" aria-labelledby="setup-h">
+    <h2 id="setup-h">Try it yourself</h2>
+    <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward and <kbd>R</kbd> reset.</p>
+
+    <div class="presets" role="group" aria-labelledby="presets-h">
+      <p id="presets-h" class="presets-h">Graphs to try:</p>
+      <button type="button" class="btn small" data-graph="g1" aria-pressed="true">Graph 1 (8 nodes)</button>
+      <button type="button" class="btn small" data-graph="card" aria-pressed="false">Revision card graph</button>
+      <button type="button" class="btn small" data-graph="tree" aria-pressed="false">Tree</button>
+      <button type="button" class="btn small" data-graph="bad" aria-pressed="false">Misleading heuristic</button>
+    </div>
+
+    <form class="predict no-print" id="predict-form" aria-labelledby="predict-h">
+      <h3 id="predict-h">Predict first</h3>
+      <p>Before you press Play: which path will A* find for <span id="graph-name">this graph</span>, and how long is it?</p>
+      <div class="predict-row">
+        <label for="predict-path">Path</label>
+        <input type="text" id="predict-path" autocomplete="off" placeholder="e.g. A, B, D" aria-describedby="predict-result">
+        <label for="predict-dist">Distance</label>
+        <input type="text" id="predict-dist" class="short" autocomplete="off" inputmode="numeric">
+        <button type="submit" class="btn">Check my prediction</button>
+      </div>
+      <details>
+        <summary>Hint</summary>
+        <p>Don't just follow the shortest edge each time. A* picks the unvisited node with the lowest <strong>distance travelled + heuristic</strong>. A node visited early can still be on a longer route.</p>
+      </details>
+      <div class="predict-result" id="predict-result" aria-live="polite"></div>
+    </form>
+
+    <form class="custom-input graph-input no-print" id="graph-form">
+      <div class="wide">
+        <label for="edges">Edges and weights (change any number, or type your own graph)</label>
+        <input type="text" id="edges" autocomplete="off" aria-describedby="graph-error">
+      </div>
+      <div class="wide">
+        <label for="heurs">Heuristic for every node</label>
+        <input type="text" id="heurs" autocomplete="off" aria-describedby="graph-error">
+      </div>
+      <div>
+        <label for="start-node">Start</label>
+        <input type="text" id="start-node" class="tiny" autocomplete="off" maxlength="1">
+      </div>
+      <div>
+        <label for="goal-node">Goal</label>
+        <input type="text" id="goal-node" class="tiny" autocomplete="off" maxlength="1">
+      </div>
+      <button type="submit" class="btn">Run A* on this graph</button>
+      <p class="input-error" id="graph-error" aria-live="polite"></p>
+    </form>
+    <p class="ms-note">If two unvisited nodes have the same total, we pick the one with the lower heuristic, because it is estimated to be closer to the goal. Your revision card does the same.</p>
+
+    <h3 class="fill-h">Fill in the table</h3>
+    <p>Complete the table for the graph above, then press <strong>Check</strong>. Write the nodes in the order they are found. When a shorter route to a node is found, write the new value after the old one (for example <code>46 34</code>), as if you had crossed the old one out.</p>
+    <div id="try-fill"></div>
+  </section>
+
+  <section class="panel learn-panel" aria-labelledby="learn-h">
+    <h2 id="learn-h">What to learn</h2>
+    <p>These match your revision cards.</p>
+    <div class="learn-grid">
+      <div class="learn-card">
+        <h3>Key facts about A*</h3>
+        <ul>
+          <li>Uses an estimated distance from the final node called a <strong>heuristic</strong>; this helps produce a solution in a faster time</li>
+          <li>Chooses which path to take next based on the lowest total of distance travelled + heuristic</li>
+          <li>Doesn't need to find all possible solutions (saves time)</li>
+          <li>A* adds the heuristic to choose the route most likely to be in the right direction</li>
+          <li>A* is not guaranteed to find the shortest path (it depends on how accurate the heuristic is)</li>
+        </ul>
+        <details class="deeper"><summary>Going deeper</summary>
+          <p>A* does find the shortest path as long as the heuristic never <strong>overestimates</strong> the real distance to the goal. If a heuristic is too big, A* can be put off the best route and stop on a longer one. Load the <strong>Misleading heuristic</strong> graph to see this happen: B's heuristic is 10, but B is only 2 away from Z.</p>
+        </details>
+      </div>
+      <div class="learn-card">
+        <h3>How to fill in the table</h3>
+        <ol>
+          <li>Start node: distance travelled 0, add its heuristic.</li>
+          <li>Pick the unvisited node with the lowest distance travelled + heuristic. If it is the goal, stop.</li>
+          <li>Otherwise, mark it as visited. For each neighbour not yet visited, distance travelled = this node's distance + the edge weight.</li>
+          <li>New node: fill in a new row, with this node as its previous node. Already in the table with a bigger distance: cross out and update. Otherwise: no change.</li>
+          <li>Repeat from step 2. At the end, follow the previous nodes back from the goal, then write the path from start to goal.</li>
+        </ol>
+      </div>
+      <div class="learn-card">
+        <h3>Similarities between A* and Dijkstra's</h3>
+        <ul>
+          <li>Both use graphs that have weights</li>
+          <li>Both find a route between two nodes</li>
+          <li>Both are pathfinding algorithms</li>
+        </ul>
+      </div>
+      <div class="learn-card">
+        <h3>Differences between A* and Dijkstra's</h3>
+        <ul>
+          <li>A* is not guaranteed to find the shortest path (it depends on how accurate the heuristic is), but Dijkstra's is</li>
+          <li>A* uses heuristics and Dijkstra's does not</li>
+          <li>Dijkstra's completes all calculations using edge weightings, whereas A* adds a heuristic to the weighting</li>
+          <li>A* is faster than Dijkstra's</li>
+          <li>A* is computationally less expensive than Dijkstra's</li>
+          <li>A* finds the shortest path between the start and the end node, whereas Dijkstra's can find the shortest path between the start node and all the other nodes</li>
+        </ul>
+        <p><a href="../dijkstra/">See Dijkstra&#x27;s algorithm in action</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel read-code" aria-labelledby="code-h">
+    <h2 id="code-h">Read and trace the code</h2>
+    <p>You will not have to write A* in the exam, but you may be asked to read and trace code for it. OCR has not published A* code, so this is our own version in OCR style. Each node stores its <code>distance</code> (distance travelled), <code>heuristic</code> and <code>previous</code> node. <code>lowestTotal(unvisited)</code> gives the unvisited node with the lowest <code>distance + heuristic</code>, and <code>path(goal)</code> follows the <code>previous</code> nodes back to the start. Neighbours are taken in alphabetical order.</p>
+    <details class="code-box"><summary>Show the code</summary>
+        <ol class="code static-code">
+          <li>function aStar(start, goal)</li>
+          <li>    unvisited = new List()</li>
+          <li>    visited = new List()</li>
+          <li>    start.distance = 0</li>
+          <li>    start.previous = null</li>
+          <li>    unvisited.add(start)</li>
+          <li>    while unvisited.isEmpty() == false</li>
+          <li>        current = lowestTotal(unvisited)</li>
+          <li>        if current == goal then</li>
+          <li>            return path(goal)</li>
+          <li>        endif</li>
+          <li>        unvisited.remove(current)</li>
+          <li>        visited.add(current)</li>
+          <li>        for i = 0 to current.neighbours().length - 1</li>
+          <li>            neighbour = current.neighbours()[i]</li>
+          <li>            if visited.contains(neighbour) == false then</li>
+          <li>                newDistance = current.distance + weight(current, neighbour)</li>
+          <li>                if unvisited.contains(neighbour) == false then</li>
+          <li>                    neighbour.distance = newDistance</li>
+          <li>                    neighbour.previous = current</li>
+          <li>                    unvisited.add(neighbour)</li>
+          <li>                elseif newDistance &lt; neighbour.distance then</li>
+          <li>                    neighbour.distance = newDistance</li>
+          <li>                    neighbour.previous = current</li>
+          <li>                endif</li>
+          <li>            endif</li>
+          <li>        next i</li>
+          <li>    endwhile</li>
+          <li>    return null</li>
+          <li>endfunction</li>
+        </ol>
+    </details>
+    <ol class="parts code-qs">
+      <li><span class="part">C1</span><div>
+        <p>Give the line number where the algorithm chooses which node to visit next. <span class="marks">[1]</span></p>
+        <details><summary>Answer</summary><ul><li>Line 08</li></ul></details>
+      </div></li>
+      <li><span class="part">C2</span><div>
+        <p>The code is run on the graph in exam-style question Q1, below. When <code>current</code> is C and <code>neighbour</code> is D, give the value of <code>newDistance</code> on line 17, and state which of lines 19 or 23 is run next. <span class="marks">[2]</span></p>
+        <details><summary>Answer</summary><ul><li><code>newDistance</code> = 25 + 9 = 34</li><li>Line 23 (D is already unvisited with distance 46, and 34 is shorter, so it is updated)</li></ul></details>
+      </div></li>
+      <li><span class="part">C3</span><div>
+        <p>Explain the purpose of lines 22 to 24. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary><p class="ms-rule">1 mark per point, to a maximum of 2.</p><ul><li>They run when a shorter route to a node that has already been found is discovered</li><li>The node's distance travelled is replaced by the shorter distance</li><li>Its previous node is changed to the current node</li></ul></details>
+      </div></li>
+      <li><span class="part">C4</span><div>
+        <p>Explain why the goal is checked on line 09, when it is taken from the unvisited list, and not when it is first added on line 21. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary><p class="ms-rule">1 mark per point, to a maximum of 2.</p><ul><li>When the goal is first added, a shorter route to it may still be found</li><li>Its distance can still be updated while it is unvisited</li><li>When it is chosen on line 08 it has the lowest total, so no other route can do better</li></ul></details>
+      </div></li>
+    </ol>
+  </section>
+
+  <section class="panel exam-q" aria-labelledby="exam-h">
+    <h2 id="exam-h">Exam-style questions</h2>
+    <p>These questions are written in the style of OCR's exam papers. Answer each one first, then open the mark points.</p>
+    <ol class="parts">
+      <li><span class="part">Q1</span><div>
+        <p>A delivery robot is planning a route around a warehouse. Its starting position is node A and the loading bay is node G. The numbers on the edges are distances in metres, and the number in italics under each node is its heuristic.</p>
+        <div class="q-graph" data-fig="exam" role="img" aria-label="A weighted graph. Edges: A-B 16, A-C 25, B-D 30, B-E 22, C-D 9, D-F 18, E-G 47, F-G 24. Heuristics: A 70, B 50, C 45, D 38, E 40, F 20, G 0."></div>
+        <p>Show how the A* algorithm would find the shortest path from A to G. Complete the table, then give the final path and its distance. Node A has been done for you. <span class="marks">[8]</span></p>
+        <div data-fill="exam" id="exam-fill"></div>
+        <button type="button" class="btn small" data-load-graph="exam">Watch it in the animation</button>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark for each correct row (B to G), 1 mark for the final path, 1 mark for the distance. Show the crossed-out values when a distance is updated.</p>
+          <ul>
+            <li>B: 16, 50, 66, previous A</li>
+            <li>C: 25, 45, 70, previous A</li>
+            <li>D: 46 updated to 34, 38, 84 updated to 72, previous B updated to C</li>
+            <li>E: 38, 40, 78, previous B</li>
+            <li>F: 52, 20, 72, previous D</li>
+            <li>G: 76, 0, 76, previous F</li>
+            <li>Final path: A, C, D, F, G</li>
+            <li>Distance: 76</li>
+          </ul>
+          <p class="ms-note">The order the nodes are visited is A, B, C, D, F, G. E is found but never visited, because its total (78) is bigger than G's (76).</p>
+        </details>
+      </div></li>
+      <li><span class="part">Q2</span><div>
+        <p>Explain what is meant by a heuristic in the A* algorithm, and why it is used. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 2.</p>
+          <ul>
+            <li>An estimate of the distance (cost) from a node to the goal / final node</li>
+            <li>It is added to the distance travelled to decide which node to visit next</li>
+            <li>It steers the search in the direction most likely to be right, so a solution is found faster / fewer nodes are visited</li>
+          </ul>
+        </details>
+      </div></li>
+      <li><span class="part">Q3</span><div>
+        <p>Compare the A* algorithm with Dijkstra&#x27;s algorithm. <span class="marks">[4]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 4.</p>
+          <ul>
+            <li>A* uses a heuristic; Dijkstra&#x27;s does not</li>
+            <li>Dijkstra&#x27;s does all its calculations using only the edge weights; A* adds a heuristic to the weights</li>
+            <li>A* is usually faster than Dijkstra&#x27;s, depending on how good the heuristic is</li>
+            <li>A* is usually less computationally expensive than Dijkstra&#x27;s</li>
+            <li>The heuristic is an estimate of the distance from a node to the goal node</li>
+            <li>A* adds the heuristic to choose the route most likely to be in the right direction</li>
+            <li>A* finds the shortest path between the start and the goal; Dijkstra&#x27;s can find the shortest path from the start to every other node</li>
+            <li>A* is not guaranteed to find the shortest path (it depends on how accurate the heuristic is); Dijkstra&#x27;s is</li>
+            <li>Both use weighted graphs</li>
+            <li>Both find a route between two nodes</li>
+            <li>Both are pathfinding algorithms</li>
+          </ul>
+          <p class="ms-note">"Compare" means similarities as well as differences. A difference is clearest when you say what each algorithm does.</p>
+        <p class="ms-note">See Dijkstra&#x27;s in action on the <a href="../dijkstra/">Dijkstra&#x27;s page</a>.</p>
+        </details>
+      </div></li>
+      <li><span class="part">Q4</span><div>
+        <p>A* is run again on the graph in Q1, but the heuristic for node C is changed from 45 to 70. State the route that A* now finds, and explain why it is different. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 3.</p>
+          <ul>
+            <li>Route found: A, B, E, G (distance 85)</li>
+            <li>C's total is now 25 + 70 = 95, so C is never visited before the goal is reached</li>
+            <li>G is reached through E with a total of 85, which is lower than C's total</li>
+            <li>The heuristic for C (70) overestimates the real distance from C to G (51), so A* does not find the shortest path (76)</li>
+          </ul>
+          <p class="ms-note">Try it: in Try it yourself, load the exam-style graph using the button in Q1, change <code>C 45</code> to <code>C 70</code> and run it.</p>
+        </details>
+      </div></li>
+      <li><span class="part">Q5</span><div>
+        <p>A puzzle game has a character that moves on a grid of squares towards a treasure chest. The program uses the A* algorithm to plan the character&#x27;s route.</p>
+        <p>(a) Suggest a heuristic the program could use, and explain why it is suitable. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary><p class="ms-rule">1 mark per point, to a maximum of 2.</p><ul><li>The straight-line distance from a square to the chest (or the number of squares across plus the number of squares up or down)</li><li>It can be calculated quickly from the two positions</li><li>It never overestimates the real distance (walls can only make the route longer), so the shortest path is still found</li></ul></details>
+        <p>(b) Write a function <code>heuristic(x, y, chestX, chestY)</code> that returns the straight-line distance from square (x, y) to the chest. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary><p class="ms-rule">1 mark per point, to a maximum of 3.</p><ul><li>Function with the four parameters, returning a value</li><li>Works out the differences <code>chestX - x</code> and <code>chestY - y</code></li><li>Squares the differences and adds them</li><li>Returns the square root of the total</li></ul>
+          <ol class="code static-code"><li>function heuristic(x, y, chestX, chestY)</li><li>    dx = chestX - x</li><li>    dy = chestY - y</li><li>    return sqrt(dx * dx + dy * dy)</li><li>endfunction</li></ol>
+          <p class="ms-note">An example answer. <code>sqrt</code> stands for whatever square root function your language has (in Python, <code>math.sqrt</code>).</p>
+        </details>
+        <p>(c) Explain <strong>one</strong> benefit of using a heuristic in this game. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary><p class="ms-rule">1 mark per point, to a maximum of 2.</p><ul><li>The search heads towards the chest first</li><li>So fewer squares are checked / the route is found faster</li><li>This matters because the route may need to be worked out many times while the game is running</li></ul></details>
+      </div></li>
+    </ol>
+  </section>
+
+  <section class="subtopic" aria-labelledby="think-h">
+    <h2 id="think-h">Think about it</h2>
+    <ol>
+      <li>On Graph 1, which node is never visited? Which node is never even found (it never gets a row)? Why didn't A* need them? How does this make A* faster than checking every possible route?</li>
+      <li>Change every heuristic in Graph 1 to 0 and run it again. How many nodes are visited now? With no heuristic, A* behaves like <a href="../dijkstra/">Dijkstra's algorithm</a>. In the worst case (a heuristic that gives no help), how many nodes does A* have to visit for a graph with n nodes?</li>
+      <li>To pick the next node, A* checks every unvisited node it has found to find the lowest total. If there are n nodes, about how many checks can one pick take? A* can pick up to n nodes, so why is this O(n²) in the worst case? How could a <strong>priority queue</strong> help?</li>
+      <li>What extra memory does A* need for each node (think about the table)? Why is its space complexity O(n)?</li>
+      <li>Load the <strong>Misleading heuristic</strong> graph. Which route does A* find? What is the real shortest route? Which heuristic is to blame, and what rule should a heuristic follow so that A* always finds the shortest path?</li>
+      <li>A* stops when the goal is <strong>picked</strong> as the next node to visit, not when it is first <strong>found</strong>. Why? (Hint: an unvisited node can still be updated with a shorter route.)</li>
+      <li>Load the <strong>Tree</strong>. How many nodes does A* visit? Now load the Tree on the <a href="../dijkstra/">Dijkstra&#x27;s page</a>: how many does Dijkstra&#x27;s visit? A tree is a graph with no cycles, so the same method works.</li>
+      <li>In a game, a character moves on a grid. A common heuristic is the straight-line distance to the target. Why is this a good heuristic? Why would it never overestimate the real distance?</li>
+    </ol>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/cs-logo-full.svg" alt="Computer Science Department" width="188" height="40">
+    <p>Resources to support the OCR A-level Computer Science specification (H446). Always check the
+    <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
+  </div>
+</footer>
+<script src="a-star.js"></script>
+</body>
+</html>
