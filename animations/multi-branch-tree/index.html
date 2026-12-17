@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../../assets/css/style.css">
 <link rel="stylesheet" href="../animation.css">
 <link rel="stylesheet" href="mbt.css">
+<link rel="stylesheet" href="../section-nav.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -22,13 +23,13 @@
     </nav>
   </div>
 </header>
-<main id="main" class="wrap c02">
+<main id="main" class="wrap c02" data-snav="watch:Watch and try it|kind:What kind of structure?|exam:Exam questions">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-3-algorithms.html">2.3 Algorithms</a></li><li aria-current="page">Multi-branch trees</li></ol></nav>
 
   <h1><span class="spec-code">2.3.1</span> Multi-branch trees: adding and deleting nodes</h1>
   <p class="lead">In a <strong>multi-branch</strong> (general) tree, a node can have any number of children, not just two as in a binary tree. Each node is stored with its data and a <strong>list of pointers to its children</strong>; a leaf node has no children, so it holds a <strong>null pointer</strong>. To add or delete a node you follow pointers from the root, then change one list of pointers: the other nodes never move. Deleting a node that has children removes its whole <strong>subtree</strong>.</p>
 
-  <div class="anim-layout std-layout" id="anim-area">
+  <div data-topic="watch" class="anim-layout std-layout" id="anim-area">
     <section class="panel vis-panel" aria-labelledby="vis-h">
       <h2 id="vis-h" class="visually-hidden">Animation</h2>
       <div class="controls" role="group" aria-label="Animation controls">
@@ -82,7 +83,7 @@
     </section>
   </div>
 
-  <section class="panel setup-panel no-print" aria-labelledby="setup-h">
+  <section data-topic="watch" class="panel setup-panel no-print" aria-labelledby="setup-h">
     <h2 id="setup-h">Try it yourself</h2>
     <p class="kbd-help">Click a node to select it, type the data for a new node, then choose <strong>Add child</strong>, <strong>Add to right</strong> (as the next sibling, with the same parent) or <strong>Delete</strong>. Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward, <kbd>R</kbd> reset, <kbd>C</kbd> hide or show the steps.</p>
     <label class="pred-toggle"><input type="checkbox" id="predict-on" checked> Predict first: before a delete, click the nodes you think will be removed</label>
@@ -93,7 +94,7 @@
     <p class="ms-note">Try deleting a leaf (such as Y), then a node with children (such as S, or Q). Add a node to the right of V, then delete a row and add again: the new node takes the first free row, wherever it is in the array.</p>
   </section>
 
-  <section class="panel ws-panel" aria-labelledby="mv-h">
+  <section data-topic="watch" class="panel ws-panel" aria-labelledby="mv-h">
     <h2 id="mv-h">What really happens in memory</h2>
     <div class="mistake">
       <h3>Common mistakes</h3>
@@ -104,7 +105,7 @@
     <p>A multi-branch tree can only be searched by visiting the nodes one by one, for example with a <a href="../tree-traversal/">breadth-first traversal</a>: unlike a binary search tree, the data is not in order.</p>
   </section>
 
-  <section class="panel ws-panel" aria-labelledby="tog-h">
+  <section data-topic="kind" class="panel ws-panel" aria-labelledby="tog-h">
     <h2 id="tog-h">Exam practice: what kind of structure is it?</h2>
     <p>Exam diagrams are not always drawn neatly from the top down. Decide what each one is, then press <strong>Check</strong>. A <strong>tree</strong> is connected and has no cycles; if you can go round in a loop it is a <strong>graph</strong>. A <strong>binary tree</strong> has at most two children per node; a <strong>binary search tree</strong> also keeps smaller values to the left and larger to the right; a <strong>multi-branch tree</strong> has a node with more than two children. For a tree, press <strong>Redraw as a tree</strong> to see it hang from its root.</p>
     <div class="tog-nav" role="group" aria-label="Choose a diagram">
@@ -171,7 +172,7 @@
       </div>
   </section>
 
-  <section class="panel exam-q" aria-labelledby="exam-h">
+  <section data-topic="exam" class="panel exam-q" aria-labelledby="exam-h">
     <h2 id="exam-h">Exam-style questions</h2>
     <p>These questions are written in the style of OCR's exam papers. Answer each one first, then open the mark points.</p>
     <ol class="parts">
@@ -293,7 +294,7 @@
     </ol>
   </section>
 
-  <section class="subtopic" aria-labelledby="think-h">
+  <section data-topic="exam" class="subtopic" aria-labelledby="think-h">
     <h2 id="think-h">Think about it</h2>
     <ol>
       <li>To find a node you may have to visit every node in the tree. What is the time complexity of a search? Why can a binary search tree do better?</li>
@@ -315,5 +316,6 @@
 <script src="../hide-code.js"></script>
 <script src="../lock-heights.js"></script>
 <script src="mbt.js"></script>
+<script src="../section-nav.js"></script>
 </body>
 </html>

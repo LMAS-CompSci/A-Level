@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../../assets/css/style.css">
 <link rel="stylesheet" href="../animation.css">
 <link rel="stylesheet" href="abstraction.css">
+<link rel="stylesheet" href="../section-nav.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -22,7 +23,7 @@
     </nav>
   </div>
 </header>
-<main id="main" class="wrap c02">
+<main id="main" class="wrap c02" data-snav="what:What abstraction is|why:Reasons and benefits|reality:Model vs reality|model:Build a model">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-1-computational-thinking.html">2.1 Elements of computational thinking</a></li><li aria-current="page">Thinking abstractly</li></ol></nav>
 
   <h1><span class="spec-code">2.1.1</span> Thinking abstractly</h1>
@@ -31,7 +32,7 @@
   <section class="panel key-panel" aria-labelledby="key-h">
     <h2 id="key-h">The key ideas</h2>
     <div class="key-grid">
-      <div class="key-card">
+      <div class="key-card" data-topic="what">
         <h3>What is abstraction?</h3>
         <ul>
           <li>Removing unnecessary elements from a problem</li>
@@ -39,7 +40,7 @@
           <li>Focusing on only the necessary parts</li>
         </ul>
       </div>
-      <div class="key-card">
+      <div class="key-card" data-topic="why">
         <h3>Why do we need it?</h3>
         <ul>
           <li>Reality is too complex to model every detail</li>
@@ -47,12 +48,12 @@
           <li>Computers have limited memory and processing power</li>
         </ul>
       </div>
-      <div class="key-card">
+      <div class="key-card" data-topic="what">
         <h3>The two words to use</h3>
         <p class="two-words"><span>Remove</span><span>Simplify</span></p>
         <p>When you give an example, say which detail is <strong>removed</strong> or <strong>simplified</strong>, and why it isn't needed for this purpose.</p>
       </div>
-      <div class="key-card">
+      <div class="key-card" data-topic="why">
         <h3>What are the benefits?</h3>
         <ul>
           <li>Less memory and processing needed</li>
@@ -62,7 +63,7 @@
         </ul>
       </div>
     </div>
-    <div class="asks">
+    <div class="asks" data-topic="general">
       <h3>Four ways a question can ask about it</h3>
       <p>You will usually be given a scenario. Be ready to explain:</p>
       <ol>
@@ -73,7 +74,7 @@
       </ol>
       <p>Each time, apply the benefits to the scenario too: say what it saves or makes easier <em>for this program</em>.</p>
     </div>
-    <div class="warmup" data-fill>
+    <div class="warmup" data-fill data-topic="general">
       <p class="warmup-h"><strong>Warm-up:</strong> complete the description. Use each word once: <code>model</code>, <code>purpose</code>, <code>remove</code>, <code>simplify</code>, <code>unnecessary</code>.</p>
       <p class="gap-line">Abstraction is when we <input class="gap" data-a="remove" aria-label="Gap 1"> the <input class="gap" data-a="unnecessary" aria-label="Gap 2"> details of a problem and <input class="gap" data-a="simplify" aria-label="Gap 3"> the rest. The result is a <input class="gap" data-a="model" aria-label="Gap 4">, and which details it keeps depends on its <input class="gap" data-a="purpose" aria-label="Gap 5">.</p>
       <div class="ws-buttons"><button type="button" class="btn small fill-check">Check</button><button type="button" class="btn small fill-show">Show answers</button><span class="ws-result fill-result" aria-live="polite"></span></div>
@@ -81,7 +82,7 @@
   </section>
 
   <!-- ===================== 1. Abstraction slider ===================== -->
-  <section class="act" id="slider" aria-labelledby="slider-h">
+  <section class="act" data-topic="what" id="slider" aria-labelledby="slider-h">
     <h2 id="slider-h"><span class="act-n">1</span> From reality to model</h2>
     <p class="act-intro">Choose a scenario, then move from <strong>reality</strong> to the <strong>model</strong> one step at a time. Before each step, predict what goes next. Watch what is removed, what is simplified and what is kept.</p>
     <div class="version-tabs" role="tablist" aria-label="Scenario">
@@ -118,7 +119,7 @@
   </section>
 
   <!-- ===================== 2. Keep, simplify or remove ===================== -->
-  <section class="act" id="sort" aria-labelledby="sort-h">
+  <section class="act" data-topic="what" id="sort" aria-labelledby="sort-h">
     <h2 id="sort-h"><span class="act-n">2</span> Keep, simplify or remove?</h2>
     <p class="act-intro">Read the purpose. Put each detail in a column: drag it, or use its buttons. Press <strong>Check</strong> to see why. Then press <strong>Change the purpose</strong>: the same details, a new purpose. Which ones move?</p>
     <div class="version-tabs" role="tablist" aria-label="Scenario">
@@ -146,7 +147,7 @@
   </section>
 
   <!-- ===================== 3. Why abstract it? ===================== -->
-  <section class="act" id="why" aria-labelledby="why-h">
+  <section class="act" data-topic="why" id="why" aria-labelledby="why-h">
     <h2 id="why-h"><span class="act-n">3</span> Why abstract it? Give the reason</h2>
     <p class="act-intro">Exam questions often ask for the <strong>reasons</strong> for abstraction or its <strong>benefits</strong>. Either way, a full answer has three parts: the detail that is removed or simplified, the general <strong>benefit</strong>, and what that benefit means <strong>for this program</strong>. For each row, choose the benefit, then choose how it applies to the scenario.</p>
     <div class="panel">
@@ -166,7 +167,7 @@
   </section>
 
   <!-- ===================== 3. Reality vs model ===================== -->
-  <section class="act" id="reality" aria-labelledby="real-h">
+  <section class="act" data-topic="reality" id="reality" aria-labelledby="real-h">
     <h2 id="real-h"><span class="act-n">4</span> Reality vs model: what does it cost?</h2>
     <p class="act-intro">A model is useful because details are missing. But every missing detail is something the model can't tell you. Compare the two maps, then match each difference to what it costs the user.</p>
     <div class="compare">
@@ -213,7 +214,7 @@
   </section>
 
   <!-- ===================== 4. Build the model ===================== -->
-  <section class="act" id="build" aria-labelledby="build-h">
+  <section class="act" data-topic="model" id="build" aria-labelledby="build-h">
     <h2 id="build-h"><span class="act-n">5</span> Build the model</h2>
     <p class="act-intro">Devising an abstract model means turning a real situation into things a program can store and rules it can follow. Fill in the gaps.</p>
     <div class="version-tabs" role="tablist" aria-label="Model to build">
@@ -303,7 +304,7 @@ endprocedure</code></pre>
     <h2 id="exam-h"><span class="act-n">6</span> Exam-style questions</h2>
     <p>These questions are written in the style of OCR's exam papers. Answer each one first, then open the mark points. In every answer, <strong>apply it to the scenario</strong>: name the detail from the question.</p>
     <ol class="parts">
-      <li><span class="part">Q1</span><div>
+      <li data-topic="what why reality"><span class="part">Q1</span><div>
         <p>A company is writing a flight simulator to train airline pilots to land in bad weather.</p>
         <p>(a) State what is meant by abstraction. <span class="marks">[2]</span></p>
         <details><summary>Mark points</summary>
@@ -345,7 +346,7 @@ endprocedure</code></pre>
         </details>
       </div></li>
 
-      <li><span class="part">Q2</span><div>
+      <li data-topic="what why"><span class="part">Q2</span><div>
         <p>A driving school uses a driving simulator so that learner drivers can practise before their test.</p>
         <p>(a) Explain <strong>two</strong> ways abstraction could be used in the driving simulator. <span class="marks">[4]</span></p>
         <details><summary>Mark points</summary>
@@ -383,7 +384,7 @@ endprocedure</code></pre>
         </details>
       </div></li>
 
-      <li><span class="part">Q3</span><div>
+      <li data-topic="what why reality"><span class="part">Q3</span><div>
         <p>A transport company gives passengers a map of its underground railway. The map is an abstraction of the real network.</p>
         <p>(a) Identify <strong>two</strong> details of the real network that are not shown on the map. <span class="marks">[2]</span></p>
         <details><summary>Mark points</summary>
@@ -408,7 +409,7 @@ endprocedure</code></pre>
         </details>
       </div></li>
 
-      <li><span class="part">Q4</span><div>
+      <li data-topic="model what"><span class="part">Q4</span><div>
         <p>A program will simulate a lift in a six-storey building, to test how long people wait.</p>
         <p>(a) Identify <strong>three</strong> items of data the simulation would need to store about the lift. <span class="marks">[3]</span></p>
         <details><summary>Mark points</summary>
@@ -435,7 +436,7 @@ endprocedure</code></pre>
         <details><summary>Mark points</summary><ul><li>Integer</li><li>Boolean</li></ul></details>
       </div></li>
 
-      <li><span class="part">Q5</span><div>
+      <li data-topic="what why"><span class="part">Q5</span><div>
         <p>A gym manager wants a program to book time on the equipment. A plan of the gym is shown below.</p>
         <svg class="plan" viewBox="0 0 600 340" role="img" aria-label="Plan of a gym, drawn with simple shapes and labels"><rect x="4" y="4" width="592" height="332" class="p-room"/><rect x="4" y="4" width="200" height="44" class="p-fix"/><text x="104.0" y="31.0" text-anchor="middle">Reception</text><rect x="30" y="80" width="80" height="44" class="p-obj"/><text x="70.0" y="107.0" text-anchor="middle">Treadmill</text><rect x="130" y="80" width="80" height="44" class="p-obj"/><text x="170.0" y="107.0" text-anchor="middle">Treadmill</text><rect x="230" y="80" width="80" height="44" class="p-obj"/><text x="270.0" y="107.0" text-anchor="middle">Bike</text><rect x="30" y="160" width="120" height="60" class="p-obj"/><text x="90.0" y="195.0" text-anchor="middle">Weights</text><circle cx="260" cy="190" r="40" class="p-obj"/><text x="260" y="195" text-anchor="middle">Mats</text><rect x="400" y="4" width="196" height="120" class="p-fix"/><text x="498.0" y="69.0" text-anchor="middle">Studio</text><rect x="420" y="200" width="176" height="136" class="p-fix"/><text x="508.0" y="265.0" text-anchor="middle">Changing</text><text x="508.0" y="281.0" text-anchor="middle">rooms</text><rect x="4" y="290" width="90" height="46" class="p-fix"/><text x="49.0" y="318.0" text-anchor="middle">Door</text></svg>
         <p>(a) State <strong>three</strong> ways that abstraction has been used in the plan. <span class="marks">[3]</span></p>
@@ -473,7 +474,7 @@ endprocedure</code></pre>
         </details>
       </div></li>
 
-      <li><span class="part">Q6</span><div>
+      <li data-topic="what"><span class="part">Q6</span><div>
         <p>Priya is creating an online multiplayer game in which players build their own farm. Each farm can have animals, crops and buildings. Players can buy new animals, sell what they grow and visit other players' farms.</p>
         <p>Describe how Priya could use abstraction in the design of her farm game. <span class="marks">[3]</span></p>
         <details><summary>Mark points</summary>
@@ -488,7 +489,7 @@ endprocedure</code></pre>
         </details>
       </div></li>
 
-      <li><span class="part">Q7</span><div>
+      <li data-topic="what why reality"><span class="part">Q7</span><div>
         <p>A city tram company wants a computer system to show where each of its trams is and any faults on the tracks. It uses abstraction to create a virtual model of the tram network.</p>
         <p>(a) Define the term &lsquo;abstraction&rsquo;. <span class="marks">[1]</span></p>
         <details><summary>Mark points</summary>
@@ -522,10 +523,10 @@ endprocedure</code></pre>
   <section class="subtopic" aria-labelledby="think-h">
     <h2 id="think-h">Think about it</h2>
     <ol>
-      <li>Is a more detailed simulator always a better one? Think about the cost, the time to write it and the hardware it needs, but also whether the skills transfer to the real thing.</li>
-      <li>The revision card says a driving simulator has <em>simplified</em> weather, not <em>removed</em> weather. Why would removing the weather completely be a bad idea for learner drivers?</li>
-      <li>Where else have you met abstraction in the course? Think about variables (a name for a memory location), high-level languages, the layers of a network protocol, and the graphs used by <a href="../dijkstra/">Dijkstra's</a> and <a href="../a-star/">A*</a>.</li>
-      <li>Sat nav apps keep the true distances that the underground map removes. Why does a sat nav need them, when an underground passenger does not?</li>
+      <li data-topic="reality">Is a more detailed simulator always a better one? Think about the cost, the time to write it and the hardware it needs, but also whether the skills transfer to the real thing.</li>
+      <li data-topic="what">The revision card says a driving simulator has <em>simplified</em> weather, not <em>removed</em> weather. Why would removing the weather completely be a bad idea for learner drivers?</li>
+      <li data-topic="what">Where else have you met abstraction in the course? Think about variables (a name for a memory location), high-level languages, the layers of a network protocol, and the graphs used by <a href="../dijkstra/">Dijkstra's</a> and <a href="../a-star/">A*</a>.</li>
+      <li data-topic="reality">Sat nav apps keep the true distances that the underground map removes. Why does a sat nav need them, when an underground passenger does not?</li>
     </ol>
   </section>
 </main>
@@ -538,5 +539,6 @@ endprocedure</code></pre>
 </footer>
 <script src="scenes.js"></script>
 <script src="abstraction.js"></script>
+<script src="../section-nav.js"></script>
 </body>
 </html>

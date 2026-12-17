@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../animation.css">
 <link rel="stylesheet" href="queue.css">
 <link rel="stylesheet" href="../spot-the-errors/spot.css">
+<link rel="stylesheet" href="../section-nav.css">
 </head>
 <body data-version="free">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -23,17 +24,17 @@
     </nav>
   </div>
 </header>
-<main id="main" class="wrap c02">
+<main id="main" class="wrap c02" data-snav="watch:Watch and try it|trace:Trace the queue|exam:Exam questions|spot:Spot the errors">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-3-algorithms.html">2.3 Algorithms</a></li><li aria-current="page">Queues</li></ol></nav>
 
   <h1><span class="spec-code">2.3.1</span> Queues</h1>
   <p class="lead">A <strong>queue</strong> is a <strong>first in, first out (FIFO)</strong> data structure: items join at the back (<strong>enqueue</strong>) and leave from the front (<strong>dequeue</strong>). It uses two pointers: the <strong>head</strong> (front) and the <strong>tail</strong> (rear). Most exam questions use a <strong>linear queue</strong> stored in a static array, like this one. A <a href="../circular-queue/">circular queue</a> is a variation that reuses the space at the start of the array.</p>
 
-  <div class="version-tabs" role="tablist" aria-label="How the queue is stored">
+  <div data-topic="watch" class="version-tabs" role="tablist" aria-label="How the queue is stored">
     <button type="button" role="tab" id="tab-static" class="version-tab" aria-selected="true" aria-controls="anim-area">Linear queue: static array<span>The one most exam questions use</span></button>
     <button type="button" role="tab" id="tab-dyn" class="version-tab" aria-selected="false" aria-controls="dyn-area" tabindex="-1">Dynamic: linked nodes<span>Grows and shrinks as items join and leave</span></button>
   </div>
-  <div class="anim-layout std-layout" id="anim-area" role="tabpanel" aria-labelledby="tab-static">
+  <div data-topic="watch" class="anim-layout std-layout" id="anim-area" role="tabpanel" aria-labelledby="tab-static">
     <section class="panel vis-panel" aria-labelledby="vis-h">
       <h2 id="vis-h" class="visually-hidden">Animation</h2>
       <div class="controls" role="group" aria-label="Animation controls">
@@ -92,7 +93,7 @@
     </section>
   </div>
 
-  <section class="panel setup-panel no-print" id="static-setup" aria-labelledby="setup-h">
+  <section data-topic="watch" class="panel setup-panel no-print" id="static-setup" aria-labelledby="setup-h">
     <h2 id="setup-h">Try it yourself</h2>
     <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward, <kbd>R</kbd> reset, <kbd>C</kbd> hide or show the code. Type a value and press <strong>enqueue</strong>, or press <strong>dequeue</strong> or <strong>peek</strong>. The queue keeps its contents between operations.</p>
     <div class="presets" role="group" aria-label="Start again">
@@ -104,7 +105,7 @@
     <p class="ms-note">Dequeue an empty queue (underflow) and enqueue onto a full one (overflow). Then switch what <strong>tail</strong> points to and watch how the code changes. The head always points to the first item.</p>
   </section>
 
-  <div id="dyn-wrap" hidden>
+  <div data-topic="watch" id="dyn-wrap" hidden>
   <div class="anim-layout std-layout" id="dyn-area" role="tabpanel" aria-labelledby="tab-dyn">
     <section class="panel vis-panel" aria-labelledby="d-vis-h">
       <h2 id="d-vis-h" class="visually-hidden">Dynamic queue animation</h2>
@@ -168,7 +169,7 @@
   </section>
   </div>
 
-  <section class="panel ws-panel" aria-labelledby="mv-h">
+  <section data-topic="watch" class="panel ws-panel" aria-labelledby="mv-h">
     <h2 id="mv-h">Move the pointer, not the items</h2>
     <div class="mistake">
       <h3>Common mistake</h3>
@@ -190,7 +191,7 @@
     </div>
   </section>
 
-  <section class="panel ws-panel" aria-labelledby="ws-h">
+  <section data-topic="trace" class="panel ws-panel" aria-labelledby="ws-h">
     <h2 id="ws-h">Exam practice: trace the queue</h2>
     <div class="order-switch" role="group" aria-label="What tail points to in this trace">
       <span class="order-h">In this trace, tail points to:</span>
@@ -212,7 +213,7 @@
     </div>
   </section>
 
-  <section class="panel ws-panel" aria-labelledby="spot-h">
+  <section data-topic="trace" class="panel ws-panel" aria-labelledby="spot-h">
     <h2 id="spot-h">Exam practice: read the code, then trace</h2>
     <p>Exam questions give the pointers different names, and the tail can point to the <strong>last item</strong> or the <strong>next free space</strong>. The array often still holds <strong>old values</strong> before the head. You can't tell where the queue is just by looking at the array: use the <strong>pointers</strong> and the <strong>code</strong>.</p>
     <div class="case-list" id="spot"></div>
@@ -223,7 +224,7 @@
     </div>
   </section>
 
-  <section class="panel ws-panel why-circ" aria-labelledby="circ-h">
+  <section data-topic="trace" class="panel ws-panel why-circ" aria-labelledby="circ-h">
     <h2 id="circ-h">Why can a linear queue be "full" when it has space?</h2>
     <p>In a linear queue the head only ever moves forward. Once an item is dequeued, its space at the start of the array is never used again. When the tail reaches the end of the array the queue reports <strong>full</strong>, even if most of the array is empty.</p>
     <p>A <strong>circular queue</strong> fixes this: when a pointer reaches the end of the array it wraps round to index 0 (using <code>MOD</code>), so the spaces at the start are reused. Exam questions use both, but most use a linear queue.</p>
@@ -233,7 +234,7 @@
     </div>
   </section>
 
-  <section class="panel exam-q" aria-labelledby="exam-h">
+  <section data-topic="exam" class="panel exam-q" aria-labelledby="exam-h">
     <h2 id="exam-h">Exam-style questions</h2>
     <p>These questions are written in the style of OCR's exam papers. Answer each one first, then open the mark points. Boxes and tables can be checked.</p>
     <ol class="parts" id="exam-parts">
@@ -505,7 +506,7 @@ endfunction</pre>
     </ol>
   </section>
 
-  <section class="subtopic" aria-labelledby="think-h">
+  <section data-topic="exam" class="subtopic" aria-labelledby="think-h">
     <h2 id="think-h">Think about it</h2>
     <ol>
       <li>Enqueue, dequeue and peek each take the same number of steps however long the queue is. What is their time complexity?</li>
@@ -516,7 +517,7 @@ endfunction</pre>
       <li><strong>Python check:</strong> <code>queue.pop(0)</code> removes the first item of a Python list, but every other item then shifts left, so it is O(n). Python's <code>collections.deque</code> is designed to make both ends O(1). Why might an exam still ask you to use a fixed-size array with pointers?</li>
     </ol>
   </section>
-  <section class="subtopic spot-section" id="spot-the-errors" aria-labelledby="spot-h">
+  <section data-topic="spot" class="subtopic spot-section" id="spot-the-errors" aria-labelledby="spot-h">
     <h2 id="spot-h">Spot the errors</h2>
     <p>Exam questions often give you code with errors in it. This version has some. Click each line you think is wrong, correct it and press Check. <a href="../spot-the-errors/">More spot-the-errors puzzles and exam tips</a></p>
     <div data-spot-puzzle="queue"></div>
@@ -536,5 +537,6 @@ endfunction</pre>
 <script src="dyn-queue.js"></script>
 <script src="../spot-the-errors/puzzles.js"></script>
 <script src="../spot-the-errors/spot.js"></script>
+<script src="../section-nav.js"></script>
 </body>
 </html>

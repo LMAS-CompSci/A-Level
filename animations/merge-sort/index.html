@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../animation.css">
 <link rel="stylesheet" href="merge-sort.css">
 <link rel="stylesheet" href="../spot-the-errors/spot.css">
+<link rel="stylesheet" href="../section-nav.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -23,13 +24,13 @@
     </nav>
   </div>
 </header>
-<main id="main" class="wrap c02">
+<main id="main" class="wrap c02" data-snav="watch:Watch and try it|draw:What to draw in the exam|exam:Exam questions|spot:Spot the errors">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-3-algorithms.html">2.3 Algorithms</a></li><li aria-current="page">Merge sort</li></ol></nav>
 
   <h1><span class="spec-code">2.3.1</span> Merge sort</h1>
   <p class="lead">Merge sort keeps <strong>splitting</strong> the list in half until every part holds just one item (a list of one item is already sorted). Then it <strong>merges</strong> the parts back together in pairs, always taking the smaller front item first, until there is one sorted list.</p>
 
-  <div class="anim-layout std-layout">
+  <div data-topic="watch" class="anim-layout std-layout">
     <section class="panel vis-panel" aria-labelledby="vis-h">
       <h2 id="vis-h" class="visually-hidden">Animation</h2>
       <div class="controls" role="group" aria-label="Animation controls">
@@ -84,7 +85,7 @@
     </section>
   </div>
 
-  <section class="panel setup-panel no-print" aria-labelledby="setup-h">
+  <section data-topic="watch" class="panel setup-panel no-print" aria-labelledby="setup-h">
     <h2 id="setup-h">Try it yourself</h2>
     <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward, <kbd>R</kbd> reset, <kbd>C</kbd> hide or show the code.</p>
     <div class="presets" role="group" aria-labelledby="presets-h">
@@ -106,7 +107,7 @@
     </form>
   </section>
 
-  <section class="panel diagram-panel" aria-labelledby="diag-h">
+  <section data-topic="draw" class="panel diagram-panel" aria-labelledby="diag-h">
     <h2 id="diag-h">What to draw in the exam</h2>
     <p>Exam questions often say "Show how a merge sort will sort…". Draw the list splitting in half, row by row, until every item is on its own. Then draw it merging back together in pairs, row by row, with each new group in order.</p>
     <h3 class="ws-h">Fill in the worksheet</h3>
@@ -142,7 +143,7 @@
     </details>
   </section>
 
-  <section class="panel exam-q" aria-labelledby="exam-h">
+  <section data-topic="exam" class="panel exam-q" aria-labelledby="exam-h">
     <h2 id="exam-h">Exam-style questions</h2>
     <p>These questions are written in the style of OCR's exam papers. Answer each one first, then open the mark points. Aim to hit the mark points exactly as written: don't rely on examiners accepting something close.</p>
     <ol class="parts">
@@ -232,7 +233,7 @@
 
   <p class="no-print"><a href="../../component-02/2-3-algorithms.html#s2-3-1">Back to 2.3.1 Algorithms</a></p>
 
-  <section class="subtopic" aria-labelledby="think-h">
+  <section data-topic="exam" class="subtopic" aria-labelledby="think-h">
     <h2 id="think-h">Think about it</h2>
     <ol>
       <li>How many rows of splitting are there for a list of 8 items? For 16? For 1,000? Every row of merging touches all n items. How does this give a time complexity of O(n log n)?</li>
@@ -243,7 +244,7 @@
       <li>Quick sort can be O(n²) in its worst case, but merge sort never is. So why do many programs still use quick sort?</li>
     </ol>
   </section>
-  <section class="subtopic spot-section" id="spot-the-errors" aria-labelledby="spot-h">
+  <section data-topic="spot" class="subtopic spot-section" id="spot-the-errors" aria-labelledby="spot-h">
     <h2 id="spot-h">Spot the errors</h2>
     <p>Exam questions often give you code with errors in it. This version has some. Click each line you think is wrong, correct it and press Check. <a href="../spot-the-errors/">More spot-the-errors puzzles and exam tips</a></p>
     <div data-spot-puzzle="merge"></div>
@@ -261,5 +262,6 @@
 <script src="merge-sort.js"></script>
 <script src="../spot-the-errors/puzzles.js"></script>
 <script src="../spot-the-errors/spot.js"></script>
+<script src="../section-nav.js"></script>
 </body>
 </html>

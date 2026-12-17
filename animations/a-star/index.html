@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../../assets/css/style.css">
 <link rel="stylesheet" href="../animation.css">
 <link rel="stylesheet" href="a-star.css">
+<link rel="stylesheet" href="../section-nav.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -22,13 +23,13 @@
     </nav>
   </div>
 </header>
-<main id="main" class="wrap c02">
+<main id="main" class="wrap c02" data-snav="watch:Watch and try it|learn:What to learn|code:Read and trace the code|exam:Exam questions">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-3-algorithms.html">2.3 Algorithms</a></li><li aria-current="page">A* search</li></ol></nav>
 
   <h1><span class="spec-code">2.3.1</span> A* search</h1>
   <p class="lead">A* finds a route from a start node to a goal node in a weighted graph. Each node has a <strong>heuristic</strong>: an estimate of how far it is from the goal (shown in <em>italics</em> under each node). A* always visits the <strong>unvisited</strong> node with the lowest <strong>distance travelled + heuristic</strong>, so it heads in the direction most likely to be right. Watch the table fill in row by row, just as you would fill it in for an exam question. (Some books call the unvisited and visited lists the <em>open</em> and <em>closed</em> lists.) See also <a href="../dijkstra/">Dijkstra&#x27;s shortest path</a>.</p>
 
-  <div class="anim-layout std-layout" id="anim-area">
+  <div data-topic="watch" class="anim-layout std-layout" id="anim-area">
     <section class="panel vis-panel" aria-labelledby="vis-h">
       <h2 id="vis-h" class="visually-hidden">Animation</h2>
       <div class="controls" role="group" aria-label="Animation controls">
@@ -87,7 +88,7 @@
     </section>
   </div>
 
-  <section class="panel setup-panel no-print" aria-labelledby="setup-h">
+  <section data-topic="watch" class="panel setup-panel no-print" aria-labelledby="setup-h">
     <h2 id="setup-h">Try it yourself</h2>
     <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward and <kbd>R</kbd> reset.</p>
 
@@ -143,7 +144,7 @@
     <div id="try-fill"></div>
   </section>
 
-  <section class="panel learn-panel" aria-labelledby="learn-h">
+  <section data-topic="learn" class="panel learn-panel" aria-labelledby="learn-h">
     <h2 id="learn-h">What to learn</h2>
     <p>These match your revision cards.</p>
     <div class="learn-grid">
@@ -193,7 +194,7 @@
     </div>
   </section>
 
-  <section class="panel read-code" aria-labelledby="code-h">
+  <section data-topic="code" class="panel read-code" aria-labelledby="code-h">
     <h2 id="code-h">Read and trace the code</h2>
     <p>You will not have to write A* in the exam, but you may be asked to read and trace code for it. OCR has not published A* code, so this is our own version in OCR style. Each node stores its <code>distance</code> (distance travelled), <code>heuristic</code> and <code>previous</code> node. <code>lowestTotal(unvisited)</code> gives the unvisited node with the lowest <code>distance + heuristic</code>, and <code>path(goal)</code> follows the <code>previous</code> nodes back to the start. Neighbours are taken in alphabetical order.</p>
     <details class="code-box"><summary>Show the code</summary>
@@ -250,7 +251,7 @@
     </ol>
   </section>
 
-  <section class="panel exam-q" aria-labelledby="exam-h">
+  <section data-topic="exam" class="panel exam-q" aria-labelledby="exam-h">
     <h2 id="exam-h">Exam-style questions</h2>
     <p>These questions are written in the style of OCR's exam papers. Answer each one first, then open the mark points.</p>
     <ol class="parts">
@@ -335,7 +336,7 @@
     </ol>
   </section>
 
-  <section class="subtopic" aria-labelledby="think-h">
+  <section data-topic="exam" class="subtopic" aria-labelledby="think-h">
     <h2 id="think-h">Think about it</h2>
     <ol>
       <li>On Graph 1, which node is never visited? Which node is never even found (it never gets a row)? Why didn't A* need them? How does this make A* faster than checking every possible route?</li>
@@ -358,5 +359,6 @@
 </footer>
 <script src="../lock-heights.js"></script>
 <script src="a-star.js"></script>
+<script src="../section-nav.js"></script>
 </body>
 </html>

@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../../assets/css/style.css">
 <link rel="stylesheet" href="../animation.css">
 <link rel="stylesheet" href="choose.css">
+<link rel="stylesheet" href="../section-nav.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -22,13 +23,13 @@
     </nav>
   </div>
 </header>
-<main id="main" class="wrap c02">
+<main id="main" class="wrap c02" data-snav="learn:The structures|choose:Choose the structure|justify:Write the justification|exam:Exam questions">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-3-algorithms.html">2.3 Algorithms</a></li><li aria-current="page">Choosing a data structure</li></ol></nav>
 
   <h1><span class="spec-code">2.3.1</span> Choosing a data structure</h1>
   <p class="lead">Exam questions often describe a situation and ask you to <strong>choose</strong> a data structure and <strong>justify</strong> your choice. Naming the structure usually earns one mark. The other marks come from saying <strong>what the structure does</strong> and <strong>why that suits this situation</strong>.</p>
 
-  <section class="panel" aria-labelledby="glance-h">
+  <section data-topic="learn" class="panel" aria-labelledby="glance-h">
     <h2 id="glance-h">The structures at a glance</h2>
     <p>Use this table to revise. Each row says how the structure is accessed, what it is good for and how long it takes to find an item (Big-O). The flash card decks <a href="../../flashcards/browse/index.html#1.4.2">1.4.2 Data structures</a> and <a href="../../flashcards/browse/index.html#2.3.1c">2.3.1c Algorithms (Data structures)</a> cover the same facts.</p>
     <div class="table-scroll">
@@ -52,7 +53,7 @@
     </div>
   </section>
 
-  <section class="panel ws-panel" aria-labelledby="ask-h">
+  <section data-topic="learn" class="panel ws-panel" aria-labelledby="ask-h">
     <h2 id="ask-h">Questions to ask yourself</h2>
     <p>Read the scenario and look for the clue. Work down the list: the first question you can answer "yes" to usually points to the best structure.</p>
     <ol class="ask-list">
@@ -75,27 +76,27 @@
     </div>
   </section>
 
-  <section class="panel ws-panel" aria-labelledby="sc-h">
+  <section data-topic="choose" class="panel ws-panel" aria-labelledby="sc-h">
     <h2 id="sc-h">Activity 1: choose the structure</h2>
     <p>Read the scenario and choose the best data structure. Then choose the best justification. The feedback explains why, and what is wrong with the other choices.</p>
     <div id="scenarios"></div>
   </section>
 
-  <section class="panel ws-panel" aria-labelledby="cmp-h">
+  <section data-topic="choose" class="panel ws-panel" aria-labelledby="cmp-h">
     <h2 id="cmp-h">Activity 2: which one is it true for?</h2>
     <p>"Compare" questions need a point about <strong>each</strong> structure. For each statement, tick every structure it is true for, then press <strong>Check</strong>.</p>
     <div class="cmp-picker" id="cmp-picker" role="group" aria-label="Choose a comparison"></div>
     <div id="cmp"></div>
   </section>
 
-  <section class="panel ws-panel" aria-labelledby="wr-h">
+  <section data-topic="justify" class="panel ws-panel" aria-labelledby="wr-h">
     <h2 id="wr-h">Activity 3: write the justification</h2>
     <p>Write a full answer in the box, using the frame if it helps. Then open the mark points and tick the ones your answer gives. Each point must be <strong>linked to the scenario</strong> to count.</p>
     <p class="frame"><strong>Frame:</strong> I would use a <em>(structure)</em> because it <em>(what it does)</em>. In this program that means <em>(link to the scenario)</em>. It is better than a <em>(other structure)</em> because <em>(reason)</em>.</p>
     <div id="write"></div>
   </section>
 
-  <section class="panel exam-q" aria-labelledby="exam-h">
+  <section data-topic="exam" class="panel exam-q" aria-labelledby="exam-h">
     <h2 id="exam-h">Exam-style questions</h2>
     <p>These questions are written in the style of OCR's exam papers. Answer each one first, then open the mark points.</p>
     <ol class="parts">
@@ -199,7 +200,7 @@
     </ol>
   </section>
 
-  <section class="subtopic" aria-labelledby="think-h">
+  <section data-topic="exam" class="subtopic" aria-labelledby="think-h">
     <h2 id="think-h">Think about it</h2>
     <ol>
       <li>A hash table finds an item in O(1). What happens to that if lots of keys collide and linear probing has to step along the table? What is the worst case?</li>
@@ -222,5 +223,6 @@
   </div>
 </footer>
 <script src="choose.js"></script>
+<script src="../section-nav.js"></script>
 </body>
 </html>

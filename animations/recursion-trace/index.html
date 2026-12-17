@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../../assets/css/style.css">
 <link rel="stylesheet" href="../animation.css">
 <link rel="stylesheet" href="recursion-trace.css">
+<link rel="stylesheet" href="../section-nav.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -22,18 +23,18 @@
     </nav>
   </div>
 </header>
-<main id="main" class="wrap c02">
+<main id="main" class="wrap c02" data-snav="watch:Watch and try it|iter:Recursion or iteration|exam:Exam questions">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-2-problem-solving-programming.html">2.2 Problem solving and programming</a></li><li aria-current="page">Recursion</li></ol></nav>
 
   <h1><span class="spec-code">2.2.1</span> Recursion: tracing a recursive function</h1>
   <p class="lead">A <strong>recursive</strong> subroutine calls itself from within itself. Each call gets its own copy of the variables in a new <strong>stack frame</strong> and waits on the call stack until the call it made returns. A <strong>stopping condition</strong> (base case) stops the calls. Step through the function a line at a time: watch the stack grow on the way down (<em>winding</em>), then shrink as each call gets its answer on the way back up (<em>unwinding</em>). The second tab does the same job with a loop, so you can compare recursion with iteration.</p>
 
-  <div class="version-tabs" role="tablist" aria-label="Version of the function">
+  <div data-topic="watch" class="version-tabs" role="tablist" aria-label="Version of the function">
     <button type="button" role="tab" id="tab-rec" class="version-tab" aria-selected="true" aria-controls="anim-area">Recursive version<span>recursiveTotal calls itself</span></button>
     <button type="button" role="tab" id="tab-iter" class="version-tab" aria-selected="false" aria-controls="anim-area" tabindex="-1">Iterative version<span>The same function using a loop</span></button>
   </div>
 
-  <div class="anim-layout std-layout rec-layout" id="anim-area" role="tabpanel" aria-labelledby="tab-rec">
+  <div data-topic="watch" class="anim-layout std-layout rec-layout" id="anim-area" role="tabpanel" aria-labelledby="tab-rec">
     <section class="panel vis-panel" aria-labelledby="vis-h">
       <h2 id="vis-h" class="visually-hidden">Animation</h2>
       <div class="controls" role="group" aria-label="Animation controls">
@@ -82,7 +83,7 @@
     </section>
   </div>
 
-  <section class="panel setup-panel no-print" aria-labelledby="setup-h">
+  <section data-topic="watch" class="panel setup-panel no-print" aria-labelledby="setup-h">
     <h2 id="setup-h">Try it yourself</h2>
     <p class="kbd-help">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward, <kbd>R</kbd> reset, <kbd>C</kbd> hide or show the code.</p>
     <form class="custom-input" id="param-form">
@@ -102,7 +103,7 @@
     <p class="opt-line rec-only"><label><input type="checkbox" id="broken"> <span>Break the base case: change line 02 to <code>if value = 1 then</code>. Then load <code>value = 0</code> and see what happens.</span></label></p>
   </section>
 
-  <section class="panel learn-panel" aria-labelledby="learn-h">
+  <section data-topic="watch" class="panel learn-panel" aria-labelledby="learn-h">
     <h2 id="learn-h">What to learn</h2>
     <p>These match your revision cards for 2.2.1. Learn the card version, then use the animation to see each point happen. <a href="../../flashcards/browse/index.html#2.2.1">Open the 2.2.1 flash cards</a></p>
     <div class="learn-grid">
@@ -144,7 +145,7 @@
     </div>
   </section>
 
-  <section class="subtopic" aria-labelledby="cmp-h">
+  <section data-topic="iter" class="subtopic" aria-labelledby="cmp-h">
     <h2 id="cmp-h">Recursion or iteration?</h2>
     <p>Anything you can write with recursion you can also write with a loop, and the other way round. To turn a recursive function into a loop: the <strong>base case</strong> becomes the loop's stopping condition, the <strong>change to the parameter</strong> (here, subtract 1 or 2) happens inside the loop, and a variable such as <code>total</code> keeps the running answer that the returns used to build up. Use the two tabs at the top to compare them line by line.</p>
     <div class="table-wrap">
@@ -165,14 +166,14 @@
     <p class="also-links">See recursion in action: <a href="../merge-sort/">merge sort</a>, <a href="../quick-sort/">quick sort</a>, <a href="../tree-traversal/">depth-first traversal</a> and <a href="../maze-backtracking/">backtracking through a maze</a>.</p>
   </section>
 
-  <section class="subtopic conv" aria-labelledby="conv-h">
+  <section data-topic="iter" class="subtopic conv" aria-labelledby="conv-h">
     <h2 id="conv-h">Convert it: fill in the blanks</h2>
     <p>Exam questions often give you a recursive function and ask you to complete an iterative version (or the other way round). Pick a function, fill in the gaps and press <strong>Check gaps</strong>. Then <strong>trace both versions</strong> with the same input to see that they give the same result, and how differently they use the stack.</p>
     <div class="conv-picker" role="group" aria-label="Choose a function to convert"></div>
     <div class="conv-box" id="conv-area"></div>
   </section>
 
-  <section class="panel exam-q" aria-labelledby="exam-h">
+  <section data-topic="exam" class="panel exam-q" aria-labelledby="exam-h">
     <h2 id="exam-h">Exam-style questions</h2>
     <p>These questions are written in the style of OCR's exam papers and refer to the code above, with its line numbers. Write your answer first, then open the mark points.</p>
     <ol class="parts">
@@ -284,7 +285,7 @@ endfunction</pre>
     </ol>
   </section>
 
-  <section class="subtopic" aria-labelledby="think-h">
+  <section data-topic="exam" class="subtopic" aria-labelledby="think-h">
     <h2 id="think-h">Think about it</h2>
     <ol>
       <li>Load 10, 20 and 30 in the recursive tab and note the "Calls made" tile. About how many calls does <code>recursiveTotal(n)</code> make? Why does that make its time complexity O(n)?</li>
@@ -310,5 +311,6 @@ endfunction</pre>
 <script src="../lock-heights.js"></script>
 <script src="recursion-trace.js"></script>
 <script src="convert.js"></script>
+<script src="../section-nav.js"></script>
 </body>
 </html>
