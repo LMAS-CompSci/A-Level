@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choosing a data structure | A-Level Computer Science resources</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../animation.css">
+<link rel="stylesheet" href="choose.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../index.html"><img src="../../assets/img/cs-logo.svg" alt="" width="46" height="46"><span class="site-name">Computer Science<span>A-Level resources · OCR H446</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../component-01/index.html">Component 01</a></li>
+      <li><a href="../../component-02/index.html">Component 02</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap c02">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-3-algorithms.html">2.3 Algorithms</a></li><li aria-current="page">Choosing a data structure</li></ol></nav>
+
+  <h1><span class="spec-code">2.3.1</span> Choosing a data structure</h1>
+  <p class="lead">Exam questions often describe a situation and ask you to <strong>choose</strong> a data structure and <strong>justify</strong> your choice. Naming the structure usually earns one mark. The other marks come from saying <strong>what the structure does</strong> and <strong>why that suits this situation</strong>.</p>
+
+  <section class="panel" aria-labelledby="glance-h">
+    <h2 id="glance-h">The structures at a glance</h2>
+    <p>Use this table to revise. Each row says how the structure is accessed, what it is good for and how long it takes to find an item (Big-O). The flash card decks <a href="../../flashcards/browse/index.html#1.4.2">1.4.2 Data structures</a> and <a href="../../flashcards/browse/index.html#2.3.1c">2.3.1c Algorithms (Data structures)</a> cover the same facts.</p>
+    <div class="table-scroll">
+    <table class="glance">
+      <colgroup><col class="g-name"><col class="g-what"><col class="g-access"><col class="g-use"><col class="g-big"></colgroup>
+      <thead><tr><th scope="col">Structure</th><th scope="col">What it is</th><th scope="col">How you reach an item</th><th scope="col">Good for</th><th scope="col">Find an item</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Array</th><td><strong>Static</strong>: fixed size. Items of one data type, stored together (contiguous). Can be 1D, 2D or 3D.</td><td>By its index, e.g. <code>board[3,5]</code></td><td>A fixed number of items; grids and tables</td><td>O(1) by index. O(n) to search for a value (O(log n) with binary search if sorted)</td></tr>
+        <tr><th scope="row">Record</th><td>A group of <strong>fields</strong> about one thing, which can be different data types</td><td>By field name, e.g. <code>film.year</code></td><td>The details of one item, such as one customer</td><td>Fields reached directly by name</td></tr>
+        <tr><th scope="row">Tuple</th><td>An ordered set of values that is <strong>immutable</strong>: it can't be changed while the program runs. Can mix data types.</td><td>By its index</td><td>Values that must not change by mistake</td><td>O(1) by index</td></tr>
+        <tr><th scope="row">List</th><td><strong>Dynamic</strong>: grows and shrinks while the program runs. Ordered, and can mix data types.</td><td>By its index</td><td>A collection whose size isn't known in advance</td><td>O(n) to search for a value</td></tr>
+        <tr><th scope="row">Stack</th><td><strong>LIFO</strong>: last in, first out. One pointer, <strong>top</strong>.</td><td>Only the top item (push, pop, peek)</td><td>Undo, the back button, subroutine calls, depth-first traversal</td><td>Push and pop are O(1). It isn't used for searching.</td></tr>
+        <tr><th scope="row">Queue</th><td><strong>FIFO</strong>: first in, first out. Two pointers, <strong>head</strong> and <strong>tail</strong>.</td><td>Only the item at the front (enqueue, dequeue, peek)</td><td>Print queues, keyboard buffers, breadth-first traversal</td><td>Enqueue and dequeue are O(1). It isn't used for searching.</td></tr>
+        <tr><th scope="row">Linked list</th><td><strong>Dynamic</strong>. Nodes hold data and a pointer to the next node, so they don't need to be stored together.</td><td>Follow the pointers from the head pointer</td><td>Adding and removing items in order without moving other items</td><td>O(n): each node is checked in turn</td></tr>
+        <tr><th scope="row">Binary search tree</th><td>Ordered tree. Each node has at most two children: smaller values to the left, bigger to the right.</td><td>Start at the root; go left if smaller, right if bigger</td><td>Searching ordered data quickly, with items added often</td><td>O(log n) if balanced, O(n) worst case</td></tr>
+        <tr><th scope="row">Tree (multi-branch)</th><td>A hierarchy: one root, each node can have any number of children, no cycles</td><td>From the root, down the branches</td><td>Folders and files, family trees, organisation charts</td><td>O(n) traversal</td></tr>
+        <tr><th scope="row">Graph</th><td>Nodes joined by edges. Edges can be directed or undirected, weighted or unweighted. Cycles are allowed.</td><td>Follow the edges from node to node</td><td>Networks: roads, rail lines, friends, web links</td><td>Traversal visits each node and edge</td></tr>
+        <tr><th scope="row">Hash table</th><td>A hash function turns the key into an index (bucket). Collisions are handled, e.g. by linear probing.</td><td>Hash the key and go straight to that index</td><td>Finding an item instantly from a key, such as an ID</td><td>O(1): the same time however big it gets</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="panel ws-panel" aria-labelledby="ask-h">
+    <h2 id="ask-h">Questions to ask yourself</h2>
+    <p>Read the scenario and look for the clue. Work down the list: the first question you can answer "yes" to usually points to the best structure.</p>
+    <ol class="ask-list">
+      <li><span class="q">Does the <strong>most recent</strong> item need to come out first?</span><span class="a">Stack</span></li>
+      <li><span class="q">Must items be dealt with in the <strong>order they arrived</strong>?</span><span class="a">Queue</span></li>
+      <li><span class="q">Must one item be found <strong>instantly from a key</strong>, such as an ID or username?</span><span class="a">Hash table</span></li>
+      <li><span class="q">Are items <strong>connected in a network</strong>, perhaps with distances or costs, and with loops?</span><span class="a">Graph</span></li>
+      <li><span class="q">Is there a <strong>hierarchy</strong> with one starting point (parents and children)?</span><span class="a">Tree</span></li>
+      <li><span class="q">Must ordered data be <strong>searched quickly</strong> while items keep being added?</span><span class="a">Binary search tree</span></li>
+      <li><span class="q">Are items <strong>inserted and removed in the middle</strong> of an ordered collection, and the size not known?</span><span class="a">Linked list</span></li>
+      <li><span class="q">Is the <strong>size fixed</strong> and every item the <strong>same data type</strong>? Is it a grid?</span><span class="a">Array (2D for a grid)</span></li>
+      <li><span class="q">Is it the <strong>details of one thing</strong>, with different data types?</span><span class="a">Record</span></li>
+      <li><span class="q">Must the values <strong>never change</strong> while the program runs?</span><span class="a">Tuple</span></li>
+      <li><span class="q">Is it a simple collection that <strong>grows and shrinks</strong>?</span><span class="a">List</span></li>
+    </ol>
+    <div class="mistake">
+      <h3>How to justify in the exam</h3>
+      <p><strong>Name it</strong>, say <strong>what it does</strong>, then say <strong>why that matters here</strong>, using words from the scenario. "A queue is FIFO" is a fact. "A queue is FIFO, so the print job sent <em>first</em> is printed <em>first</em> and no job waits forever" is a justification.</p>
+      <p>Avoid vague words such as "efficient", "easy" or "better" on their own. Say what is faster or easier, and why.</p>
+    </div>
+  </section>
+
+  <section class="panel ws-panel" aria-labelledby="sc-h">
+    <h2 id="sc-h">Activity 1: choose the structure</h2>
+    <p>Read the scenario and choose the best data structure. Then choose the best justification. The feedback explains why, and what is wrong with the other choices.</p>
+    <div id="scenarios"></div>
+  </section>
+
+  <section class="panel ws-panel" aria-labelledby="cmp-h">
+    <h2 id="cmp-h">Activity 2: which one is it true for?</h2>
+    <p>"Compare" questions need a point about <strong>each</strong> structure. For each statement, tick every structure it is true for, then press <strong>Check</strong>.</p>
+    <div class="cmp-picker" id="cmp-picker" role="group" aria-label="Choose a comparison"></div>
+    <div id="cmp"></div>
+  </section>
+
+  <section class="panel ws-panel" aria-labelledby="wr-h">
+    <h2 id="wr-h">Activity 3: write the justification</h2>
+    <p>Write a full answer in the box, using the frame if it helps. Then open the mark points and tick the ones your answer gives. Each point must be <strong>linked to the scenario</strong> to count.</p>
+    <p class="frame"><strong>Frame:</strong> I would use a <em>(structure)</em> because it <em>(what it does)</em>. In this program that means <em>(link to the scenario)</em>. It is better than a <em>(other structure)</em> because <em>(reason)</em>.</p>
+    <div id="write"></div>
+  </section>
+
+  <section class="panel exam-q" aria-labelledby="exam-h">
+    <h2 id="exam-h">Exam-style questions</h2>
+    <p>These questions are written in the style of OCR's exam papers. Answer each one first, then open the mark points.</p>
+    <ol class="parts">
+      <li><span class="part">Q1</span><div>
+        <p>A cinema is writing a program to manage bookings for one of its screens.</p>
+        <p>(a) The screen has 12 rows of 20 seats. The program stores whether each seat has been booked. State the most suitable data structure to store this, and justify your choice. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>A 2D array (of Boolean values)</li>
+            <li>The number of seats is fixed / known in advance, so a static structure is suitable</li>
+            <li>The row and seat number map directly to the two indexes, e.g. <code>seats[row, seat]</code></li>
+            <li>Every item is the same data type</li>
+            <li>Any seat can be reached directly by its index (O(1)), without searching</li>
+          </ul>
+        </details>
+        <p>(b) Customers who phone the box office are held until an assistant is free. State a suitable data structure for the waiting callers and explain why it is suitable. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>A queue</li>
+            <li>It is FIFO, so the caller who has waited longest is answered first / callers are answered in the order they phoned</li>
+          </ul>
+        </details>
+        <p>(c) Each booking stores the customer's name, the number of tickets and the total price. State a suitable data structure for one booking and justify your choice. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>A record</li>
+            <li>It can store fields of different data types (string, integer, real) under one identifier</li>
+          </ul>
+        </details>
+      </div></li>
+      <li><span class="part">Q2</span><div>
+        <p>A delivery company's route planner stores the towns it visits and the roads between them.</p>
+        <p>(a) Explain why a graph is more suitable than a tree to store the road network. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 2.</p>
+          <ul>
+            <li>Roads can form loops (cycles); a tree cannot have cycles</li>
+            <li>There is no single starting town (root) or hierarchy of towns</li>
+            <li>A town can be reached by more than one route / a node can have more than one parent</li>
+            <li>One-way roads need directed edges; a tree's branches can't show this</li>
+          </ul>
+        </details>
+        <p>(b) The planner must find the shortest route between two towns. State one feature the graph needs, and explain why. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>Weighted edges</li>
+            <li>The weight stores the distance (or time) of each road, so the algorithm (e.g. Dijkstra's or A*) can add up the length of each route</li>
+          </ul>
+        </details>
+      </div></li>
+      <li><span class="part">Q3</span><div>
+        <p>A sports club has 40&nbsp;000 members. Each member has a unique membership number. The receptionist types in a membership number to bring up that member's details.</p>
+        <p>Compare storing the members in a <strong>hash table</strong> with storing them in a <strong>linked list</strong> for this task. <span class="marks">[4]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 4. Make points about both structures.</p>
+          <ul>
+            <li>Hash table: the membership number is put through a hash function to give the index</li>
+            <li>so the program goes straight to the member's details without checking the others</li>
+            <li>The time to find a member stays the same as the club grows: O(1)</li>
+            <li>Linked list: must start at the head and follow the pointers, checking each member in turn</li>
+            <li>The time grows with the number of members: O(n), up to 40&nbsp;000 checks</li>
+            <li>Hash table drawback: two numbers can hash to the same index (a collision), which must be handled, e.g. by linear probing</li>
+          </ul>
+        </details>
+      </div></li>
+      <li><span class="part">Q4</span><div>
+        <p>A drawing program has an <strong>undo</strong> button that reverses the user's last action.</p>
+        <p>(a) Explain why a stack is a suitable data structure for the undo feature. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>Each action is pushed onto the stack as it happens</li>
+            <li>Undo pops the action from the top of the stack and reverses it</li>
+            <li>A stack is LIFO, so the most recent action is undone first</li>
+          </ul>
+        </details>
+        <p>(b) The program also has a <strong>redo</strong> button. Describe how a second stack could be used for redo. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>When an action is undone, it is pushed onto the redo stack</li>
+            <li>Redo pops the action from the redo stack, does it again and pushes it back onto the undo stack</li>
+          </ul>
+        </details>
+      </div></li>
+      <li><span class="part">Q5</span><div>
+        <p>A game stores the items a player is carrying. A player can carry any number of items, and items are picked up and dropped often.</p>
+        <p>Discuss whether a static array or a dynamic data structure, such as a linked list, should be used to store the items. <span class="marks">[4]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 4. Include a choice that follows from your points.</p>
+          <ul>
+            <li>Dynamic: it can grow and shrink while the game runs, so there is no limit on the number of items</li>
+            <li>Dynamic: memory is only used for the items being carried</li>
+            <li>Dynamic: items can be added and removed by changing pointers, without moving other items</li>
+            <li>Dynamic drawback: each node needs extra memory for its pointer</li>
+            <li>Dynamic drawback: an item can't be reached by its index; the pointers must be followed (O(n))</li>
+            <li>Static: a fixed size must be chosen; too small and it fills up (overflow), too large and memory is wasted</li>
+            <li>Static: any item can be reached directly by its index (O(1))</li>
+            <li>Choice: a dynamic structure, because the number of items changes and is not known in advance</li>
+          </ul>
+        </details>
+      </div></li>
+    </ol>
+  </section>
+
+  <section class="subtopic" aria-labelledby="think-h">
+    <h2 id="think-h">Think about it</h2>
+    <ol>
+      <li>A hash table finds an item in O(1). What happens to that if lots of keys collide and linear probing has to step along the table? What is the worst case?</li>
+      <li>A binary search tree finds an item in O(log n), but only if it is balanced. Add the values 1, 2, 3, 4, 5 in that order on the <a href="../binary-search-tree/">binary search tree page</a>. What shape do you get, and what is the time complexity now?</li>
+      <li>An array reaches any item in O(1) by its index; a linked list needs O(n) to reach the same item. Why is a linked list still chosen for data that is added and removed in the middle?</li>
+      <li>Stacks and queues are never chosen for searching. What is the time complexity of push, pop, enqueue and dequeue, and why does it not depend on how many items there are?</li>
+      <li>A static array reserves all its memory when it is created. A linked list stores a pointer in every node. Which uses less memory for 10 items in a structure that could hold 1000? Which uses less if it is always full?</li>
+      <li>A list in Python is dynamic, but OCR exam questions often say "a static array". Why might an exam want you to work with a fixed size?</li>
+    </ol>
+  </section>
+
+  <p class="no-print">Practise the code for each structure: <a href="../write-the-code/">Write the code</a>. Animations: <a href="../stack/">stacks</a>, <a href="../queue/">queues</a>, <a href="../linked-list/">linked lists</a>, <a href="../binary-search-tree/">binary search trees</a>, <a href="../multi-branch-tree/">multi-branch trees</a>, <a href="../dijkstra/">graphs (Dijkstra's)</a>.</p>
+  <p class="no-print"><a href="../../component-02/2-3-algorithms.html#s2-3-1">Back to 2.3.1 Algorithms</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/cs-logo-full.svg" alt="Computer Science Department" width="188" height="40">
+    <p>Resources to support the OCR A-level Computer Science specification (H446). Always check the
+    <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
+  </div>
+</footer>
+<script src="choose.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write the code | A-Level Computer Science resources</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../animation.css">
+<link rel="stylesheet" href="write.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../index.html"><img src="../../assets/img/cs-logo.svg" alt="" width="46" height="46"><span class="site-name">Computer Science<span>A-Level resources · OCR H446</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../component-01/index.html">Component 01</a></li>
+      <li><a href="../../component-02/index.html">Component 02</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap c02 wc-page">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-3-algorithms.html">2.3 Algorithms</a></li><li aria-current="page">Write the code</li></ol></nav>
+
+  <h1><span class="spec-code">2.3.1</span> Write the code</h1>
+  <p class="lead">Exam papers ask you to write the code for the operations on a data structure: push and pop, enqueue and dequeue, and adding, removing and searching in a linked list or tree. Each puzzle below has four levels. Start with level 1, where only the key parts are missing, and work up to writing the whole thing yourself.</p>
+
+  <div class="wc-advice">
+    <section class="panel" aria-labelledby="lv-h">
+      <h2 id="lv-h">How the levels work</h2>
+      <ol class="wc-howto">
+        <li><strong>Fill the gaps:</strong> the pointer checks and pointer moves are missing.</li>
+        <li><strong>Fill more gaps:</strong> return values and messages are missing too.</li>
+        <li><strong>Write the lines:</strong> whole lines are missing. Type each full line.</li>
+        <li><strong>Write it all:</strong> write the whole function, then tick the mark points it earns.</li>
+      </ol>
+      <p class="ms-note">The code is the same as on the animation pages, so you can watch each one run. Press <strong>Hint</strong> if you are stuck: it points to the first gap that is not right yet.</p>
+    </section>
+    <section class="panel" aria-labelledby="ex-h">
+      <h2 id="ex-h">Writing code in the exam</h2>
+      <ul>
+        <li>Use the <strong>names given in the question</strong>, such as <code>top</code>, <code>headPointer</code> or <code>queue</code>, exactly as written.</li>
+        <li>Read how the pointers work: does <code>top</code> point to the <strong>top item</strong> or the <strong>next free space</strong>? This changes the full and empty checks.</li>
+        <li><strong>Check first</strong>: is the stack or queue full before adding, or empty before removing?</li>
+        <li><strong>Move the pointer, not the items.</strong> Items in the array stay where they are.</li>
+        <li>Use <code>==</code> to compare and <code>=</code> to assign. Close every <code>if</code>, <code>while</code> and <code>function</code>.</li>
+        <li>Return a value if the question asks for a function: <code>true</code>/<code>false</code>, or the item removed.</li>
+      </ul>
+    </section>
+  </div>
+
+  <nav class="spot-picker no-print" aria-label="Puzzles" id="picker"></nav>
+  <p class="no-print wc-print-row"><button type="button" class="btn small" id="print-one">Print this puzzle (A4)</button></p>
+
+  <div id="puzzles"></div>
+
+  <p class="no-print">Not sure which structure to use? Try <a href="../choosing-a-structure/">Choosing a data structure</a>. Found the code but it has bugs? Try <a href="../spot-the-errors/">Spot the errors</a>.</p>
+  <p class="no-print"><a href="../../component-02/2-3-algorithms.html#s2-3-1">Back to 2.3.1 Algorithms</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/cs-logo-full.svg" alt="Computer Science Department" width="188" height="40">
+    <p>Resources to support the OCR A-level Computer Science specification (H446). Always check the
+    <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
+  </div>
+</footer>
+<script src="puzzles.js"></script>
+<script src="write.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
