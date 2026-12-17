@@ -1,0 +1,98 @@
+/* Write the code. Needs ../animation.css (panels, buttons). */
+.btn.small { min-height: 36px; padding: 0.3rem 0.7rem; font-size: 0.85rem; text-transform: none; }
+.ws-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.6rem 0 0.2rem; }
+.ws-result { font-weight: 700; }
+.ms-note { font-size: 0.9rem; color: var(--muted); }
+
+.wc-advice { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1.25rem 0 1.5rem; }
+@media (max-width: 860px) { .wc-advice { grid-template-columns: 1fr; } }
+.wc-advice h2 { margin-top: 0; font-size: 1.05rem; }
+.wc-advice ul, .wc-advice ol { margin: 0; padding-left: 1.3rem; }
+.wc-advice li { margin: 0.25rem 0; max-width: none; }
+
+/* Picker (same look as Spot the errors) */
+.spot-picker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin: 0 0 0.75rem; }
+@media (max-width: 960px) { .spot-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.spot-group { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--teal); border-radius: 6px; padding: 0.5rem 0.75rem 0.6rem; }
+.spot-group-h { margin: 0 0 0.3rem; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--teal); }
+.spot-group ul { list-style: none; margin: 0; padding: 0; }
+.spot-group li { margin: 0.1rem 0; }
+.spot-group a { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; padding: 0.2rem 0.4rem; border-radius: 4px; text-decoration: none; font-size: 0.92rem; color: #fff; }
+.spot-group a .t code { font-size: 0.9rem; }
+.spot-group a small { display: block; font-size: 0.75rem; color: var(--muted); }
+.spot-group a:hover { background: var(--brand-tint); }
+.spot-group a.on { background: var(--orange-btn); }
+.spot-group a.on small { color: #fff; }
+.lv { display: flex; gap: 3px; flex: none; }
+.lv i { width: 0.55rem; height: 0.55rem; border-radius: 50%; border: 1px solid var(--muted); }
+.lv i.d { background: #7bc8a4; border-color: #7bc8a4; }
+.wc-print-row { margin: 0 0 0.5rem; }
+
+/* One puzzle */
+.wc { margin-top: 1rem; }
+.wc-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; }
+.wc-title { margin: 0.5rem 0 0.25rem; font-size: 1.4rem; text-transform: none; letter-spacing: 0; }
+.wc-title code { font-size: 1.3rem; color: #ffd166; }
+.wc-group { color: var(--teal); }
+.wc-sub { margin: 0; color: var(--orange-text); font-weight: 600; }
+main .wc-intro { max-width: none; }
+.wc-levels { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0 0.9rem; }
+.wc-level { font: inherit; font-size: 0.9rem; color: #fff; background: var(--surface); border: 2px solid var(--border); border-radius: 999px; padding: 0.35rem 0.9rem; cursor: pointer; }
+.wc-level .n { font-weight: 700; color: var(--teal); }
+.wc-level:hover { border-color: var(--teal); }
+.wc-level.on { background: var(--orange-btn); border-color: var(--orange-btn); }
+.wc-level.on .n { color: #fff; }
+.wc-level.done::after { content: " \2713"; color: #7bc8a4; font-weight: 700; }
+.wc-level.on.done::after { color: #fff; }
+
+.wc-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+@media (max-width: 860px) { .wc-grid { grid-template-columns: 1fr; } }
+main .wc-tip { margin: 0 0 0.4rem; font-weight: 700; }
+.wc-side { background: var(--surface); border: 1px solid var(--border); padding: 0.75rem 1rem; }
+.wc-side h3 { margin: 0 0 0.4rem; font-size: 0.95rem; color: var(--teal); text-transform: uppercase; letter-spacing: 0.03em; }
+.wc-side h3 + * { margin-top: 0; }
+.wc-steps { padding-left: 1.3rem; margin: 0 0 0.5rem; }
+.wc-steps li { margin: 0.25rem 0; }
+main .wc-from { font-size: 0.88rem; color: var(--muted); margin: 0 0 0.9rem; }
+main .wc-big { margin: 0 0 0.75rem; }
+
+/* Code with gaps */
+.wc-code { list-style: none; margin: 0; padding: 0.5rem 0; background: var(--slate); border: 1px solid var(--border); font-family: var(--mono); font-size: 0.9rem; line-height: 1.5; overflow-x: auto; }
+.wc-code li { display: flex; align-items: center; min-height: 1.95em; max-width: none; border-left: 4px solid transparent; }
+.wc-code li::before { content: attr(data-n); flex: 0 0 2.6em; text-align: right; padding-right: 0.8em; color: var(--muted); user-select: none; }
+.wc-code li.hinted { background: #4a3c10; border-left-color: #ffd166; }
+.wc-line { flex: 1; white-space: pre; padding-right: 0.5rem; }
+.wc-whole .wc-line { display: flex; }
+.wc-in { font: inherit; font-family: var(--mono); font-size: 0.9rem; color: #ffd166; background: var(--surface); border: 0; border-bottom: 2px dashed #8fa3a6; padding: 0.05rem 0.25rem; margin: 0 0.1rem; font-variant-ligatures: none; }
+.wc-in-line { flex: 1; min-width: 10rem; margin-right: 0.5rem; }
+.wc-in:focus { outline: 2px solid var(--focus); outline-offset: 1px; }
+.wc-in.right { border-bottom: 2px solid #7bc8a4; color: #7bc8a4; }
+.wc-in.wrong { border-bottom: 2px solid #f28b82; color: #f28b82; }
+.wc-in.close { border-bottom: 2px solid #ffd166; }
+.wc-in.shown { border-bottom: 2px solid var(--muted); color: var(--muted); }
+.wc-fb p { margin: 0.4rem 0 0; max-width: none; }
+.wc-hint { border-left: 4px solid #f2a65a; background: rgba(242, 166, 90, 0.08); padding: 0.4rem 0.75rem; }
+.wc-next { color: #bfe8d3; }
+
+/* Level 4 */
+.wc-ta { width: 100%; font-family: var(--mono); font-size: 0.9rem; line-height: 1.5; padding: 0.5rem 0.7rem; background: var(--slate); color: #fff; border: 2px solid var(--border); resize: vertical; tab-size: 4; font-variant-ligatures: none; }
+main .wc-small { font-size: 0.85rem; color: var(--muted); margin: 0.3rem 0; }
+.wc-ms { margin-top: 0.75rem; background: var(--slate); padding: 0.4rem 0.8rem; border-left: 4px solid #35c2b0; }
+.wc-ms summary { cursor: pointer; font-weight: 700; color: #35c2b0; min-height: 32px; }
+.wc-ticks { list-style: none; padding: 0; margin: 0.3rem 0; }
+.wc-ticks label { display: flex; gap: 0.5rem; align-items: baseline; cursor: pointer; }
+.wc-ticks input { accent-color: #35c2b0; }
+.wc-model { font-family: var(--mono); font-size: 0.85rem; background: var(--surface); padding: 0.5rem 0.7rem; overflow-x: auto; }
+
+/* A4 print: the current puzzle as a worksheet */
+@page { size: A4; margin: 15mm; }
+@media print {
+  .wc-advice, .spot-picker, .wc-print-row, .lead, .breadcrumbs, h1 { display: none; }
+  .wc-code, .wc-side, .wc-in, .wc-ta { background: #fff; color: #000; border-color: #888; }
+  .wc-in { border: 0; border-bottom: 1px solid #000; color: #000; }
+  .wc-in.right, .wc-in.wrong, .wc-in.close { color: #000; border-bottom-color: #000; }
+  .wc-code li.hinted { background: #fff; }
+  .wc-ms, .wc-fb, .ws-buttons { display: none; }
+  .wc-grid { grid-template-columns: 1.6fr 1fr; }
+}
+@media print { .wc-ta { min-height: 150mm; } }
