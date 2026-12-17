@@ -32,6 +32,10 @@
     <h2 id="basics-h">The key ideas</h2>
     <div class="key-grid">
       <div class="key-box">
+        <h3>More than one solution</h3>
+        <p>Most tasks can be solved by several algorithms. They can differ in <strong>speed</strong> and in <strong>memory</strong>, and which is best can depend on the data.</p>
+      </div>
+      <div class="key-box">
         <h3>Time complexity</h3>
         <p>How the number of <strong>steps</strong> (and so the execution time) grows as n grows.</p>
       </div>
@@ -41,7 +45,7 @@
       </div>
       <div class="key-box">
         <h3>Best, worst and average case</h3>
-        <p><strong>Best</strong>: the fewest steps for any data set of size n. <strong>Worst</strong>: the most steps. <strong>Average</strong>: the typical number of steps.</p>
+        <p><strong>Best</strong>: the fewest steps for any data set of size n. <strong>Worst</strong>: the most steps. <strong>Average</strong>: the typical number of steps. See <a href="#cases-h">why they differ</a>.</p>
       </div>
       <div class="key-box">
         <h3>Keep only the biggest term</h3>
@@ -102,6 +106,24 @@
     </div>
   </section>
 
+  <section class="panel ws-panel" aria-labelledby="draw-h">
+    <h2 id="draw-h">Activity 2: which complexity is shown?</h2>
+    <p>In the exam you may be shown a graph and asked to name the complexity. Look at the <strong>shape</strong> of the line: flat, straight, rising and levelling off, or curving upwards (and how steeply). Then choose its name.</p>
+    <div id="idQ"></div>
+  </section>
+
+  <section class="panel ws-panel" aria-labelledby="note-h">
+    <h2 id="note-h">Activity 3: read and write the notation</h2>
+    <p>Write each complexity in Big-O notation, or say what the notation means. Type a power with <kbd>^</kbd>, for example <code>O(n^2)</code>. Spaces don't matter.</p>
+    <ol class="note-list" id="noteList"></ol>
+    <div class="ws-buttons">
+      <button type="button" class="btn small" id="noteCheck">Check</button>
+      <button type="button" class="btn small" id="noteShow">Show answers</button>
+      <button type="button" class="btn small" id="noteReset">Reset</button>
+      <span class="ws-result" id="noteResult" aria-live="polite"></span>
+    </div>
+  </section>
+
   <section class="panel ws-panel" aria-labelledby="table-h">
     <h2 id="table-h">The standard algorithms</h2>
     <p>The time and space complexity of each search and sort on the specification. Choose <strong>Test yourself</strong> to hide the answers and fill in the table, then check it.</p>
@@ -131,14 +153,45 @@
     </div>
   </section>
 
+  <section class="panel" aria-labelledby="cases-h">
+    <h2 id="cases-h">Best, average and worst case: why they differ</h2>
+    <p>The same algorithm can take a very different number of steps on two lists of the <strong>same size</strong>. That's because the work it does depends on the <strong>data</strong>: how it is ordered, or where the item being searched for is. An algorithm that can <strong>stop early</strong> has a better best case; one that always does the same work (like merge sort) has the same complexity in every case.</p>
+    <div class="table-scroll">
+      <table class="trace bigo-table cases-table">
+        <colgroup><col class="bt-name"><col><col><col></colgroup>
+        <thead><tr><th scope="col">Algorithm</th><th scope="col">Best case happens when…</th><th scope="col">Worst case happens when…</th><th scope="col">Why they differ</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Linear search</th><td>The item is the <strong>first</strong> one checked: O(1)</td><td>The item is <strong>last</strong> or <strong>not in the list</strong>: O(n)</td><td>It stops as soon as the item is found, so the position of the item decides the number of checks.</td></tr>
+          <tr><th scope="row">Binary search</th><td>The item is the <strong>first midpoint</strong>: O(1)</td><td>The item is found only when one item is left, or is <strong>not in the list</strong>: O(log n)</td><td>It stops when the midpoint matches; otherwise it keeps halving until nothing is left.</td></tr>
+          <tr><th scope="row">Bubble sort</th><td>The list is <strong>already sorted</strong>: one pass, no swaps: O(n)</td><td>The list is in <strong>reverse order</strong>: O(n²)</td><td>The <code>swapped</code> flag lets it stop after a pass with no swaps. Out-of-order data needs more passes.</td></tr>
+          <tr><th scope="row">Insertion sort</th><td>The list is <strong>already sorted</strong>: each item needs one comparison: O(n)</td><td>The list is in <strong>reverse order</strong>: each item moves all the way back: O(n²)</td><td>The while loop stops as soon as the item is in place, so it depends on how far each item has to move.</td></tr>
+          <tr><th scope="row">Merge sort</th><td>Any order: O(n log n)</td><td>Any order: O(n log n)</td><td>It always splits to single items and merges every level, whatever the order. It can't stop early.</td></tr>
+          <tr><th scope="row">Quick sort</th><td>Each pivot splits the list into <strong>two equal halves</strong>: O(n log n)</td><td>Each pivot is the <strong>smallest or largest</strong> item, e.g. a sorted list with the last item as pivot: O(n²)</td><td>The pivot decides how evenly the list splits. Uneven splits mean n levels instead of log n. Space differs too: the call stack is log n or n deep.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ms-note">The <strong>average case</strong> is what to expect for typical (random) data. For most of these it matches the worst case; quick sort is the exception, as its average is O(n log n).</p>
+  </section>
+
+  <section class="panel ws-panel" aria-labelledby="cmp-h">
+    <h2 id="cmp-h">Activity 4: compare algorithms on real data</h2>
+    <p>These counts come from running the same code as the animations on real lists. <strong>Comparisons</strong> measure speed. <strong>Extra memory</strong> is the space the algorithm needs on top of the list itself.</p>
+    <div class="cmp-tabs" role="tablist" aria-label="Comparison type">
+      <button type="button" role="tab" class="btn small on" id="cmpTab1" aria-selected="true">Same data, different algorithms</button>
+      <button type="button" role="tab" class="btn small" id="cmpTab2" aria-selected="false">One algorithm, different data</button>
+      <button type="button" role="tab" class="btn small" id="cmpTab3" aria-selected="false">Searching</button>
+    </div>
+    <div id="cmpBox" class="cmp-box"></div>
+  </section>
+
   <section class="panel ws-panel" aria-labelledby="prof-h">
-    <h2 id="prof-h">Activity 2: name the algorithm</h2>
+    <h2 id="prof-h">Activity 5: name the algorithm</h2>
     <p>Each table is the Big-O profile of one of the searches or sorts. Which algorithm is it?</p>
     <div id="profile"></div>
   </section>
 
   <section class="panel ws-panel" aria-labelledby="code-h">
-    <h2 id="code-h">Activity 3: what's the Big-O of this code?</h2>
+    <h2 id="code-h">Activity 6: what's the Big-O of this code?</h2>
     <p>Read the code and work out its <strong>time complexity</strong>: how many times does the <span class="hl-key">highlighted line</span> run for a list of n items? Choose your answer, then check it with the step counter.</p>
     <div class="mistake tips">
       <h3>How to work it out</h3>
@@ -278,6 +331,59 @@ endfunction</code></pre>
           </ul>
         </details>
       </div></li>
+      <li><span class="part">Q8</span><div>
+        <p>The graph shows how the execution time of three algorithms, <strong>A</strong>, <strong>B</strong> and <strong>C</strong>, changes as the size of the data set increases.</p>
+        <div id="q8graph" class="q8graph"></div>
+        <p>(a) State the time complexity of each algorithm, in words or in Big-O notation. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>A: polynomial / O(n²)</li>
+            <li>B: linear / O(n)</li>
+            <li>C: logarithmic / O(log n)</li>
+          </ul>
+        </details>
+        <p>(b) State which algorithm would be the most suitable for a very large data set, and explain why. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>C</li>
+            <li>Its time grows the most slowly as n increases / doubling the data adds only one more step</li>
+          </ul>
+        </details>
+      </div></li>
+      <li><span class="part">Q9</span><div>
+        <p>A bubble sort is used to sort three lists, each of 500 numbers. List A is already in ascending order. List B is in descending order. List C is in a random order.</p>
+        <p>(a) Compare how long the bubble sort will take to sort each list into ascending order. Refer to Big-O in your answer. <span class="marks">[4]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 4.</p>
+          <ul>
+            <li>List A is the best case: O(n) / linear</li>
+            <li>because one pass is made with no swaps, so the sort stops</li>
+            <li>List B is the worst case: O(n²) / polynomial</li>
+            <li>because every pair is out of order, so the most passes and swaps are needed</li>
+            <li>List C is the average case: O(n²), taking between A and B</li>
+          </ul>
+        </details>
+        <p>(b) State how the memory used by the bubble sort differs between the three lists. Explain your answer. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>It doesn't differ: O(1) / constant for all three lists</li>
+            <li>It sorts in place, using only one extra variable (temp) to swap, whatever the order</li>
+          </ul>
+        </details>
+      </div></li>
+      <li><span class="part">Q10</span><div>
+        <p>A program needs to sort a list of 100&nbsp;000 items. The computer it runs on has very little spare memory. Compare the suitability of a merge sort and an insertion sort for this program. <span class="marks">[4]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 4. Include a choice that follows from your points.</p>
+          <ul>
+            <li>Merge sort is faster for a large list: O(n log n) in every case</li>
+            <li>but it needs extra memory to merge into: O(n) space</li>
+            <li>Insertion sort is slower for large random lists: O(n²)</li>
+            <li>but it sorts in place, needing O(1) / constant extra memory</li>
+            <li>Choice: insertion sort if memory is the main limit (or merge sort if speed matters more and the memory is available)</li>
+          </ul>
+        </details>
+      </div></li>
     </ol>
   </section>
 
@@ -304,5 +410,6 @@ endfunction</code></pre>
   </div>
 </footer>
 <script src="big-o.js"></script>
+<script src="big-o-more.js"></script>
 </body>
 </html>
