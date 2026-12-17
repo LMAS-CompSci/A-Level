@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big-O notation | A-Level Computer Science resources</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../animation.css">
+<link rel="stylesheet" href="big-o.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../index.html"><img src="../../assets/img/cs-logo.svg" alt="" width="46" height="46"><span class="site-name">Computer Science<span>A-Level resources · OCR H446</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../component-01/index.html">Component 01</a></li>
+      <li><a href="../../component-02/index.html">Component 02</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap c02">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-3-algorithms.html">2.3 Algorithms</a></li><li aria-current="page">Big-O notation</li></ol></nav>
+
+  <h1><span class="spec-code">2.3.1</span> Big-O notation</h1>
+  <p class="lead">Big-O notation describes how the <strong>time</strong> an algorithm takes, or the <strong>memory</strong> it needs, grows as the amount of data grows. <strong>n</strong> stands for the number of items. Big-O doesn't measure seconds: it tells you the <strong>shape</strong> of the growth, so you can compare algorithms and predict how they cope with large data sets.</p>
+
+  <section class="panel" aria-labelledby="basics-h">
+    <h2 id="basics-h">The key ideas</h2>
+    <div class="key-grid">
+      <div class="key-box">
+        <h3>Time complexity</h3>
+        <p>How the number of <strong>steps</strong> (and so the execution time) grows as n grows.</p>
+      </div>
+      <div class="key-box">
+        <h3>Space complexity</h3>
+        <p>How much <strong>extra memory</strong> the algorithm needs as n grows, on top of the data itself.</p>
+      </div>
+      <div class="key-box">
+        <h3>Best, worst and average case</h3>
+        <p><strong>Best</strong>: the fewest steps for any data set of size n. <strong>Worst</strong>: the most steps. <strong>Average</strong>: the typical number of steps.</p>
+      </div>
+      <div class="key-box">
+        <h3>Keep only the biggest term</h3>
+        <p>As n gets large, the fastest-growing part takes over. So 3n + 5 is <strong>O(n)</strong>, and n² + n is <strong>O(n²)</strong>. Drop the constants and the smaller terms.</p>
+      </div>
+    </div>
+    <p class="ms-note">The flash card deck <a href="../../flashcards/browse/index.html#2.3.1b">2.3.1b Algorithms (Big-O)</a> covers the same facts.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="six-h">
+    <h2 id="six-h">The six complexities</h2>
+    <p>Ranked from <strong>best</strong> (grows slowest) to <strong>worst</strong> (grows fastest). Learn the name, the Big-O, the shape of the graph and an example of each.</p>
+    <div class="six-grid" id="sixGrid"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="graph-h">
+    <h2 id="graph-h">Compare the growth rates</h2>
+    <p>All six on the same axes. Drag <strong>n</strong> to see how many steps each one takes, and what happens when n doubles. Switch curves on and off to compare two at a time.</p>
+    <div class="graph-layout">
+      <div>
+        <div class="curve-toggles" id="curveToggles" role="group" aria-label="Curves to show"></div>
+        <svg id="growthSvg" class="growth-svg" viewBox="0 0 640 400" role="img" aria-labelledby="growthTitle"><title id="growthTitle">Graph of execution time against volume of data for the six complexities</title></svg>
+        <div class="graph-controls">
+          <label for="nSlider">n = <strong id="nOut">8</strong></label>
+          <input type="range" id="nSlider" min="1" max="10" value="8">
+          <span class="zoom" role="group" aria-label="Range of n">
+            <button type="button" class="btn small on" data-zoom="10">n up to 10</button>
+            <button type="button" class="btn small" data-zoom="50">up to 50</button>
+            <button type="button" class="btn small" data-zoom="1000">up to 1000</button>
+          </span>
+        </div>
+      </div>
+      <div>
+        <table class="trace steps-table">
+          <caption>Steps taken</caption>
+          <colgroup><col class="c-name"><col class="c-big"><col class="c-num"><col class="c-num"><col></colgroup>
+          <thead><tr><th scope="col">Complexity</th><th scope="col">Big-O</th><th scope="col" class="num">n = <span id="nHead">8</span></th><th scope="col" class="num">n = <span id="n2Head">16</span></th><th scope="col">Double n</th></tr></thead>
+          <tbody id="stepsBody"></tbody>
+        </table>
+        <p class="ms-note">Steps are worked out from the formula (for example n² or log<sub>2</sub> n), so think of them as "about this many". The constant algorithm is shown as 1 step: it stays flat, however much data there is.</p>
+      </div>
+    </div>
+    <div class="mistake">
+      <h3>Watch out</h3>
+      <p>For small n, a "worse" algorithm can take fewer steps. Set n to 2 or 3 and compare O(n²) with O(n log n). Big-O is about what happens as n gets <strong>large</strong>, which is when efficiency really matters.</p>
+    </div>
+  </section>
+
+  <section class="panel ws-panel" aria-labelledby="rank-h">
+    <h2 id="rank-h">Activity 1: rank them</h2>
+    <p>Put the six complexities in order, from best (1) to worst (6).</p>
+    <ol class="rank-list" id="rankList"></ol>
+    <div class="ws-buttons">
+      <button type="button" class="btn small" id="rankCheck">Check</button>
+      <button type="button" class="btn small" id="rankShow">Show answers</button>
+      <button type="button" class="btn small" id="rankReset">Reset</button>
+      <span class="ws-result" id="rankResult" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="panel ws-panel" aria-labelledby="table-h">
+    <h2 id="table-h">The standard algorithms</h2>
+    <p>The time and space complexity of each search and sort on the specification. Choose <strong>Test yourself</strong> to hide the answers and fill in the table, then check it.</p>
+    <div class="ws-buttons">
+      <button type="button" class="btn small on" id="algLearn">Show the table</button>
+      <button type="button" class="btn small" id="algTest">Test yourself</button>
+      <button type="button" class="btn small test-only" id="algCheck">Check</button>
+      <button type="button" class="btn small test-only" id="algReveal">Show answers</button>
+      <span class="ws-result" id="algResult" aria-live="polite"></span>
+    </div>
+    <div class="table-scroll">
+      <table class="trace bigo-table" id="algTable">
+        <colgroup><col class="bt-name"><col><col><col><col><col class="bt-why"></colgroup>
+        <thead><tr><th scope="col">Algorithm</th><th scope="col">Best</th><th scope="col">Worst</th><th scope="col">Average</th><th scope="col">Space</th><th scope="col" class="why-col">Why?</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-h">Data structure operations</h3>
+    <p>The time complexity of the main operations on the data structures, as used on the data structure pages.</p>
+    <div class="table-scroll">
+      <table class="trace bigo-table" id="dsTable">
+        <colgroup><col class="bt-op"><col class="bt-one"><col class="bt-why"></colgroup>
+        <thead><tr><th scope="col">Operation</th><th scope="col">Time</th><th scope="col" class="why-col">Why?</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel ws-panel" aria-labelledby="prof-h">
+    <h2 id="prof-h">Activity 2: name the algorithm</h2>
+    <p>Each table is the Big-O profile of one of the searches or sorts. Which algorithm is it?</p>
+    <div id="profile"></div>
+  </section>
+
+  <section class="panel ws-panel" aria-labelledby="code-h">
+    <h2 id="code-h">Activity 3: what's the Big-O of this code?</h2>
+    <p>Read the code and work out its <strong>time complexity</strong>: how many times does the <span class="hl-key">highlighted line</span> run for a list of n items? Choose your answer, then check it with the step counter.</p>
+    <div class="mistake tips">
+      <h3>How to work it out</h3>
+      <p><strong>No loop</strong>, or a loop that runs a <strong>fixed</strong> number of times: O(1). <strong>One loop</strong> over the data: O(n). <strong>Loops one after another</strong>: add them, then keep the biggest. <strong>Nested loops</strong> over the data: multiply them, so two give O(n²). A loop that <strong>halves</strong> (or doubles) each time: O(log n). <strong>Two recursive calls</strong> that each make n one smaller: O(2ⁿ).</p>
+    </div>
+    <div id="codeQ"></div>
+  </section>
+
+  <section class="panel exam-q" aria-labelledby="exam-h">
+    <h2 id="exam-h">Exam-style questions</h2>
+    <p>These questions are written in the style of OCR's exam papers. Answer each one first, then open the mark points.</p>
+    <ol class="parts">
+      <li><span class="part">Q1</span><div>
+        <p>(a) State the purpose of Big-O notation. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>To describe / measure the complexity or efficiency of an algorithm</li>
+            <li>It shows how the time taken (or memory needed) grows as the size of the data (n) grows</li>
+            <li>So that algorithms can be compared</li>
+          </ul>
+        </details>
+        <p>(b) Describe what is meant by <strong>logarithmic</strong> complexity, and give an example of an algorithm with this time complexity. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>The time taken grows very slowly as the data set grows / the rate of growth decreases as n increases</li>
+            <li>Doubling the size of the data adds only one more step</li>
+            <li>Example: binary search (worst / average case)</li>
+          </ul>
+        </details>
+        <p>(c) Describe what is meant by <strong>exponential</strong> complexity. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>The time taken doubles with each extra item added to the data set / O(2ⁿ)</li>
+            <li>It becomes too slow to be practical (intractable) for all but small data sets</li>
+          </ul>
+        </details>
+      </div></li>
+      <li><span class="part">Q2</span><div>
+        <p>A games company stores the scores of its 2&nbsp;000&nbsp;000 players in a list, sorted in order of player ID. A program finds a player's score from their ID.</p>
+        <p>Compare the suitability of a linear search and a binary search for this program. Refer to time complexity in your answer. <span class="marks">[4]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 4.</p>
+          <ul>
+            <li>Linear search has a time complexity of O(n) (worst / average case)</li>
+            <li>so it could need up to 2&nbsp;000&nbsp;000 comparisons</li>
+            <li>Binary search has a time complexity of O(log n)</li>
+            <li>so it needs at most about 21 comparisons</li>
+            <li>The list is already sorted by ID, so binary search can be used</li>
+            <li>Binary search is more suitable / much faster for a data set this large</li>
+          </ul>
+        </details>
+      </div></li>
+      <li><span class="part">Q3</span><div>
+        <p>A program stores a board game as a 2D array <code>board</code> with n rows and n columns. This function counts the empty squares.</p>
+<pre class="code-block"><code>function countEmpty(board, n)
+    count = 0
+    for row = 0 to n - 1
+        for col = 0 to n - 1
+            if board[row, col] == "" then
+                count = count + 1
+            endif
+        next col
+    next row
+    return count
+endfunction</code></pre>
+        <p>(a) State the time complexity of <code>countEmpty</code> in Big-O notation, and justify your answer. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>O(n²) / polynomial (quadratic)</li>
+            <li>There are two nested loops</li>
+            <li>Each loop runs n times, so the if statement runs n × n times</li>
+          </ul>
+        </details>
+        <p>(b) State the space complexity of <code>countEmpty</code>, and justify your answer. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>O(1) / constant</li>
+            <li>It only uses a fixed number of extra variables (count, row, col), however big the board is</li>
+          </ul>
+        </details>
+      </div></li>
+      <li><span class="part">Q4</span><div>
+        <p>An algorithm takes 4 seconds to process 1000 items. Estimate how long it would take to process 2000 items if its time complexity is:</p>
+        <p>(i) O(n) <span class="marks">[1]</span> &nbsp; (ii) O(n²) <span class="marks">[1]</span> &nbsp; (iii) O(1) <span class="marks">[1]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>(i) 8 seconds: doubling n doubles the time</li>
+            <li>(ii) 16 seconds: doubling n multiplies the time by 4</li>
+            <li>(iii) 4 seconds: the time doesn't depend on n</li>
+          </ul>
+        </details>
+      </div></li>
+      <li><span class="part">Q5</span><div>
+        <p>A program sorts a list of exam results. The list is usually already in order, apart from one or two results that have just been added at the end.</p>
+        <p>(a) Explain why an insertion sort could be faster than a merge sort for this list. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>Insertion sort's best case is O(n) / linear, when the list is already (nearly) sorted</li>
+            <li>Each item only needs one comparison, as it is already in place, except the few new ones</li>
+            <li>Merge sort is O(n log n) in every case: it still splits and merges the whole list</li>
+          </ul>
+        </details>
+        <p>(b) State the space complexity of each sort, and explain the difference. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>Insertion sort: O(1) / constant</li>
+            <li>Merge sort: O(n) / linear</li>
+            <li>Insertion sort sorts in place, needing only one temporary variable; merge sort needs extra lists to merge the items into</li>
+          </ul>
+        </details>
+      </div></li>
+      <li><span class="part">Q6</span><div>
+        <p>A quick sort has an average time complexity of O(n log n) but a worst-case time complexity of O(n²).</p>
+        <p>(a) Describe the situation that leads to the worst case. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>The pivot chosen is always the smallest or largest item, e.g. the first item of a list that is already sorted</li>
+            <li>So each partition only removes one item, and the list is not split into halves</li>
+          </ul>
+        </details>
+        <p>(b) Quick sort sorts the list in place, but has a space complexity of O(log n). Explain why. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>It is recursive, so each call adds a stack frame to the call stack</li>
+            <li>On average the list is halved each time, so the stack is about log n calls deep</li>
+          </ul>
+        </details>
+      </div></li>
+      <li><span class="part">Q7</span><div>
+        <p>A delivery company wants to find the shortest route that visits all 40 of its shops. A programmer suggests checking every possible route.</p>
+        <p>Explain why this approach is not practical, and suggest how the problem could be solved instead. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <ul>
+            <li>The number of possible routes grows exponentially (or faster) with the number of shops</li>
+            <li>So checking every route would take far too long: the problem is intractable</li>
+            <li>Use a heuristic approach to find a good enough route in a reasonable time</li>
+          </ul>
+        </details>
+      </div></li>
+    </ol>
+  </section>
+
+  <section class="subtopic" aria-labelledby="think-h">
+    <h2 id="think-h">Think about it</h2>
+    <ol>
+      <li>Binary search is O(log n), but it only works on a sorted list. If the list must be sorted first with an O(n²) sort, is it still worth it for one search? What about for 1000 searches?</li>
+      <li>Bubble sort and insertion sort have the same profile. On the <a href="../bubble-sort/">bubble sort</a> and <a href="../insertion-sort/">insertion sort</a> pages, sort 1 to 9 in order and then 9 to 1. Count the comparisons each time. Do they match O(n) and O(n²)?</li>
+      <li>Merge sort is O(n log n) in every case. Why can't it finish early when the list is already sorted, like bubble sort can?</li>
+      <li>On the <a href="../quick-sort/">quick sort</a> page, sort 1, 2, 3, 4, 5, 6, 7, 8 with the first item as the pivot. Then try the middle item. Why does the pivot choice change the Big-O?</li>
+      <li>A hash table look-up is O(1). What happens to that if many keys collide? What is the worst case?</li>
+      <li>Two algorithms take 100n steps and n² steps. Which is faster when n = 50? When n = 1000? Where do they cross over?</li>
+    </ol>
+  </section>
+
+  <p class="no-print">Animations: <a href="../linear-search/">linear search</a>, <a href="../binary-search/">binary search</a>, <a href="../bubble-sort/">bubble sort</a>, <a href="../insertion-sort/">insertion sort</a>, <a href="../merge-sort/">merge sort</a>, <a href="../quick-sort/">quick sort</a>.</p>
+  <p class="no-print"><a href="../../component-02/2-3-algorithms.html#s2-3-1">Back to 2.3.1 Algorithms</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/cs-logo-full.svg" alt="Computer Science Department" width="188" height="40">
+    <p>Resources to support the OCR A-level Computer Science specification (H446). Always check the
+    <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
+  </div>
+</footer>
+<script src="big-o.js"></script>
+</body>
+</html>

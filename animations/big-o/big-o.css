@@ -1,0 +1,167 @@
+/* Big-O notation page. Needs ../animation.css (panels, buttons, .code, .mistake, .trace). */
+.panel { margin-top: 1.25rem; }
+.panel h3 { color: #fff; }
+.btn.small { min-height: 36px; padding: 0.3rem 0.7rem; font-size: 0.85rem; text-transform: none; }
+.btn.small.on { background: var(--orange-btn); border-color: var(--orange-btn); }
+.ws-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.6rem 0 0.6rem; }
+.ws-result { font-weight: 700; }
+.ms-note { font-size: 0.9rem; color: var(--muted); }
+.muted { color: var(--muted); font-weight: 400; }
+.sub-h { margin-top: 1.5rem; }
+.table-scroll { overflow-x: auto; }
+
+/* Key ideas */
+.key-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.75rem; }
+.key-box { background: var(--slate); border: 1px solid var(--border); border-top: 3px solid var(--teal); padding: 0.6rem 0.85rem; }
+.key-box h3 { margin: 0 0 0.3rem; font-size: 1rem; color: var(--teal); }
+.key-box p { margin: 0; }
+
+/* Six complexity cards */
+.six-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); gap: 0.75rem; }
+.cx-card { background: var(--slate); border: 1px solid var(--border); border-top: 4px solid; padding: 0.6rem 0.85rem 0.75rem; }
+.cx-card h3 { margin: 0 0 0.3rem; font-size: 1.1rem; }
+.cx-big { font-family: var(--mono); font-size: 0.95rem; margin-left: 0.3rem; }
+.cx-rank { margin: 0; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.cx-card p { margin: 0.35rem 0; font-size: 0.93rem; }
+.cx-eg { color: var(--muted); }
+.cx-dbl { border-top: 1px dashed var(--border); padding-top: 0.35rem; }
+.mini-graph { display: block; width: 100%; max-width: 15rem; height: auto; margin: 0.2rem auto 0.3rem; }
+.mini-graph .grid, .growth-svg .grid { stroke: rgba(255, 255, 255, 0.09); stroke-width: 1; }
+.mini-graph .axis, .growth-svg .axis { stroke: #c4d0d3; stroke-width: 1.5; }
+.mini-graph .curve { fill: none; stroke-width: 3; stroke-linecap: round; }
+.mini-graph .ax-label { fill: var(--muted); font-size: 9px; font-family: var(--font); }
+
+/* Growth graph */
+.graph-layout { display: grid; grid-template-columns: minmax(0, 1fr) 34rem; gap: 1.25rem; align-items: start; }
+@media (max-width: 1100px) { .graph-layout { grid-template-columns: minmax(0, 1fr); } .growth-svg { max-width: 44rem; } .graph-controls { max-width: 44rem; } }
+.growth-svg { width: 100%; height: auto; background: var(--slate); border: 1px solid var(--border); display: block; }
+.growth-svg .curve { fill: none; stroke-width: 3; stroke-linejoin: round; }
+.growth-svg .tick { fill: var(--muted); font-size: 12px; font-family: var(--font); }
+.growth-svg .ax-title { fill: #fff; font-size: 13px; font-weight: 700; font-family: var(--font); }
+.growth-svg .curve-label { font-size: 13px; font-weight: 700; font-family: var(--mono); }
+.growth-svg .n-line { stroke: #fff; stroke-dasharray: 4 4; stroke-width: 1.2; }
+.growth-svg .n-label { fill: #fff; font-size: 12px; font-family: var(--font); }
+.growth-svg .pt { stroke: var(--slate); stroke-width: 1.5; }
+.curve-toggles { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.5rem; }
+.curve-tog { font: inherit; font-size: 0.85rem; color: var(--muted); background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: 0.2rem 0.65rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; min-height: 34px; }
+.curve-tog.on { color: #fff; border-color: #c4d0d3; background: rgba(255, 255, 255, 0.06); }
+.curve-tog:not(.on) .sw { opacity: 0.25; }
+.sw { width: 0.85rem; height: 0.85rem; border-radius: 50%; display: inline-block; flex: none; }
+.steps-table .sw { margin-right: 0.35rem; vertical-align: -0.1em; }
+.graph-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin-top: 0.6rem; }
+.graph-controls input[type="range"] { flex: 1 1 10rem; }
+.zoom { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+.steps-table { width: 34rem; max-width: 100%; table-layout: fixed; font-size: 0.86rem; margin-top: 0; }
+.steps-table col.c-name { width: 8.6rem; } .steps-table col.c-big { width: 5.8rem; } .steps-table col.c-num { width: 6.2rem; }
+.steps-table thead .num { font-family: var(--font); }
+.steps-table caption { text-align: left; font-weight: 700; padding: 0 0 0.35rem; }
+.steps-table th, .steps-table td { white-space: nowrap; text-align: left; padding: 0.3rem 0.5rem; overflow: hidden; }
+.steps-table thead th { color: var(--teal); font-size: 0.82rem; }
+.steps-table .num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.steps-table td.bo { font-family: var(--mono); color: var(--muted); }
+.steps-table tbody th { font-weight: 700; }
+.steps-table tr.off { opacity: 0.4; }
+
+/* Rank */
+.rank-list { list-style: none; padding: 0; margin: 0.5rem 0; display: grid; gap: 0.4rem; max-width: 30rem; }
+.rank-list li { display: flex; align-items: center; gap: 0.6rem; }
+.rank-n { flex: none; width: 4.5rem; font-weight: 700; color: var(--teal); }
+.rank-list select, .bigo-table select { font: inherit; font-size: 0.9rem; padding: 0.3rem 0.4rem; background: var(--slate); color: #fff; border: 2px solid var(--border); flex: 1; width: 100%; }
+select.right, td.right select { border-color: #7bc8a4; background: rgba(123, 200, 164, 0.15); }
+select.wrong, td.wrong select { border-color: #f28b82; background: rgba(242, 139, 130, 0.12); }
+
+/* Complexity tables */
+.bigo-table { width: 100%; table-layout: fixed; min-width: 46rem; font-size: 0.9rem; }
+.bigo-table col.bt-name { width: 9.5rem; }
+.bigo-table col.bt-op { width: 34%; }
+.bigo-table col.bt-one { width: 10rem; }
+.bigo-table col.bt-why { width: 34%; }
+.bigo-table thead th { color: var(--teal); background: var(--slate); }
+.bigo-table tbody th { color: #ffd166; font-weight: 700; }
+.bigo-table tbody th a { color: #ffd166; }
+.bigo-table td.cx { text-align: center; }
+.bigo-table td.cx .big { display: block; font-family: var(--mono); font-weight: 700; }
+.bigo-table td.cx .nm { display: block; font-size: 0.82rem; color: var(--muted); }
+.bigo-table td.why-col, .bigo-table th.why-col { font-size: 0.85rem; }
+.test-only { display: none; }
+.testing .test-only { display: inline-block; }
+.testing .why-col { visibility: hidden; }
+
+/* Name the algorithm */
+.profile-card { border-collapse: collapse; margin: 0.6rem 0 0.9rem; table-layout: fixed; width: min(100%, 34rem); text-align: center; }
+.profile-card th, .profile-card td { border: 1px solid #7d8f93; padding: 0.3rem 0.4rem; vertical-align: middle; }
+.profile-card thead th { background: #23406a; color: #fff; font-weight: 600; }
+.profile-card thead tr:first-child th { font-size: 0.8rem; color: #c8d8ec; }
+.profile-card td { background: #e8edf4; color: #111; font-size: 0.92rem; line-height: 1.35; }
+
+/* Shared scenario-style buttons (as on the choosing a data structure page) */
+.sc-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin: 0.5rem 0 0.75rem; }
+.sc-dots { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0; padding: 0; }
+.sc-dots li { margin: 0; }
+.sc-dot { width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid var(--border); background: var(--slate); color: var(--muted); font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+.sc-dot.on { border-color: #ffd166; color: #fff; }
+.sc-dot.right { background: rgba(123, 200, 164, 0.3); border-color: #7bc8a4; color: #fff; }
+.sc-dot.wrong { background: rgba(242, 139, 130, 0.3); border-color: #f28b82; color: #fff; }
+.sc-dot.on.right, .sc-dot.on.wrong { box-shadow: 0 0 0 2px #ffd166; }
+.sc-score { margin: 0; font-size: 0.92rem; }
+.sc-card { background: var(--slate); border: 1px solid var(--border); border-top: 3px solid var(--teal); padding: 0.9rem 1.1rem; }
+.sc-n { margin: 0; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--teal); }
+.sc-step { font-weight: 700; margin: 0.9rem 0 0.4rem; color: var(--orange-text); }
+.sc-opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.45rem; }
+.sc-opt { font: inherit; color: #fff; background: var(--surface); border: 2px solid var(--border); border-radius: 6px; padding: 0.45rem 0.6rem; cursor: pointer; text-align: center; line-height: 1.3; }
+.sc-opt small { color: var(--muted); font-size: 0.8rem; }
+.sc-opt:hover:not(:disabled), .sc-opt:focus-visible { border-color: var(--teal); }
+.sc-opt:disabled { cursor: default; color: var(--muted); }
+.sc-opt.right { border-color: #7bc8a4; background: rgba(123, 200, 164, 0.15); color: #fff; }
+.sc-opt.wrong { border-color: #f28b82; background: rgba(242, 139, 130, 0.12); color: #fff; }
+.sc-fb { margin: 0.7rem 0 0; padding: 0.5rem 0.75rem; border-left: 4px solid; max-width: none; }
+.sc-fb p { margin: 0.2rem 0 0.5rem; }
+.sc-fb.right { border-color: #7bc8a4; background: rgba(123, 200, 164, 0.08); }
+.sc-fb.wrong { border-color: #f28b82; background: rgba(242, 139, 130, 0.08); }
+.sc-nav { margin-top: 1rem; }
+
+/* What's the Big-O of this code? */
+.hl-key { background: #4a3c10; border-left: 4px solid #ffd166; padding: 0 0.35rem; color: #fff6dd; }
+.tips { margin-top: 0.75rem; }
+.cq-note { margin: 0.4rem 0; font-size: 0.92rem; color: var(--muted); }
+.cq-code { margin: 0.6rem 0 0; border: 1px solid var(--border); }
+.cq-count-h { font-weight: 700; margin: 0.6rem 0 0.2rem !important; font-size: 0.9rem; }
+.cq-count { table-layout: fixed; width: min(100%, 30rem); font-size: 0.9rem; }
+.cq-count td { font-family: var(--mono); }
+.cq-count tbody tr { height: 2.2rem; }
+
+/* Code in exam questions */
+.code-block { background: var(--slate); border: 1px solid var(--border); padding: 0.6rem 0.9rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.5; }
+
+@media print {
+  .curve-toggles, .graph-controls, .ws-buttons, .sc-nav, .sc-dots { display: none !important; }
+  .cx-card, .key-box, .sc-card, .growth-svg, .code-block { background: #fff; }
+}
+
+/* Exam-style questions (same as the choosing a data structure page) */
+.ms-rule { font-size: 0.92rem; margin: 0.4rem 0; padding: 0.35rem 0.6rem; border-left: 3px solid #35c2b0; background: rgba(53, 194, 176, 0.08); }
+.exam-q details { margin-top: 0.6rem; background: var(--slate); padding: 0.4rem 0.8rem; border-left: 4px solid #35c2b0; }
+.exam-q summary { cursor: pointer; font-weight: 700; color: #35c2b0; min-height: 32px; }
+.exam-q .parts { list-style: none; padding: 0; margin: 0.75rem 0 0; }
+.exam-q .parts > li { display: flex; gap: 0.75rem; }
+.exam-q .parts > li > div { min-width: 0; flex: 1; }
+.exam-q .part { font-weight: 700; color: var(--orange-text); flex: none; width: 2rem; }
+.exam-q .marks { font-weight: 700; white-space: nowrap; }
+
+/* Test mode: hide the Why? column so the drop-downs have room */
+.testing .bigo-table .why-col { display: none; }
+.testing .bigo-table col.bt-why { width: 0; }
+.bigo-table tbody th { text-align: left; }
+.bigo-table select { font-size: 0.85rem; padding: 0.25rem 0.2rem; }
+.cq-count th, .cq-count td { text-align: center; }
+
+/* A4 print */
+@page { size: A4; margin: 15mm; }
+@media print {
+  .bigo-table { min-width: 0; font-size: 9pt; }
+  .bigo-table th, .bigo-table td, .trace th, .trace td { border-color: #888; }
+  .bigo-table thead th, .bigo-table tbody th, .bigo-table tbody th a { background: #fff; color: #000; }
+  .exam-q details { display: block; background: #fff; color: #000; }
+  .sc-opt { background: #fff; color: #000; }
+}
+.testing #dsTable { max-width: 46rem; min-width: 0; }
