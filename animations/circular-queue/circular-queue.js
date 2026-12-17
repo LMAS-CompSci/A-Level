@@ -186,7 +186,13 @@
     S = { q: f.q.slice(), front: f.front, rear: f.rear, size: f.size, fa: f.fa, ra: f.ra };
     fn(); go(i + 1); play();
   }
-  function reset() { stop(); build(); go(0); }
+  // Reserve each box's tallest height for the whole run (lock-heights.js)
+  function lockRun() {
+    if (!window.lockHeights) { return; }
+    var keep = i;
+    window.lockHeights(frames.length, function (k) { i = k; render(0); }, function () { i = keep; render(0); }, "play");
+  }
+  function reset() { stop(); build(); go(0); lockRun(); }
 
   $("forward").onclick = function () { stop(); go(i + 1); };
   $("back").onclick = function () { stop(); go(i - 1); };
@@ -226,5 +232,5 @@
   var v0 = "s"; try { v0 = localStorage.getItem("cqView") || "s"; } catch (err) { /* ignore */ }
   setView(v0);
 
-  build(); render(1);
+  build(); render(1); lockRun();
 })();

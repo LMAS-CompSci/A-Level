@@ -431,12 +431,18 @@
 
   // Keep whatever the last operation did, then set up a new one.
   function commit() { if (steps.length && current === steps.length - 1) { base = clone(steps[steps.length - 1].tree); } }
+  // Reserve each box's tallest height for the whole run (lock-heights.js)
+  function lockRun() {
+    if (!window.lockHeights) { return; }
+    var keep = current;
+    window.lockHeights(steps.length, function (k) { current = k; render(); }, function () { current = keep; render(); }, "play");
+  }
   function run(v, autoplay) {
     stop();
     lastValue[mode] = v;
     showCode(v);
     steps = buildSteps(base, mode, v);
-    current = 0; render(); stop();
+    current = 0; render(); lockRun(); stop();
     if (autoplay) { play(); }
   }
   function loadTree(t) {

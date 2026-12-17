@@ -335,7 +335,7 @@ body[data-ll-view="arrays"] .view-cap { margin-top: 0.4rem; }
 .mini-q { border-collapse: collapse; font-family: var(--mono); font-size: 0.85rem; }
 .mini-q th { color: #ffd166; font-weight: 400; font-size: 0.75rem; padding: 0 0.2rem; }
 .mini-q td { border: 1px solid var(--border); width: 3.2rem; height: 1.9rem; text-align: center; background: var(--surface); }
-.case-body.q { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); }
+.case-body.q { grid-template-columns: minmax(0, 1.2fr) minmax(max-content, 1fr) minmax(0, 1fr); }
 .case-ptrs { font-family: var(--mono); font-weight: 700; margin: 0.4rem 0 0; }
 .why-circ { max-width: 75ch; }
 .btn.small { min-height: 36px; padding: 0.3rem 0.7rem; font-size: 0.85rem; text-transform: none; }

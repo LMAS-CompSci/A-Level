@@ -333,7 +333,13 @@ function play() {
   $("play").textContent = "Pause";
   timer = setInterval(() => go(1), SPEEDS[$("speed").value]);
 }
-function reload() { stop(); build(); render(); }
+// Reserve each box's tallest height for the whole run (lock-heights.js)
+function lockRun() {
+  if (!window.lockHeights) { return; }
+  const keep = i;
+  window.lockHeights(steps.length, (k) => { i = k; render(); }, () => { i = keep; render(); }, "play");
+}
+function reload() { stop(); build(); render(); lockRun(); }
 function setMode(m) {
   mode = m;
   document.body.classList.toggle("iter-mode", m === "iter");
@@ -352,7 +358,7 @@ $("speed").addEventListener("input", () => {
   $("speed").setAttribute("aria-valuetext", SPEED_TXT[$("speed").value]);
   if (timer) { stop(); play(); }
 });
-$("predict").addEventListener("change", () => { if ($("predict").checked) { stop(); } render(); });
+$("predict").addEventListener("change", () => { if ($("predict").checked) { stop(); } render(); lockRun(); });
 $("broken").addEventListener("change", () => { broken = $("broken").checked; reload(); });
 $("tab-rec").addEventListener("click", () => setMode("rec"));
 $("tab-iter").addEventListener("click", () => setMode("iter"));
