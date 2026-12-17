@@ -154,3 +154,5 @@ body.code-hidden .std-layout .qs-stage { height: 260px; }
 .callstack li .frame-note:empty { display: none; }
 .std-layout #code { line-height: 1.38; }
 .main-h { margin: 0.6rem 0 0.3rem; }
+/* The call stack box keeps its tallest height for the run (lock-heights.js); frames stay their own size */
+.callstack { align-content: flex-start; align-items: flex-start; }

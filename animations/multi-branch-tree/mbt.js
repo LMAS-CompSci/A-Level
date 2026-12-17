@@ -145,7 +145,13 @@
     snap({ line: 4, cur: -1, freed: sub, msg: "Row" + (sub.length > 1 ? "s " : " ") + sub.join(", ") + (sub.length > 1 ? " become" : " becomes") + " free space. The old data is still in the array (shown faded) until a new node overwrites it. Nothing else moves." });
     snap({ msg: "Finished. The tree has " + count(T) + " nodes." });
   }
-  function idle(msg) { mode = "none"; frames = []; snap({ msg: msg }); i = 0; render(); }
+  // Reserve each box's tallest height for the whole run (lock-heights.js)
+  function lockRun() {
+    if (!window.lockHeights) { return; }
+    var keep = i;
+    window.lockHeights(frames.length, function (k) { i = k; render(); }, function () { i = keep; render(); }, "play");
+  }
+  function idle(msg) { mode = "none"; frames = []; snap({ msg: msg }); i = 0; render(); lockRun(); }
 
   function render() {
     var f = frames[i];
@@ -194,7 +200,7 @@
     if (!v) { $("op-note").textContent = "Type the data for the new node first."; return null; }
     return v;
   }
-  function run(fn) { stop(); finishCurrent(); predict = null; $("pred-box").hidden = true; fn(); i = 0; render(); play(); }
+  function run(fn) { stop(); finishCurrent(); predict = null; $("pred-box").hidden = true; fn(); i = 0; render(); lockRun(); play(); }
 
   $("op-form").addEventListener("submit", function (e) { e.preventDefault(); var v = label(); if (v) { run(function () { opAdd("child", v); }); } });
   $("op-right").addEventListener("click", function () { var v = label(); if (v) { run(function () { opAdd("right", v); }); } });

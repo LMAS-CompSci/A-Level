@@ -366,7 +366,10 @@
     }
     current = keep;
     steady.forEach(function (el, i) { el.style.minHeight = Math.ceil(max[i]) + "px"; });
-    render();
+    render();    // Then lock every other box in the panels too (lock-heights.js)
+    if (window.lockHeights) {
+      window.lockHeights(steps.length, function (k) { current = k; render(); }, function () { current = keep; render(); }, "play");
+    }
   }
   var resizeTimer = null;
   window.addEventListener("resize", function () {

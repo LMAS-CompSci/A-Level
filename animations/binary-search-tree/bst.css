@@ -26,7 +26,7 @@ body[data-mode="remove"] [data-only="search"], body[data-mode="remove"] [data-on
 body[data-mode="remove"] [data-only-not="remove"] { display: none; }
 
 @media (min-width: 861px) {
-  .anim-layout.std-layout { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+  .anim-layout.std-layout { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
 }
 
 /* Value to search for, add or remove */
@@ -132,3 +132,5 @@ body[data-mode="remove"] [data-only-not="remove"] { display: none; }
 .static-node rect { fill: var(--surface); stroke: #8fa3a6; stroke-width: 1.5; }
 .static-node text { fill: var(--text); font-family: var(--font); font-size: 12px; }
 @media print { .static-node rect { fill: #fff; stroke: #000; } .static-node text { fill: #000; } }
+/* Remove tab: worded steps wrap inside the panel instead of scrolling sideways */
+.code.words li { white-space: normal; }

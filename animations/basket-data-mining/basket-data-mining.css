@@ -30,9 +30,11 @@
 .am-basket .pred input{width:5.5em;text-align:center}
 .am-basket .pred b{color:var(--orange)}
 .am-basket .trace{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr) minmax(0,280px);gap:18px;align-items:start}
-@media(max-width:1000px){.am-basket .trace{grid-template-columns:minmax(0,290px) minmax(0,1fr)}
+/* Code column is never narrower than its longest line, so it does not scroll sideways */
+@media(min-width:1101px){.am-basket .trace{grid-template-columns:minmax(0,290px) minmax(max-content,1fr) minmax(0,280px)}}
+@media(max-width:1100px){.am-basket .trace{grid-template-columns:minmax(0,290px) minmax(0,1fr)}
 .am-basket .state{grid-column:1/-1}}
-@media(max-width:640px){.am-basket .trace{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.am-basket .trace{grid-template-columns:minmax(0,1fr)}}
 .am-basket table.bk{width:100%;border-collapse:collapse;font-size:15px}
 .am-basket .bk th{background:var(--slate);color:#fff;text-align:left;padding:9px 10px;font-weight:800}
 .am-basket .bk td{padding:8px 10px;border:1px solid var(--line);transition:background .25s}
@@ -51,6 +53,7 @@
 .am-basket .ed .row{margin-top:0;gap:6px}
 .am-basket .ed .row button{min-height:38px;padding:0 10px;font-size:14px}
 .am-basket .ed .msg{color:var(--bad);font-size:13px;font-weight:700}
+.am-basket #run{min-width:6.2em}
 .am-basket #addb{margin-top:10px;width:100%}
 .am-basket button:disabled{opacity:.45;cursor:not-allowed}
 .am-basket .key{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:13px;color:var(--muted)}
@@ -66,6 +69,7 @@
 .am-basket .code .s{color:#ffb38f}
 .am-basket .code .c{color:#8fa6af;font-style:italic}
 .am-basket .code .lines{overflow-x:auto}
+.am-basket .code ol.sizer{height:0;overflow:hidden;visibility:hidden}
 .am-basket .helper{margin:10px 12px 0;border-top:1px solid #3c505a;padding-top:8px}
 .am-basket .helper summary{cursor:pointer;color:#cfdbe0;font-size:14px;font-weight:700;padding:6px 2px}
 .am-basket .helper pre{margin:6px 0 0;color:#cfdbe0;font-size:13.5px;padding-left:8px}
@@ -75,12 +79,12 @@
 .am-basket .pill.t{background:#1d7a46}
 .am-basket .pill.f{background:#b3261e}
 .am-basket .dec p{margin:6px 0 0}
-.am-basket .vars{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:8px;margin-bottom:14px}
+.am-basket .vars{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:8px;margin-bottom:14px}
 .am-basket .var{border:2px solid var(--slate);border-radius:0;padding:8px 10px;text-align:center}
 .am-basket .var span{display:block;font-size:12.5px;font-family:var(--mono);color:var(--muted);overflow-wrap:anywhere}
 .am-basket .var b{font-family:var(--font);font-size:30px;line-height:1.1}
 .am-basket .var.flash b{color:var(--orange)}
-.am-basket .log{max-height:190px;overflow:auto;margin:0;padding:0;list-style:none;font-size:14px;border-top:1px solid var(--line)}
+.am-basket .log{height:190px;overflow:auto;margin:0;padding:0;list-style:none;font-size:14px;border-top:1px solid var(--line)}
 .am-basket .log li{padding:5px 0;border-bottom:1px solid var(--line)}
 .am-basket .prog{font-size:14px;color:var(--muted);margin:6px 0 0}
 .am-basket .res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
@@ -89,8 +93,8 @@
 .am-basket .rc h3{font-size:16px}
 .am-basket .rc .big{font-family:var(--font);font-weight:700;font-size:clamp(28px,5vw,40px);color:var(--orange);line-height:1.15}
 .am-basket .rc p{margin:4px 0 0;font-size:15px}
-.am-basket .verdict{margin-top:14px;padding:12px 16px;border-radius:0;border:2px solid var(--slate);font-weight:700;display:none}
-.am-basket .verdict.on{display:block}
+.am-basket .verdict{margin-top:14px;padding:12px 16px;border-radius:0;border:2px dashed var(--line);color:var(--muted)}
+.am-basket .verdict.on{border:2px solid var(--slate);font-weight:700;color:inherit}
 .am-basket .act{background:var(--mint)}
 .am-basket .act .wrap>p{max-width:70ch}
 .am-basket table.q1{width:100%;border-collapse:collapse;margin-top:14px;background:var(--card)}
@@ -144,7 +148,8 @@
 .am-basket .cmp .up{color:var(--good);font-weight:800}
 .am-basket .cmp .dn{color:var(--bad);font-weight:800}
 .am-basket .ext{background:var(--peach)}
-.am-basket .ext .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+/* Solutions one above the other: side by side the code scrolled sideways */
+.am-basket .ext .cols{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:14px}
 @media(max-width:800px){.am-basket .ext .cols{grid-template-columns:minmax(0,1fr)}}
 .am-basket .ext pre{background:var(--slate);color:#e9f0f2;border-radius:0;padding:14px;margin:8px 0 0;font-size:14px;line-height:1.5}
 .am-basket .ext .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}

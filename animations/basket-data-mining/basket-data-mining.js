@@ -14,12 +14,12 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pct=x=>Math.round(x*100)+"%";
 const CODE={ocr:[
-["// baskets[] holds one list of items per basket","c"],['first = "F"',"setFirst"],['second = "S"',"setSecond"],["countFirst = 0","init1"],["countBoth = 0","init2"],
+["// baskets[] holds one list per basket","c"],['first = "F"',"setFirst"],['second = "S"',"setSecond"],["countFirst = 0","init1"],["countBoth = 0","init2"],
 ["for i = 0 to baskets.length - 1","loop"],["    if contains(baskets[i], first) then","ifFirst"],["        countFirst = countFirst + 1","incFirst"],
 ["        if contains(baskets[i], second) then","ifSecond"],["            countBoth = countBoth + 1","incBoth"],["        endif",""],["    endif",""],["next i",""],
 ["support = countBoth / baskets.length","support"],["confidence = countBoth / countFirst","conf"],['print("Support: " + str(support))',"print"],['print("Confidence: " + str(confidence))',"print"]],
 py:[
-["# baskets is a list of lists, one per basket","c"],['first = "F"',"setFirst"],['second = "S"',"setSecond"],["count_first = 0","init1"],["count_both = 0","init2"],
+["# baskets holds one list per basket","c"],['first = "F"',"setFirst"],['second = "S"',"setSecond"],["count_first = 0","init1"],["count_both = 0","init2"],
 ["for i in range(len(baskets)):","loop"],["    if first in baskets[i]:","ifFirst"],["        count_first += 1","incFirst"],["        if second in baskets[i]:","ifSecond"],["            count_both += 1","incBoth"],
 ["support = count_both / len(baskets)","support"],["confidence = count_both / count_first","conf"],['print(f"Support: {support:.0%}")',"print"],['print(f"Confidence: {confidence:.0%}")',"print"]]};
 const HELP={ocr:"function contains(basket, item)\n    for j = 0 to basket.length - 1\n        if basket[j] == item then\n            return true\n        endif\n    next j\n    return false\nendfunction\n\n// A linear search: check each item in turn.",
@@ -59,21 +59,47 @@ function build(){
 
 function renderCode(){
   const k=pos>=0?steps[pos].k:null;
-  $("#code").innerHTML=CODE[lang].map(([t,key])=>{
+  const lis=L=>CODE[L].map(([t,key])=>{
     let h=esc(t.replace('"F"',`"${first}"`).replace('"S"',`"${second}"`));
     h=key==="c"?`<span class="c">${h}</span>`:h.replace(/&quot;(.*?)&quot;/g,'<span class="s">&quot;$1&quot;</span>');
     return `<li class="${key&&key===k?"hl":""}">${h}</li>`}).join("");
+  $("#code").innerHTML=lis(lang);
+  // Hidden copy of the other language keeps the code column the same width on both tabs
+  $("#code2").innerHTML=lis(lang==="ocr"?"py":"ocr");
   $("#help").textContent=HELP[lang];
   $("#n1").textContent=VN[lang][0];$("#n2").textContent=VN[lang][1];
 }
+function decHTML(s){
+  if(!s)return `<div class="q">Ready to trace ${esc(first)} → ${esc(second)}</div><p>Press <b>Step</b> to run one line at a time, or <b>Run</b> to watch it all.</p>`;
+  return (s.q?`<div class="q">${s.q}</div><span class="pill ${s.dec?"t":"f"}">${s.dec?"TRUE":"FALSE"}</span>`:"")+`<p>${s.say}</p>`;
+}
+function rswDone(){const last=steps[steps.length-1];return `baskets with both ÷ all baskets = ${last.cb} ÷ ${data.length}`}
+function rcwDone(){const last=steps[steps.length-1];return last.cf?`baskets with both ÷ baskets with ${esc(first)} = ${last.cb} ÷ ${last.cf}`:"Division by zero: no basket contains the first item."}
+function verdictHTML(p1,p2){
+  const n=data.length,last=steps[steps.length-1];
+  let m=`Rule found: ${esc(first)} → ${esc(second)}`+(last.cf?` (support ${pct(last.cb/n)}, confidence ${pct(last.cb/last.cf)}).`:" cannot be calculated.");
+  if(p1||p2)m+=` Your prediction: ${esc(p1||"?")} and ${esc(p2||"?")}. Actual: ${last.cf} and ${last.cb}. `+((+p1===last.cf&&+p2===last.cb)?"Spot on.":"Where did your mental trace differ?");
+  return m;
+}
+// Render every possible message once and reserve the tallest height, so boxes never grow or shrink during a run
+function fixHeights(){
+  const fit=(el,htmls)=>{const keep=el.innerHTML;el.style.minHeight="";let mx=0;
+    htmls.forEach(h=>{el.innerHTML=h;mx=Math.max(mx,el.getBoundingClientRect().height)});
+    el.innerHTML=keep;if(mx)el.style.minHeight=Math.ceil(mx)+"px"};
+  fit($("#dec"),[null,...steps].map(decHTML));
+  fit($("#rsw"),[rswDone(),"Shown when the program reaches the support line."]);
+  fit($("#rcw"),[rcwDone(),"Shown when the program reaches the confidence line."]);
+  const v=$("#verdict"),on=v.classList.contains("on");v.classList.add("on");
+  fit(v,[verdictHTML("88","88").replace("Spot on.","Where did your mental trace differ?"),"When the program finishes, the rule it found and a check of your prediction appear here."]);
+  v.classList.toggle("on",on);
+}
+let fhT;addEventListener("resize",()=>{clearTimeout(fhT);fhT=setTimeout(fixHeights,150)});
 function render(){
   const s=pos>=0?steps[pos]:null;
   renderCode();
   const marks=s?s.marks:data.map(()=>"");
   $("#bk").innerHTML=data.map((b,i)=>`<tr class="${marks[i]} ${s&&s.cur===i?"cur":""}"><td>${i+1}</td><td>${esc(b.join(", ")||"(empty)")}</td><td class="e"><button data-ed="${i}" aria-label="Edit basket ${i+1}"${edit>=0?" disabled":""}>✎</button></td></tr>`+(edit===i?editor(i):"")).join("");
-  const d=$("#dec");
-  if(!s)d.innerHTML=`<div class="q">Ready to trace ${esc(first)} → ${esc(second)}</div><p>Press <b>Step</b> to run one line at a time, or <b>Run</b> to watch it all.</p>`;
-  else d.innerHTML=(s.q?`<div class="q">${s.q}</div><span class="pill ${s.dec?"t":"f"}">${s.dec?"TRUE":"FALSE"}</span>`:"")+`<p>${s.say}</p>`;
+  $("#dec").innerHTML=decHTML(s);
   $("#vi").textContent=s&&s.i!=null&&s.i!==undefined?s.i:(s&&pos>steps.length-4?"done":"–");
   $("#v0").classList.toggle("word",$("#vi").textContent.length>2);
   $("#vf").textContent=s&&pos>=2?s.cf:"–";$("#vb").textContent=s&&pos>=3?s.cb:"–";
@@ -83,21 +109,17 @@ function render(){
   const n=data.length,last=steps[steps.length-1];
   const at=k=>steps.findIndex(x=>x.k===k)<=pos&&pos>=0;
   $("#rs").textContent=at("support")?pct(last.cb/n):"?";
-  $("#rsw").innerHTML=at("support")?`baskets with both ÷ all baskets = ${last.cb} ÷ ${n}`:"Shown when the program reaches the support line.";
+  $("#rsw").innerHTML=at("support")?rswDone():"Shown when the program reaches the support line.";
   $("#rcf").textContent=at("conf")?(last.cf?pct(last.cb/last.cf):"Error"):"?";
-  $("#rcw").innerHTML=at("conf")?(last.cf?`baskets with both ÷ baskets with ${esc(first)} = ${last.cb} ÷ ${last.cf}`:"Division by zero: no basket contains the first item."):"Shown when the program reaches the confidence line.";
+  $("#rcw").innerHTML=at("conf")?rcwDone():"Shown when the program reaches the confidence line.";
   const v=$("#verdict");
-  if(s&&s.done){
-    const p1=$("#p1").value.trim(),p2=$("#p2").value.trim();
-    let m=`Rule found: ${esc(first)} → ${esc(second)}`+(last.cf?` (support ${pct(last.cb/n)}, confidence ${pct(last.cb/last.cf)}).`:" cannot be calculated.");
-    if(p1||p2)m+=` Your prediction: ${esc(p1||"?")} and ${esc(p2||"?")}. Actual: ${last.cf} and ${last.cb}. `+((+p1===last.cf&&+p2===last.cb)?"Spot on.":"Where did your mental trace differ?");
-    v.innerHTML=m;v.classList.add("on");
-  }else v.classList.remove("on");
+  if(s&&s.done){v.innerHTML=verdictHTML($("#p1").value.trim(),$("#p2").value.trim());v.classList.add("on");}
+  else{v.textContent="When the program finishes, the rule it found and a check of your prediction appear here.";v.classList.remove("on");}
   document.querySelectorAll(".pf").forEach(e=>e.textContent=first);
 }
 function stop(){clearInterval(timer);timer=null;$("#run").textContent="Run"}
 function step(){if(pos<steps.length-1){pos++;render()}if(pos>=steps.length-1)stop()}
-function reset(){stop();build();render()}
+function reset(){stop();build();render();fixHeights()}
 function opts(sel,val){sel.innerHTML=items().map(x=>`<option value="${esc(x)}"${x===val?" selected":""}>${esc(x)}</option>`).join("")}
 function setRule(a,b){first=a;second=b;opts($("#f1"),a);opts($("#f2"),b);reset()}
 
@@ -171,5 +193,6 @@ $("#rst").onclick=$("#rst2").onclick=()=>{data=ORIG.map(b=>b.slice());closeEd();
 
 document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText($("#"+b.dataset.copy).textContent);b.textContent="Copied"}catch(e){b.textContent="Select and copy"}setTimeout(()=>b.textContent="Copy",1800)});
 
-opts($("#f1"),first);opts($("#f2"),second);build();render();finder();cmp();
+opts($("#f1"),first);opts($("#f2"),second);build();render();finder();cmp();fixHeights();
 }
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fixHeights);

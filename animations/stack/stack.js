@@ -277,13 +277,19 @@
   function reset() { stop(); current = 0; render(); stop(); }
 
   // Starting a new operation keeps the result of the last one (even if it was not watched to the end).
+  // Reserve each box's tallest height for the whole run (lock-heights.js)
+  function lockRun() {
+    if (!window.lockHeights) { return; }
+    var keep = current;
+    window.lockHeights(steps.length, function (k) { current = k; render(); }, function () { current = keep; render(); }, "play");
+  }
   function run(o) {
     stop();
     if (steps.length) { var l = steps[steps.length - 1]; state = { arr: l.arr.slice(), top: l.top, max: l.max, out: l.out.slice() }; }
     op = o;
     showCode();
     steps = buildSteps(state, op);
-    current = 0; render(); stop();
+    current = 0; render(); lockRun(); stop();
     if (o) { play(); }
   }
   function start(vals, max) {

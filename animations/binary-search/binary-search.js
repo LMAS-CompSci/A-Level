@@ -325,6 +325,12 @@
   function stepBack() { stop(); if (current > 0) { current--; render(); } stop(); }
   function reset() { stop(); current = 0; render(); stop(); }
 
+  // Reserve each box's tallest height for the whole run (lock-heights.js)
+  function lockRun() {
+    if (!window.lockHeights) { return; }
+    var keep = current;
+    window.lockHeights(steps.length, function (k) { current = k; render(); }, function () { current = keep; render(); }, "play");
+  }
   function load(vals, item) {
     stop();
     list = vals;
@@ -340,6 +346,7 @@
     setupStage();
     fitIndexes();
     render();
+    lockRun();
     stop();
   }
 

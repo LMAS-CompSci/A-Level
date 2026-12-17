@@ -280,12 +280,18 @@
   function stepForward() { stop(); if (current < steps.length - 1) { current++; render(); } stop(); }
   function stepBack() { stop(); if (current > 0) { current--; render(); } stop(); }
   function reset() { stop(); current = 0; render(); stop(); }
+  // Reserve each box's tallest height for the whole run (lock-heights.js)
+  function lockRun() {
+    if (!window.lockHeights) { return; }
+    var keep = current;
+    window.lockHeights(steps.length, function (k) { current = k; render(); }, function () { current = keep; render(); }, "play");
+  }
   function run(o) {
     stop();
     if (steps.length) { state = copy(steps[steps.length - 1]); }
     op = o; showCode();
     steps = buildSteps(state, op);
-    current = 0; render(); stop();
+    current = 0; render(); lockRun(); stop();
     if (o) { play(); }
   }
   function start(vals, max, gone) { stop(); steps = []; op = null; state = fresh(vals, max, gone); run(null); }
