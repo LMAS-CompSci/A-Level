@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../../assets/css/style.css">
 <link rel="stylesheet" href="../animation.css">
 <link rel="stylesheet" href="big-o.css">
+<link rel="stylesheet" href="../section-nav.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -22,13 +23,13 @@
     </nav>
   </div>
 </header>
-<main id="main" class="wrap c02">
+<main id="main" class="wrap c02" data-snav="notation:Notation and growth|algs:Algorithms and cases|code:Big-O of code|exam:Exam questions">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-3-algorithms.html">2.3 Algorithms</a></li><li aria-current="page">Big-O notation</li></ol></nav>
 
   <h1><span class="spec-code">2.3.1</span> Big-O notation</h1>
   <p class="lead">Big-O notation describes how the <strong>time</strong> an algorithm takes, or the <strong>memory</strong> it needs, grows as the amount of data grows. <strong>n</strong> stands for the number of items. Big-O doesn't measure seconds: it tells you the <strong>shape</strong> of the growth, so you can compare algorithms and predict how they cope with large data sets.</p>
 
-  <section class="panel" aria-labelledby="basics-h">
+  <section data-topic="notation" class="panel" aria-labelledby="basics-h">
     <h2 id="basics-h">The key ideas</h2>
     <div class="key-grid">
       <div class="key-box">
@@ -55,13 +56,13 @@
     <p class="ms-note">The flash card deck <a href="../../flashcards/browse/index.html#2.3.1b">2.3.1b Algorithms (Big-O)</a> covers the same facts.</p>
   </section>
 
-  <section class="panel" aria-labelledby="six-h">
+  <section data-topic="notation" class="panel" aria-labelledby="six-h">
     <h2 id="six-h">The six complexities</h2>
     <p>Ranked from <strong>best</strong> (grows slowest) to <strong>worst</strong> (grows fastest). Learn the name, the Big-O, the shape of the graph and an example of each.</p>
     <div class="six-grid" id="sixGrid"></div>
   </section>
 
-  <section class="panel" aria-labelledby="graph-h">
+  <section data-topic="notation" class="panel" aria-labelledby="graph-h">
     <h2 id="graph-h">Compare the growth rates</h2>
     <p>All six on the same axes. Drag <strong>n</strong> to see how many steps each one takes, and what happens when n doubles. Switch curves on and off to compare two at a time.</p>
     <div class="graph-layout">
@@ -94,7 +95,7 @@
     </div>
   </section>
 
-  <section class="panel ws-panel" aria-labelledby="rank-h">
+  <section data-topic="notation" class="panel ws-panel" aria-labelledby="rank-h">
     <h2 id="rank-h">Activity 1: rank them</h2>
     <p>Put the six complexities in order, from best (1) to worst (6).</p>
     <ol class="rank-list" id="rankList"></ol>
@@ -106,13 +107,13 @@
     </div>
   </section>
 
-  <section class="panel ws-panel" aria-labelledby="draw-h">
+  <section data-topic="notation" class="panel ws-panel" aria-labelledby="draw-h">
     <h2 id="draw-h">Activity 2: which complexity is shown?</h2>
     <p>In the exam you may be shown a graph and asked to name the complexity. Look at the <strong>shape</strong> of the line: flat, straight, rising and levelling off, or curving upwards (and how steeply). Then choose its name.</p>
     <div id="idQ"></div>
   </section>
 
-  <section class="panel ws-panel" aria-labelledby="note-h">
+  <section data-topic="notation" class="panel ws-panel" aria-labelledby="note-h">
     <h2 id="note-h">Activity 3: read and write the notation</h2>
     <p>Write each complexity in Big-O notation, or say what the notation means. Type a power with <kbd>^</kbd>, for example <code>O(n^2)</code>. Spaces don't matter.</p>
     <ol class="note-list" id="noteList"></ol>
@@ -124,7 +125,7 @@
     </div>
   </section>
 
-  <section class="panel ws-panel" aria-labelledby="table-h">
+  <section data-topic="algs" class="panel ws-panel" aria-labelledby="table-h">
     <h2 id="table-h">The standard algorithms</h2>
     <p>The time and space complexity of each search and sort on the specification. Choose <strong>Test yourself</strong> to hide the answers and fill in the table, then check it.</p>
     <div class="ws-buttons">
@@ -153,7 +154,7 @@
     </div>
   </section>
 
-  <section class="panel" aria-labelledby="cases-h">
+  <section data-topic="algs" class="panel" aria-labelledby="cases-h">
     <h2 id="cases-h">Best, average and worst case: why they differ</h2>
     <p>The same algorithm can take a very different number of steps on two lists of the <strong>same size</strong>. That's because the work it does depends on the <strong>data</strong>: how it is ordered, or where the item being searched for is. An algorithm that can <strong>stop early</strong> has a better best case; one that always does the same work (like merge sort) has the same complexity in every case.</p>
     <div class="table-scroll">
@@ -173,7 +174,7 @@
     <p class="ms-note">The <strong>average case</strong> is what to expect for typical (random) data. For most of these it matches the worst case; quick sort is the exception, as its average is O(n log n).</p>
   </section>
 
-  <section class="panel ws-panel" aria-labelledby="cmp-h">
+  <section data-topic="algs" class="panel ws-panel" aria-labelledby="cmp-h">
     <h2 id="cmp-h">Activity 4: compare algorithms on real data</h2>
     <p>These counts come from running the same code as the animations on real lists. <strong>Comparisons</strong> measure speed. <strong>Extra memory</strong> is the space the algorithm needs on top of the list itself.</p>
     <div class="cmp-tabs" role="tablist" aria-label="Comparison type">
@@ -184,13 +185,13 @@
     <div id="cmpBox" class="cmp-box"></div>
   </section>
 
-  <section class="panel ws-panel" aria-labelledby="prof-h">
+  <section data-topic="algs" class="panel ws-panel" aria-labelledby="prof-h">
     <h2 id="prof-h">Activity 5: name the algorithm</h2>
     <p>Each table is the Big-O profile of one of the searches or sorts. Which algorithm is it?</p>
     <div id="profile"></div>
   </section>
 
-  <section class="panel ws-panel" aria-labelledby="code-h">
+  <section data-topic="code" class="panel ws-panel" aria-labelledby="code-h">
     <h2 id="code-h">Activity 6: what's the Big-O of this code?</h2>
     <p>Read the code and work out its <strong>time complexity</strong>: how many times does the <span class="hl-key">highlighted line</span> run for a list of n items? Choose your answer, then check it with the step counter.</p>
     <div class="mistake tips">
@@ -200,7 +201,7 @@
     <div id="codeQ"></div>
   </section>
 
-  <section class="panel exam-q" aria-labelledby="exam-h">
+  <section data-topic="exam" class="panel exam-q" aria-labelledby="exam-h">
     <h2 id="exam-h">Exam-style questions</h2>
     <p>These questions are written in the style of OCR's exam papers. Answer each one first, then open the mark points.</p>
     <ol class="parts">
@@ -387,7 +388,7 @@ endfunction</code></pre>
     </ol>
   </section>
 
-  <section class="subtopic" aria-labelledby="think-h">
+  <section data-topic="exam" class="subtopic" aria-labelledby="think-h">
     <h2 id="think-h">Think about it</h2>
     <ol>
       <li>Binary search is O(log n), but it only works on a sorted list. If the list must be sorted first with an O(n²) sort, is it still worth it for one search? What about for 1000 searches?</li>
@@ -411,5 +412,6 @@ endfunction</code></pre>
 </footer>
 <script src="big-o.js"></script>
 <script src="big-o-more.js"></script>
+<script src="../section-nav.js"></script>
 </body>
 </html>

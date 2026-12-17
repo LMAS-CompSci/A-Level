@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../animation.css">
 <link rel="stylesheet" href="linked-list.css">
 <link rel="stylesheet" href="../spot-the-errors/spot.css">
+<link rel="stylesheet" href="../section-nav.css">
 </head>
 <body data-ll-view="both">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -23,13 +24,13 @@
     </nav>
   </div>
 </header>
-<main id="main" class="wrap c02">
+<main id="main" class="wrap c02" data-snav="watch:Watch and try it|pointers:Follow and set pointers|addrem:Add, remove and choose|exam:Exam questions|spot:Spot the errors">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-3-algorithms.html">2.3 Algorithms</a></li><li aria-current="page">Linked lists</li></ol></nav>
 
   <h1><span class="spec-code">2.3.1</span> Linked lists</h1>
   <p class="lead">A <strong>linked list</strong> is a <strong>dynamic data structure</strong> made up of <strong>nodes</strong>. Each node holds a piece of <strong>data</strong> and a <strong>pointer</strong> to the next node. A <strong>head pointer</strong> gives the first node, the last node holds the <strong>null pointer</strong> (&minus;1), and a <strong>free list pointer</strong> gives the first unused node. The nodes don't need to sit next to each other in memory (they are stored <strong>non-contiguously</strong>): follow the pointers, not the index order.</p>
 
-  <div class="anim-layout std-layout" id="anim-area">
+  <div data-topic="watch" class="anim-layout std-layout" id="anim-area">
     <section class="panel vis-panel" aria-labelledby="vis-h">
       <h2 id="vis-h" class="visually-hidden">Animation</h2>
       <div class="controls" role="group" aria-label="Animation controls">
@@ -103,7 +104,7 @@
     </section>
   </div>
 
-  <section class="panel setup-panel no-print" aria-labelledby="setup-h">
+  <section data-topic="watch" class="panel setup-panel no-print" aria-labelledby="setup-h">
     <h2 id="setup-h">Try it yourself</h2>
     <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward, <kbd>R</kbd> reset, <kbd>C</kbd> hide or show the code. Type an item and press <strong>add in order</strong>, <strong>add at head</strong>, <strong>remove</strong> or <strong>search</strong>, or press <strong>output</strong>. The list keeps its contents between operations.</p>
     <div class="presets" role="group" aria-label="Start again">
@@ -119,12 +120,12 @@
     <p class="ms-note">Try adding an item that goes first (Banana), one in the middle (Lime) and one at the end (Plum). Remove the first item, then add another: which node gets reused? Search for an item that isn't there and count the comparisons.</p>
   </section>
 
-  <div class="mistake">
+  <div data-topic="watch" class="mistake">
     <h3>Common mistake: move the pointers, not the data</h3>
     <p>When a node is added or removed, <strong>nothing moves in the array</strong>. Every row stays where it is; only pointers change (the pointer of the node before it, and <code>headPointer</code> or <code>freeListPointer</code>). Don't shuffle rows up to fill a gap, and don't re-sort the table into list order. A removed node's data is not wiped: its row is simply linked into the free list.</p>
   </div>
 
-  <section class="panel ws-panel" aria-labelledby="follow-h">
+  <section data-topic="pointers" class="panel ws-panel" aria-labelledby="follow-h">
     <h2 id="follow-h">Exam practice: follow the pointers</h2>
     <p>Exam questions show a linked list as a table. Read it in <strong>pointer order</strong>, starting from the head (or start) pointer, not from index 0. Watch out for two traps: a node in the free list may still hold an old value, and the null pointer isn't always &minus;1. Then draw each list the way the exam board does: one box per node, joined by arrows from the head. Type the data into each box, in pointer order.</p>
     <div class="ll-cases">
@@ -166,7 +167,7 @@
     </div>
   </section>
 
-  <section class="panel ws-panel" aria-labelledby="setp-h">
+  <section data-topic="pointers" class="panel ws-panel" aria-labelledby="setp-h">
     <h2 id="setp-h">Exam practice: set the pointers</h2>
     <p>These towns are stored in a linked list in the order they were typed in. Fill in the <strong>start pointer</strong> and every <strong>pointer</strong> so that following the list outputs the towns in <strong>alphabetical order</strong>. Use &minus;1 for the null pointer.</p>
     <table class="ll-table" id="setp"><colgroup><col class="c-i"><col class="c-d"><col class="c-p"></colgroup>
@@ -188,7 +189,7 @@
     </div>
   </section>
 
-  <section class="panel ws-panel" aria-labelledby="d2t-h">
+  <section data-topic="pointers" class="panel ws-panel" aria-labelledby="d2t-h">
     <h2 id="d2t-h">Exam practice: from diagram to table</h2>
     <p>Exam questions also go the other way. This list is drawn as boxes. The nodes are stored in the array below. Fill in the <strong>head pointer</strong> and each <strong>pointer</strong> so the table stores the same list. Use &minus;1 for null.</p>
     <div class="draw-row given" aria-label="Cod, then Eel, then Bass, then Pike, then null">
@@ -214,7 +215,7 @@
     </div>
   </section>
 
-  <section class="panel ws-panel" aria-labelledby="tr-h">
+  <section data-topic="addrem" class="panel ws-panel" aria-labelledby="tr-h">
     <h2 id="tr-h">Exam practice: trace an add and a remove</h2>
     <p>A linked list of animals is kept in alphabetical order using the code in the animation. Fill in both arrays and both pointers <strong>after each</strong> operation. Remember: adding takes the first node from the free list, and a removed node goes back on the <strong>front</strong> of the free list. A removed value can be left in the data array or rubbed out: both are accepted.</p>
     <div class="trace-snaps" id="tr-snaps"></div>
@@ -228,7 +229,7 @@
     <p class="ms-note">The animation has 8 nodes, so after loading, the free list is longer. Try <strong>add</strong> Bee then <strong>remove</strong> Cat and compare.</p>
   </section>
 
-  <section class="panel ws-panel" aria-labelledby="ch-h">
+  <section data-topic="addrem" class="panel ws-panel" aria-labelledby="ch-h">
     <h2 id="ch-h">Exam practice: stack, queue or linked list?</h2>
     <p>For each situation, choose the data structure that fits best. A <strong>stack</strong> gives back the most recent item, a <strong>queue</strong> gives back the item that has waited longest, and a <strong>linked list</strong> keeps items in an order you choose, with items added or removed anywhere.</p>
     <table class="trace which ll-which" id="ch">
@@ -252,7 +253,7 @@
     <p class="ms-note">In an exam, justify your choice. For example: the class list changes often, and a linked list can add or remove a student by changing pointers, without moving the other names.</p>
   </section>
 
-  <section class="panel exam-q" aria-labelledby="exam-h">
+  <section data-topic="exam" class="panel exam-q" aria-labelledby="exam-h">
     <h2 id="exam-h">Exam-style questions</h2>
     <p>These questions are written in the style of OCR's exam papers. Answer each one first, then open the mark points. Tables with boxes can be checked.</p>
     <ol class="parts">
@@ -560,7 +561,7 @@ endfunction</pre>
     </ol>
   </section>
 
-  <section class="subtopic" aria-labelledby="think-h">
+  <section data-topic="exam" class="subtopic" aria-labelledby="think-h">
     <h2 id="think-h">Think about it</h2>
     <ol>
       <li>Search for an item at the end of the list, then one that isn't there. What is the best case and worst case time complexity of searching a linked list? The list is in order: how could the search stop early for a missing item, and does that change the Big-O?</li>
@@ -573,7 +574,7 @@ endfunction</pre>
       <li>Strings are compared by character code, so <code>"apple" &lt; "Banana"</code> is false. The animation capitalises each item to avoid this. Why would a real program need to decide how to handle capitals?</li>
     </ol>
   </section>
-  <section class="subtopic spot-section" id="spot-the-errors" aria-labelledby="spot-h">
+  <section data-topic="spot" class="subtopic spot-section" id="spot-the-errors" aria-labelledby="spot-h">
     <h2 id="spot-h">Spot the errors</h2>
     <p>Exam questions often give you code with errors in it. This version has some. Click each line you think is wrong, correct it and press Check. <a href="../spot-the-errors/">More spot-the-errors puzzles and exam tips</a></p>
     <h3>Print every item</h3>
@@ -594,5 +595,6 @@ endfunction</pre>
 <script src="linked-list.js"></script>
 <script src="../spot-the-errors/puzzles.js"></script>
 <script src="../spot-the-errors/spot.js"></script>
+<script src="../section-nav.js"></script>
 </body>
 </html>

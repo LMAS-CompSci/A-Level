@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thinking ahead | A-Level Computer Science resources</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../animation.css">
+<link rel="stylesheet" href="ahead.css">
+<link rel="stylesheet" href="../section-nav.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../index.html"><img src="../../assets/img/cs-logo.svg" alt="" width="46" height="46"><span class="site-name">Computer Science<span>A-Level resources · OCR H446</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../component-01/index.html">Component 01</a></li>
+      <li><a href="../../component-02/index.html">Component 02</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap c02" data-snav="io:Inputs and outputs|pre:Preconditions|reuse:Reusable components|cache:Caching">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-1-computational-thinking.html">2.1 Elements of computational thinking</a></li><li aria-current="page">Thinking ahead</li></ol></nav>
+
+  <h1><span class="spec-code">2.1.2</span> Thinking ahead</h1>
+  <p class="lead"><strong>Thinking ahead</strong> means working out what a solution will need <strong>before</strong> you start to write it: what goes in, what comes out, what must already be true, what you still need to find out, and which parts can be written once and used again. On this page you will find the inputs and outputs in a description, a diagram and a program, decide what you need to ask before designing a solution, write preconditions, turn repeated code into a reusable subroutine, and plan the subprograms for a whole scenario.</p>
+
+  <section class="panel key-panel" aria-labelledby="key-h">
+    <h2 id="key-h">The key ideas</h2>
+    <div class="key-grid">
+      <div class="key-card" data-topic="io">
+        <h3>Inputs and outputs</h3>
+        <ul>
+          <li><strong>Inputs</strong> are the data a solution needs to take in: typed by a user, scanned, read from a sensor, the clock or a file.</li>
+          <li><strong>Outputs</strong> are the results it gives back.</li>
+          <li>An output can be <strong>digital</strong> (on a screen, a sound, a file, an email, a signal to a device) or <strong>hard copy</strong> (printed on paper).</li>
+        </ul>
+        <p class="eg">Working something out is <strong>processing</strong>, not an output. The output is the result being shown, printed, saved or sent.</p>
+      </div>
+      <div class="key-card" data-topic="pre">
+        <h3>What are preconditions?</h3>
+        <ul>
+          <li>Conditions that must be met before an algorithm can be run successfully.</li>
+          <li>Something that can be evaluated to give either a True or False outcome.</li>
+        </ul>
+        <h3 class="sub-h">Why put them in the documentation?</h3>
+        <ul>
+          <li>The user knows what checks must be carried out before calling the subroutine.</li>
+          <li>If there are no preconditions, the user can be confident the checks are carried out in the subroutine itself, saving unnecessary coding.</li>
+        </ul>
+        <p class="eg"><strong>Exam tip:</strong> a precondition must be something that can be tested, such as &ldquo;the room's width is greater than 0&rdquo; or &ldquo;the width, length and height have been entered&rdquo;. &ldquo;The user enters sensible values&rdquo; can't be tested.</p>
+      </div>
+      <div class="key-card" data-topic="reuse">
+        <h3>What are reusable components?</h3>
+        <ul>
+          <li>Components written in a way that makes it possible to use the code again, in this program or in another project.</li>
+          <li>Examples: subroutines (procedures and functions), classes, external libraries.</li>
+        </ul>
+        <h3 class="sub-h">How are they reused?</h3>
+        <ul>
+          <li>Split the program into small, independent modules, and spot the ones needed in more than one place.</li>
+          <li>Each module can be tested on its own, then imported into other parts of the program, or into future programs.</li>
+          <li>Edit a module once and the change updates everywhere it is used.</li>
+          <li>A class can be used to make many objects (replication), and other classes can inherit from it.</li>
+        </ul>
+      </div>
+      <div class="key-card" data-topic="pre cache">
+        <h3>Before you design a solution, ask</h3>
+        <ul>
+          <li>What information is <strong>missing</strong> from the description? (e.g. limits, rules, what happens when something goes wrong)</li>
+          <li>What <strong>else</strong> will affect the solution? (hardware, users, laws, time, cost, other systems)</li>
+        </ul>
+        <h3 class="sub-h">Caching</h3>
+        <ul>
+          <li>Data that has been used is stored in cache (fast memory), in case it is needed again.</li>
+          <li>This gives faster access next time.</li>
+        </ul>
+      </div>
+      <div class="key-card wide" data-topic="reuse">
+        <h3>Benefits and drawbacks: using or writing?</h3>
+        <p class="eg">OCR's mark points change with the point of view. Read the question: is it about <strong>using</strong> components that already exist, or <strong>writing</strong> your own to reuse?</p>
+        <div class="two-col">
+          <div>
+            <h4>Using existing components (libraries, someone else's code)</h4>
+            <p class="pov-lab ben">Benefits</p>
+            <ul>
+              <li>Already written, so it saves time: the code doesn't need to be written again.</li>
+              <li>Already tested, which saves debugging time: fewer errors.</li>
+              <li>More efficient code, which uses less memory.</li>
+              <li>May need less technical knowledge: the code can be used rather than written.</li>
+            </ul>
+            <p class="pov-lab draw">Drawbacks</p>
+            <ul>
+              <li>It may not do exactly what you need, so it may need changing or extra code.</li>
+              <li>It may contain code you don't need, making the program larger.</li>
+              <li>An error in it, or a change to it, affects your program too.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Writing your own reusable components</h4>
+            <p class="pov-lab ben">Benefits</p>
+            <ul>
+              <li>Written once and used many times: no need to write the same code again, saving development time.</li>
+              <li>The program is split into small, independent modules, and each can be tested on its own.</li>
+              <li>Fix an error or update a module once, and it changes everywhere it is used: easier to maintain.</li>
+              <li>Modules can be imported into other parts of the program or future programs, e.g. from a library.</li>
+              <li>Modules can be shared between programmers, so the program is developed faster and each works to their strengths.</li>
+              <li>Faster and easier to adapt the program in future; smaller program file.</li>
+            </ul>
+            <p class="pov-lab draw">Drawbacks</p>
+            <ul>
+              <li>More time is needed to plan and design the program first.</li>
+              <li>It must be written to work in general (with parameters) and documented, so it takes longer the first time.</li>
+              <li>Changing how it is called means changing every place it is used.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="asks" data-topic="general">
+      <h3>What a question can ask you to do</h3>
+      <ol>
+        <li>Identify the <strong>inputs and outputs</strong> from a description, a diagram or some code, and say whether an output is digital or hard copy.</li>
+        <li>Say what you need to <strong>know before</strong> producing a solution: what information is missing, and what else will affect it.</li>
+        <li>State or write the <strong>preconditions</strong> for an algorithm or subroutine.</li>
+        <li>Explain the <strong>purpose, benefits and drawbacks</strong> of reusable components, and how they can be reused. Check whether it asks about <strong>using</strong> them or <strong>writing</strong> them.</li>
+        <li>Identify the <strong>subprograms</strong> a scenario needs, then <strong>write the code</strong> for them.</li>
+      </ol>
+      <p>Each time, use the scenario: name the actual input, output, check or subprogram from the question.</p>
+    </div>
+    <div class="warmup" data-fill data-topic="general">
+      <p class="warmup-h"><strong>Warm-up:</strong> complete the description. Use each word once: <code>inputs</code>, <code>outputs</code>, <code>hard copy</code>, <code>precondition</code>, <code>reusable</code>.</p>
+      <p class="gap-line">The <input class="gap" data-a="inputs" aria-label="Gap 1"> are the data a program takes in, and its <input class="gap" data-a="outputs" aria-label="Gap 2"> are the results it gives back. A printed receipt is a <input class="gap" data-a="hard copy|hardcopy" aria-label="Gap 3"> output. A <input class="gap" data-a="precondition" aria-label="Gap 4"> is a condition that must be true before an algorithm can run successfully. A subroutine written so it can be used again in another program is a <input class="gap" data-a="reusable" aria-label="Gap 5"> component.</p>
+      <div class="ws-buttons"><button type="button" class="btn small fill-check">Check</button><button type="button" class="btn small fill-show">Show answers</button><span class="ws-result fill-result" aria-live="polite"></span></div>
+    </div>
+  </section>
+
+  <!-- ===================== 1. Inputs and outputs ===================== -->
+  <section class="act" data-topic="io" id="io" aria-labelledby="io-h">
+    <h2 id="io-h"><span class="act-n">1</span> Find the inputs and outputs</h2>
+    <p class="act-intro">An exam question can give you a scenario as a <strong>description</strong>, a <strong>diagram</strong>, some <strong>code</strong> or a <strong>plan</strong> the user will create. Choose one, read it, then sort each item into <strong>Input</strong>, <strong>Output</strong> or <strong>Neither</strong>: drag it, or use its buttons. When you put an item in Output, also say whether it is <strong>digital</strong> or <strong>hard copy</strong>. Press <strong>Check</strong> to see why.</p>
+    <div class="version-tabs" role="tablist" aria-label="How the scenario is given">
+      <button type="button" role="tab" class="version-tab" data-io="desc" aria-selected="true">Description<span>A library self-service kiosk</span></button>
+      <button type="button" role="tab" class="version-tab" data-io="diag" aria-selected="false" tabindex="-1">Diagram<span>A car park system</span></button>
+      <button type="button" role="tab" class="version-tab" data-io="code" aria-selected="false" tabindex="-1">Code<span>A times-table quiz</span></button>
+      <button type="button" role="tab" class="version-tab" data-io="plan" aria-selected="false" tabindex="-1">Plan<span>A playground designer</span></button>
+    </div>
+    <div class="panel sort-panel">
+      <div class="scn-grid">
+        <div class="scn scn-item" data-for="desc">
+          <span class="scn-lab">Description</span>
+          <p>The school library is getting a self-service kiosk. A student scans their ID card, chooses <em>Borrow</em> or <em>Return</em> on the touch screen, then scans each book's barcode. The kiosk beeps each time it reads a barcode. It checks that the book isn't already on loan, works out the due date (three weeks from today's date) and shows the due date on the screen.</p>
+          <p>When the student has finished, the kiosk prints a receipt listing the books and their due dates. The evening before a book is due back, the system emails the student a reminder.</p>
+        </div>
+        <div class="scn scn-item" data-for="diag" hidden>
+          <span class="scn-lab">Diagram</span>
+          <svg class="diag" viewBox="0 0 760 330" role="img" aria-label="A car park controller joined to six devices: entry camera, spaces sign, ticket printer, barrier, ground sensor, ticket button, and a pay machine with a card reader, screen and receipt printer.">
+            <line class="d-line" x1="190" y1="45" x2="280" y2="125"/><line class="d-line" x1="190" y1="140" x2="280" y2="140"/><line class="d-line" x1="190" y1="235" x2="280" y2="160"/>
+            <line class="d-line" x1="570" y1="45" x2="480" y2="125"/><line class="d-line" x1="570" y1="140" x2="480" y2="140"/><line class="d-line" x1="570" y1="235" x2="480" y2="160"/>
+            <line class="d-line" x1="380" y1="180" x2="380" y2="250"/>
+            <rect class="d-box" x="10" y="15" width="180" height="60"/><text x="100" y="40" text-anchor="middle" class="d-title">Entry camera</text><text x="100" y="60" text-anchor="middle" class="d-sub">reads number plates</text>
+            <rect class="d-box" x="10" y="110" width="180" height="60"/><text x="100" y="135" text-anchor="middle" class="d-title">Spaces sign</text><text x="100" y="155" text-anchor="middle" class="d-sub">shows "SPACES 42"</text>
+            <rect class="d-box" x="10" y="205" width="180" height="60"/><text x="100" y="230" text-anchor="middle" class="d-title">Ticket printer</text><text x="100" y="250" text-anchor="middle" class="d-sub">prints the entry time</text>
+            <rect class="d-box" x="570" y="15" width="180" height="60"/><text x="660" y="40" text-anchor="middle" class="d-title">Barrier</text><text x="660" y="60" text-anchor="middle" class="d-sub">lifts to let a car through</text>
+            <rect class="d-box" x="570" y="110" width="180" height="60"/><text x="660" y="135" text-anchor="middle" class="d-title">Ground sensor</text><text x="660" y="155" text-anchor="middle" class="d-sub">detects a waiting car</text>
+            <rect class="d-box" x="570" y="205" width="180" height="60"/><text x="660" y="230" text-anchor="middle" class="d-title">Ticket button</text><text x="660" y="250" text-anchor="middle" class="d-sub">pressed by the driver</text>
+            <rect class="d-main" x="280" y="100" width="200" height="80"/><text x="380" y="136" text-anchor="middle" class="d-title">Car park</text><text x="380" y="158" text-anchor="middle" class="d-title">controller</text>
+            <rect class="d-box" x="230" y="250" width="300" height="70"/><text x="380" y="276" text-anchor="middle" class="d-title">Pay machine</text><text x="380" y="298" text-anchor="middle" class="d-sub">card reader · screen · receipt printer</text>
+          </svg>
+        </div>
+        <div class="scn scn-item" data-for="code" hidden>
+          <span class="scn-lab">Code</span>
+<pre class="code-scn"><code><span class="ln">01</span> name = input("What is your name?")
+<span class="ln">02</span> table = int(input("Which times table?"))
+<span class="ln">03</span> score = 0
+<span class="ln">04</span> for q = 1 to 10
+<span class="ln">05</span>     answer = int(input(str(q) + " x " + str(table) + " = "))
+<span class="ln">06</span>     if answer == q * table then
+<span class="ln">07</span>         score = score + 1
+<span class="ln">08</span>     endif
+<span class="ln">09</span> next q
+<span class="ln">10</span> print(name + ", you scored " + str(score) + " out of 10")
+<span class="ln">11</span> results = openWrite("results.txt")
+<span class="ln">12</span> results.writeLine(name + "," + str(score))
+<span class="ln">13</span> results.close()
+<span class="ln">14</span> if score == 10 then
+<span class="ln">15</span>     sendToPrinter("Certificate: well done " + name)
+<span class="ln">16</span> endif
+<span class="cmt">// sendToPrinter() prints the text on paper</span></code></pre>
+        </div>
+        <div class="scn scn-item" data-for="plan" hidden>
+          <span class="scn-lab">Plan</span>
+          <p>A council wants a program to design playgrounds. The user sets up the layout by adding items, and can save the design or print it for the builders. Here is one design made with it:</p>
+          <svg class="plan-svg" viewBox="0 0 640 230" role="img" aria-label="Playground plan: swings, slide, sandpit, two benches, a tree, a path and a gate, drawn as labelled shapes">
+            <rect x="3" y="3" width="634" height="224" class="p-room"/>
+            <rect x="20" y="20" width="170" height="80" class="p-obj"/><text x="105" y="65" text-anchor="middle">Swings</text>
+            <rect x="220" y="20" width="70" height="130" class="p-obj"/><text x="255" y="90" text-anchor="middle">Slide</text>
+            <rect x="320" y="20" width="150" height="90" class="p-obj"/><text x="395" y="70" text-anchor="middle">Sandpit</text>
+            <circle cx="560" cy="70" r="48" class="p-obj"/><text x="560" y="75" text-anchor="middle">Tree</text>
+            <rect x="3" y="170" width="634" height="34" class="p-fix"/><text x="320" y="192" text-anchor="middle">Path</text>
+            <rect x="20" y="125" width="110" height="30" class="p-obj"/><text x="75" y="145" text-anchor="middle">Bench</text>
+            <rect x="330" y="128" width="110" height="30" class="p-obj"/><text x="385" y="148" text-anchor="middle">Bench</text>
+            <rect x="580" y="204" width="57" height="23" class="p-fix"/><text x="608" y="221" text-anchor="middle" class="p-small">Gate</text>
+          </svg>
+        </div>
+      </div>
+      <div class="sorter" id="io-sort"></div>
+    </div>
+    <p class="ms-note">In code, look for <code>input()</code> and for data read from a file or a device: those are inputs. Look for <code>print()</code>, writing to a file and sending to a printer or another device: those are outputs. Lines that only calculate or store a value are processing. For a plan the user creates, the inputs are the data needed to draw each item: what it is, its size, its position and its label.</p>
+  </section>
+
+  <!-- ===================== 2. Before you start ===================== -->
+  <section class="act" data-topic="pre" id="pre" aria-labelledby="pre-h">
+    <h2 id="pre-h"><span class="act-n">2</span> Before you start: preconditions</h2>
+    <p class="act-intro">A description from a client is never complete. Before you can produce a solution you need to know what information is <strong>missing</strong>, and what <strong>else</strong> will affect the solution. Then each part of the solution has its own preconditions.</p>
+    <div class="panel sort-panel">
+      <h3>Part A: what do you need to know first?</h3>
+      <div class="scn">
+        <span class="scn-lab">The client's description</span>
+        <p>"Our climbing centre wants a program so that members can book a slot on the climbing wall. It should stop a slot being over-booked."</p>
+      </div>
+      <div class="sorter" id="pre-sort"></div>
+    </div>
+
+    <div class="panel" id="pre-match">
+      <h3>Part B: match each subroutine to its precondition</h3>
+      <p>Each subroutine only works if something is already true. Choose the precondition for each one.</p>
+      <table class="trace match-table">
+        <colgroup><col class="c-sub"><col></colgroup>
+        <thead><tr><th scope="col">Subroutine</th><th scope="col">Precondition</th></tr></thead>
+        <tbody id="pm-body"></tbody>
+      </table>
+      <div class="ws-buttons"><button type="button" class="btn small" id="pm-check">Check</button><button type="button" class="btn small" id="pm-show">Show answers</button><span class="ws-result" id="pm-result" aria-live="polite"></span></div>
+    </div>
+
+    <div class="panel" data-fill>
+      <h3>Part C: write it so it gives True or False</h3>
+      <p>A precondition is something that can be evaluated to give True or False, so you can write it as a Boolean expression. Complete each one.</p>
+      <table class="trace bool-table">
+        <colgroup><col class="c-sub"><col></colgroup>
+        <thead><tr><th scope="col">Subroutine and what must be true</th><th scope="col">Precondition as a Boolean expression</th></tr></thead>
+        <tbody>
+          <tr><td><code>drawCube(size)</code>: the size cannot be negative</td><td><code>size <input class="gap code-gap" data-a="&gt;=" aria-label="Operator for size"> 0</code></td></tr>
+          <tr><td><code>average(total, count)</code>: you can't divide by zero</td><td><code>count <input class="gap code-gap" data-a="!=|&lt;&gt;" aria-label="Operator for count"> 0</code></td></tr>
+          <tr><td><code>getMark(index)</code>: the array <code>marks</code> holds 30 marks, at index 0 to 29</td><td><code>index &gt;= <input class="gap code-gap" data-a="0" aria-label="Lowest index"> AND index &lt;= <input class="gap code-gap" data-a="29" aria-label="Highest index"></code></td></tr>
+          <tr><td><code>placeRug(rugWidth, roomWidth)</code>: the rug must fit inside the room</td><td><code>rugWidth <input class="gap code-gap" data-a="&lt;=|&lt;" aria-label="Operator for rug width"> roomWidth</code></td></tr>
+          <tr><td><code>pop()</code>: the stack is not empty (<code>top</code> points to the next free space and starts at 0)</td><td><code>top <input class="gap code-gap" data-a="&gt;|!=|&lt;&gt;" aria-label="Operator for top"> 0</code></td></tr>
+        </tbody>
+      </table>
+      <div class="ws-buttons"><button type="button" class="btn small fill-check">Check</button><button type="button" class="btn small fill-show">Show answers</button><span class="ws-result fill-result" aria-live="polite"></span></div>
+    </div>
+
+    <div class="panel" id="who">
+      <h3>Part D: who does the check?</h3>
+      <p>Two programmers wrote the same function. Read both, then answer the questions.</p>
+      <div class="two-col">
+        <div><h4>Version A: precondition in the documentation</h4>
+<pre class="code-scn"><code><span class="cmt">// Precondition: count != 0</span>
+function average(total, count)
+    return total / count
+endfunction</code></pre></div>
+        <div><h4>Version B: no precondition</h4>
+<pre class="code-scn"><code>function average(total, count)
+    if count == 0 then
+        return 0
+    else
+        return total / count
+    endif
+endfunction</code></pre></div>
+      </div>
+      <div id="who-qs"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 3. Reusable components ===================== -->
+  <section class="act" data-topic="reuse" id="reuse" aria-labelledby="reuse-h">
+    <h2 id="reuse-h"><span class="act-n">3</span> Write it once, use it again</h2>
+    <p class="act-intro">A cinema's booking program asks for three numbers and checks each one. The same code has been written three times. Turn it into one reusable function, then use it three times.</p>
+    <div class="panel" data-fill>
+      <div class="ba-grid">
+        <div>
+          <h3>Before: the same code three times</h3>
+<pre class="code-scn"><code><span class="rep">age = int(input("Enter your age"))
+while age &lt; 3 OR age &gt; 110
+    print("Must be 3 to 110")
+    age = int(input("Enter your age"))
+endwhile</span>
+<span class="rep">tickets = int(input("How many tickets?"))
+while tickets &lt; 1 OR tickets &gt; 8
+    print("Must be 1 to 8")
+    tickets = int(input("How many tickets?"))
+endwhile</span>
+<span class="rep">row = int(input("Which row?"))
+while row &lt; 1 OR row &gt; 20
+    print("Must be 1 to 20")
+    row = int(input("Which row?"))
+endwhile</span></code></pre>
+          <p class="ms-note">Only three things change each time: the message, the lowest value and the highest value. Those become the <strong>parameters</strong>.</p>
+        </div>
+        <div>
+          <h3>After: one function, called three times</h3>
+<pre class="gap-code"><code>function getNumber(prompt, low, high)
+    num = int(input(prompt))
+    while num &lt; <input class="gap code-gap mid" data-a="low" aria-label="Lowest allowed"> OR num &gt; <input class="gap code-gap mid" data-a="high" aria-label="Highest allowed">
+        print("Must be " + str(low) + " to " + str(high))
+        num = int(input(<input class="gap code-gap mid" data-a="prompt" aria-label="Message to show again">))
+    endwhile
+    <input class="gap code-gap mid" data-a="return" aria-label="Keyword to send the value back"> num
+endfunction
+
+age = getNumber("Enter your age", 3, 110)
+tickets = getNumber("How many tickets?", <input class="gap code-gap" data-a="1" aria-label="Lowest number of tickets">, <input class="gap code-gap" data-a="8" aria-label="Highest number of tickets">)
+row = <input class="gap code-gap wide" data-a="getNumber" aria-label="Function to call">("Which row?", 1, <input class="gap code-gap" data-a="20" aria-label="Highest row">)</code></pre>
+        </div>
+      </div>
+      <div class="ws-buttons"><button type="button" class="btn small fill-check">Check</button><button type="button" class="btn small fill-show">Show answers</button><span class="ws-result fill-result" aria-live="polite"></span></div>
+      <div class="choice-set" id="reuse-qs"></div>
+    </div>
+
+    <div class="panel sort-panel">
+      <h3>Using or writing: benefit or drawback?</h3>
+      <p>Sort each statement. Is it a benefit of <strong>using</strong> existing components, a benefit of <strong>writing</strong> your own, or a <strong>drawback</strong>?</p>
+      <div class="sorter" id="bd-sort"></div>
+    </div>
+    <div class="mistake">
+      <h3>Common mistakes</h3>
+      <p><strong>"It saves time" on its own scores little.</strong> Say <em>why</em>: the code is already written and tested, so it doesn't have to be written or tested again.</p>
+      <p><strong>"Reusable" doesn't only mean "used again in this program".</strong> A component can also be used in <em>other</em> programs, for example saved in a library and imported.</p>
+      <p><strong>Answer from the right point of view.</strong> &ldquo;Benefits of <em>using</em> reusable components&rdquo; wants the user's view: already written and tested, less technical knowledge. &ldquo;Why should the programmer <em>create</em> them&rdquo; wants the writer's view: independent modules, tested on their own, update once and it changes everywhere.</p>
+      <p><strong>Drawbacks are real.</strong> An error in a shared component spreads to every program that uses it, and writing it to work in general takes longer the first time.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 4. Plan the subprograms ===================== -->
+  <section class="act" data-topic="reuse" id="subs" aria-labelledby="subs-h">
+    <h2 id="subs-h"><span class="act-n">4</span> Plan the subprograms, then write them</h2>
+    <p class="act-intro">For a scenario, you may be asked which subprograms will be needed, and then to write the code for some of them.</p>
+    <div class="scn">
+      <span class="scn-lab">Scenario</span>
+      <p>A café gives each customer a loyalty card. When a customer buys a hot drink, a member of staff scans the card and it gets one stamp. Every 8th hot drink is free: when a card reaches 8 stamps, the drink is free and the stamps go back to 0. Customers can see how many stamps they have on a screen by the till. At the end of each day, the manager gets a printed report of how many free drinks were given away.</p>
+    </div>
+    <div class="panel">
+      <div class="fill-block">
+        <h3>Step 1: which subprograms will be needed?</h3>
+        <p>Tick each subprogram this program needs. Leave out the ones that belong to a different program.</p>
+        <div class="ticks two" id="sub-ticks"></div>
+        <div class="ws-buttons"><button type="button" class="btn small" id="sub-check">Check</button><button type="button" class="btn small" id="sub-show">Show answers</button><span class="ws-result" id="sub-result" aria-live="polite"></span></div>
+      </div>
+      <div class="fill-block" data-fill>
+        <h3>Step 2: function or procedure?</h3>
+        <p>A <strong>function</strong> returns a value. A <strong>procedure</strong> carries out a task but doesn't return a value.</p>
+        <table class="trace">
+          <colgroup><col style="width:34%"><col style="width:40%"><col></colgroup>
+          <thead><tr><th scope="col">Subprogram</th><th scope="col">What it does</th><th scope="col">Function or procedure?</th></tr></thead>
+          <tbody>
+            <tr><td><code>scanCard()</code></td><td>Reads the card's number and sends it back</td><td><input class="gap" data-a="function" aria-label="scanCard is a"></td></tr>
+            <tr><td><code>freeDrinkDue(count)</code></td><td>Returns True if the card has 8 stamps</td><td><input class="gap" data-a="function" aria-label="freeDrinkDue is a"></td></tr>
+            <tr><td><code>showStamps(cardID)</code></td><td>Displays the number of stamps</td><td><input class="gap" data-a="procedure" aria-label="showStamps is a"></td></tr>
+            <tr><td><code>printDailyReport()</code></td><td>Prints the number of free drinks today</td><td><input class="gap" data-a="procedure" aria-label="printDailyReport is a"></td></tr>
+          </tbody>
+        </table>
+        <div class="ws-buttons"><button type="button" class="btn small fill-check">Check</button><button type="button" class="btn small fill-show">Show answers</button><span class="ws-result fill-result" aria-live="polite"></span></div>
+      </div>
+      <div class="fill-block" data-fill>
+        <h3>Step 3: write the code</h3>
+        <p>The array <code>stamps</code> holds the number of stamps on each card, and <code>freeToday</code> counts the free drinks given today. Complete the three subprograms.</p>
+<pre class="gap-code"><code>function freeDrinkDue(count)
+    if count &gt;= <input class="gap code-gap" data-a="8" aria-label="Stamps for a free drink"> then
+        return <input class="gap code-gap mid" data-a="true" aria-label="Value to return when a free drink is due">
+    else
+        return false
+    endif
+endfunction
+
+procedure addStamp(cardID)
+    stamps[cardID] = stamps[cardID] + <input class="gap code-gap" data-a="1" aria-label="Stamps added">
+    if <input class="gap code-gap xwide" data-a="freeDrinkDue" aria-label="Function to call">(stamps[cardID]) then
+        print("This drink is free!")
+        stamps[cardID] = <input class="gap code-gap" data-a="0" aria-label="Stamps after a free drink">
+        freeToday = freeToday + 1
+    endif
+endprocedure
+
+procedure showStamps(cardID)
+    print("Stamps: " + <input class="gap code-gap mid" data-a="str" aria-label="Function to turn the number into a string">(stamps[cardID]) + " of 8")
+endprocedure</code></pre>
+        <div class="ws-buttons"><button type="button" class="btn small fill-check">Check</button><button type="button" class="btn small fill-show">Show answers</button><span class="ws-result fill-result" aria-live="polite"></span></div>
+        <p class="ms-note"><code>addStamp</code> <strong>reuses</strong> <code>freeDrinkDue</code> instead of repeating the check. The same function could be reused in the café's phone app, to tell a customer their next drink is free. The <code>str()</code> is needed because you can't join a number to a string.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 5. Caching ===================== -->
+  <section class="act" data-topic="cache" id="cache" aria-labelledby="cache-h">
+    <h2 id="cache-h"><span class="act-n">5</span> Caching: keep it close in case it is needed again</h2>
+    <p class="act-intro"><strong>Caching</strong> is the temporary storage of instructions or data that have been recently used, in fast memory (cache), so that if they are needed again they can be retrieved very quickly. Thinking ahead means spotting what is likely to be needed again.</p>
+    <div class="panel">
+      <p>A web browser keeps the <strong>3 most recently used</strong> pages in its cache. Fetching a page from the cache takes <strong>5 ms</strong>; fetching it from the internet takes <strong>200 ms</strong>. When the cache is full, the page used longest ago is removed. For each request, predict: <strong>hit</strong> (already in the cache) or <strong>miss</strong>?</p>
+      <div class="cache-layout">
+        <div>
+          <div class="cache-flow">
+            <div class="cf-box"><h4>Request</h4><div class="cf-big" id="c-req">&nbsp;</div><div class="cf-note" id="c-reqn">&nbsp;</div></div>
+            <div class="cf-box cache"><h4>Cache (3 slots)</h4><div class="slot" id="c-s0"></div><div class="slot" id="c-s1"></div><div class="slot" id="c-s2"></div><div class="cf-note">top: used longest ago</div></div>
+            <div class="cf-box"><h4>Internet</h4><div class="cf-big">200 ms</div><div class="cf-note">slow: only used on a miss</div></div>
+          </div>
+          <div class="cache-q">
+            <p id="c-ask">Request 1: is it in the cache?</p>
+            <div class="choice-opts"><button type="button" class="btn opt" id="c-hit">Hit</button><button type="button" class="btn opt" id="c-miss">Miss</button><button type="button" class="btn small" id="c-reset">Start again</button></div>
+            <p class="cq-fb" id="c-fb" aria-live="polite"></p>
+          </div>
+          <div class="stat-row">
+            <div class="stat"><b id="c-time">0 ms</b><span>time with the cache</span></div>
+            <div class="stat"><b id="c-none">0 ms</b><span>time with no cache</span></div>
+            <div class="stat"><b id="c-score">0 / 0</b><span>your predictions</span></div>
+          </div>
+        </div>
+        <table class="trace cache-log">
+          <colgroup><col class="c-n"><col><col><col></colgroup>
+          <thead><tr><th scope="col">#</th><th scope="col">Page</th><th scope="col">Hit or miss</th><th scope="col">Time</th></tr></thead>
+          <tbody id="c-log"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="two-col" style="margin-top:1rem">
+      <div class="key-card">
+        <h3>Benefits of caching</h3>
+        <ul>
+          <li>Cached data items are faster to retrieve than from a secondary storage device (or the internet).</li>
+          <li>Speeds up the execution of whole programs (reduced latency).</li>
+          <li>RAM doesn't need to be accessed as often, saving time and bus bandwidth.</li>
+        </ul>
+      </div>
+      <div class="key-card">
+        <h3>Drawbacks of caching</h3>
+        <ul>
+          <li>If the cache is checked first and the data isn't there (a miss), it adds time.</li>
+          <li>Only beneficial if the instruction or data is used again.</li>
+          <li>Cache is relatively expensive, and its size is limited.</li>
+          <li>Cached data can be out of date if the original has changed.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="ms-note">In a noughts and crosses game, the board, the player pieces, the player names, and the code for swapping players and checking a move is valid are all used again and again, so they are good things to cache.</p>
+    <div class="frame">
+      <h3>"Describe how caching could be used in &hellip;" [2]</h3>
+      <p>Give <strong>both</strong> halves: what caching does, then an example from the scenario.</p>
+      <p><span class="fr fr1">What it does</span> Data that has been used is stored in cache, in case it is needed again. <span class="fr fr2">Example</span> The flight simulator could store the design of the clouds and the runway in cache, because they are drawn again and again.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 6. Exam-style questions ===================== -->
+  <section class="panel exam-q" aria-labelledby="exam-h">
+    <h2 id="exam-h"><span class="act-n">6</span> Exam-style questions</h2>
+    <p>These questions are written in the style of OCR's exam papers. Answer each one first, then open the mark points. In every answer, <strong>use the scenario</strong>: name the actual input, output, check or subprogram.</p>
+    <ol class="parts">
+      <li data-topic="io pre reuse"><span class="part">Q1</span><div>
+        <p>A city council is setting up a bike hire scheme. At a docking station, a rider chooses a bike on a touch screen and pays with a bank card. The chosen bike is unlocked. When the bike is returned to any docking station, the rider is charged for the time used and can choose to have a receipt printed or emailed.</p>
+        <p>(a) Identify <strong>two</strong> inputs to the system. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 2.</p>
+          <ul><li>Choice of bike (from the touch screen)</li><li>Bank card details</li><li>Time the bike is taken / returned</li><li>Which docking station the bike is returned to</li><li>Choice of printed or emailed receipt (email address)</li></ul>
+        </details>
+        <p>(b) Identify <strong>one</strong> digital output and <strong>one</strong> hard copy output of the system. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark for a digital output, 1 mark for a hard copy output.</p>
+          <ul><li>Digital: bikes available / cost shown on the touch screen; emailed receipt; signal to unlock the bike</li><li>Hard copy: printed receipt</li></ul>
+        </details>
+        <p>(c) Before designing the system, the programmer needs more information. Identify <strong>three</strong> things the programmer needs to know. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 3. Each must be about the bike hire scheme.</p>
+          <ul><li>How the charge is worked out (price per minute / hour, minimum charge)</li><li>The maximum hire time / what happens if a bike isn't returned</li><li>How many docking stations / bikes there are</li><li>Whether riders must register / have an account</li><li>What happens if a docking station is full</li><li>What hardware is at each docking station</li><li>Data protection: how card and personal details will be stored</li></ul>
+        </details>
+        <p>(d) The programmer is looking for possible reusable components in the design, such as the code that takes a card payment. Explain why the programmer should create reusable program components. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">Point of view: <strong>writing</strong> reusable components. 1 mark per point, to a maximum of 3.</p>
+          <ul><li>Code is written once and used many times / reused in other programs / saves programming time</li><li>Reduces the file size of the program</li><li>Reduces the time taken testing</li><li>Makes the code more efficient</li><li>Makes the program easier to maintain</li><li>The program can be divided between different programmers&hellip;</li><li>&hellip;so the solution is developed faster</li><li>&hellip;so programmers can work to their strengths</li></ul>
+        </details>
+      </div></li>
+
+      <li data-topic="io"><span class="part">Q2</span><div>
+        <p>A quiz app helps students learn capital cities. Part of a game is shown below.</p>
+<pre class="code-scn"><code>Choose a level: Easy, Medium or Hard?
+Medium
+How many questions? (5 to 20)
+10
+Question 1: What is the capital of Peru?
+Lima
+Correct! Score: 1
+Question 2: What is the capital of Canada?</code></pre>
+        <p>(a) Identify <strong>three</strong> inputs that the user will enter to start and/or play the game. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 3.</p>
+          <ul><li>The level (Easy, Medium or Hard)</li><li>The number of questions</li><li>The answer to each question</li></ul>
+        </details>
+        <p>(b) Identify <strong>two</strong> outputs from the game. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 2.</p>
+          <ul><li>Each question</li><li>Whether the answer is correct / incorrect</li><li>The score</li><li>The prompts / menu of levels</li></ul>
+        </details>
+      </div></li>
+
+      <li data-topic="io pre"><span class="part">Q3</span><div>
+        <p>A program records a person's steps for a week.</p>
+<pre class="code-scn"><code><span class="ln">01</span> total = 0
+<span class="ln">02</span> for day = 1 to 7
+<span class="ln">03</span>     steps = int(input("Steps on day " + str(day)))
+<span class="ln">04</span>     total = total + steps
+<span class="ln">05</span> next day
+<span class="ln">06</span> average = total DIV 7
+<span class="ln">07</span> print("Average: " + str(average))
+<span class="ln">08</span> if average &gt;= 10000 then
+<span class="ln">09</span>     print("Target met!")
+<span class="ln">10</span> endif</code></pre>
+        <p>(a) Identify the input to the program. <span class="marks">[1]</span></p>
+        <details><summary>Mark points</summary>
+          <ul><li>The number of steps on each day / <code>steps</code> (line 03)</li></ul>
+        </details>
+        <p>(b) Identify <strong>two</strong> outputs from the program. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 2.</p>
+          <ul><li>The average number of steps (line 07)</li><li>The message "Target met!" (line 09)</li></ul>
+        </details>
+        <p>(c) The programmer moves lines 06 and 07 into a subroutine <code>showAverage(total, days)</code> so that it can be used for any number of days. State <strong>one</strong> precondition for this subroutine. <span class="marks">[1]</span></p>
+        <details><summary>Mark points</summary>
+          <ul><li><code>days</code> must not be 0 / must be greater than 0</li><li><code>total</code> and <code>days</code> must be integers / numbers</li></ul>
+        </details>
+        <p>(d) Explain <strong>one</strong> benefit of stating the precondition in the subroutine's documentation. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark for the benefit, 1 mark for the explanation.</p>
+          <ul><li>The programmer calling it knows what checks must be carried out before calling it&hellip; e.g. checks that days is not 0 before calling</li><li>The subroutine doesn't need its own checks&hellip; saving unnecessary coding</li></ul>
+        </details>
+      </div></li>
+
+      <li data-topic="io"><span class="part">Q4</span><div>
+        <p>A program lets a shop owner plan the layout of the shop floor. The user creates a plan like this one:</p>
+        <svg class="plan-svg" viewBox="0 0 600 220" role="img" aria-label="Shop floor plan with three shelf units, a till, a fridge, a display table and a door, drawn as labelled shapes">
+          <rect x="3" y="3" width="594" height="214" class="p-room"/>
+          <rect x="30" y="30" width="60" height="160" class="p-obj"/><text x="60" y="115" text-anchor="middle" class="p-small">Shelves</text>
+          <rect x="130" y="30" width="60" height="160" class="p-obj"/><text x="160" y="115" text-anchor="middle" class="p-small">Shelves</text>
+          <rect x="230" y="30" width="60" height="160" class="p-obj"/><text x="260" y="115" text-anchor="middle" class="p-small">Shelves</text>
+          <circle cx="390" cy="110" r="45" class="p-obj"/><text x="390" y="106" text-anchor="middle" class="p-small">Display</text><text x="390" y="122" text-anchor="middle" class="p-small">table</text>
+          <rect x="480" y="3" width="114" height="50" class="p-fix"/><text x="537" y="33" text-anchor="middle">Fridge</text>
+          <rect x="480" y="120" width="100" height="50" class="p-obj"/><text x="530" y="150" text-anchor="middle">Till</text>
+          <rect x="500" y="196" width="80" height="21" class="p-fix"/><text x="540" y="212" text-anchor="middle" class="p-small">Door</text>
+        </svg>
+        <p>The user needs to input data to set up their layout. Identify <strong>three</strong> pieces of data that the user may input into this program. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 3.</p>
+          <ul><li>The dimensions / width / length of the shop floor</li><li>The number of items on the shop floor</li><li>The name / type of each item (shelves, till, fridge&hellip;)</li><li>The location / position of each item</li><li>The size of each item</li></ul>
+        </details>
+      </div></li>
+
+      <li data-topic="reuse"><span class="part">Q5</span><div>
+        <p>A games company writes several puzzle games. Each game needs a high score table, a timer and a way to save the player's progress.</p>
+        <p>(a) Describe what is meant by a reusable program component. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 2.</p>
+          <ul><li>Code / a component that is written so it can be used again&hellip;</li><li>&hellip;in the same program or in another program / project</li><li>e.g. a subroutine, a class or an external library</li></ul>
+        </details>
+        <p>(b) For the timer, the programmers use a library written by another company. Explain <strong>two</strong> benefits of using reusable components when writing program code. <span class="marks">[4]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">Up to 2 marks for each benefit: 1 for the benefit, 1 for explaining it. Maximum 2 benefits.</p>
+          <p class="ms-rule">Point of view: <strong>using</strong> existing components.</p>
+          <ul><li>Saves time&hellip; the code doesn't need to be written again for each game</li><li>The code may already be tested&hellip; saving development / debugging time</li><li>More efficient code&hellip; uses less memory / easier to maintain</li><li>May need less technical knowledge&hellip; the code can be used rather than written</li></ul>
+        </details>
+        <p>(c) The programmers decide to write the high score table themselves as a reusable component, so it can go in every game. Explain <strong>two</strong> benefits of writing it this way. <span class="marks">[4]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">Point of view: <strong>writing</strong> your own. Up to 2 marks for each benefit: 1 for the benefit, 1 for explaining it. Maximum 2 benefits.</p>
+          <ul><li>Written once&hellip; then imported into every puzzle game, saving development time</li><li>An independent module&hellip; tested on its own, once</li><li>Update it once&hellip; and the change reaches every game that uses it</li><li>Different programmers can work on different modules&hellip; so the games are developed faster</li></ul>
+        </details>
+        <p>(d) Explain <strong>one</strong> drawback of using reusable components. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark for the drawback, 1 mark for the explanation.</p>
+          <ul><li>It must be written to work in general&hellip; so it takes longer to write / document the first time</li><li>It may not do exactly what one game needs&hellip; so it has to be changed or extra code written</li><li>An error in it affects every game that uses it&hellip; so all of them need updating</li><li>Changing how it is called&hellip; means changing every game that uses it</li></ul>
+        </details>
+      </div></li>
+
+      <li data-topic="reuse"><span class="part">Q6</span><div>
+        <p>A school is writing a program for sports day. A teacher enters the times for each runner in a race. The program finds the first, second and third places, gives house points (5 for 1st, 3 for 2nd, 1 for 3rd), shows the total points for each house, and prints a certificate for each winner.</p>
+        <p>(a) Identify <strong>three</strong> subprograms that the program will need. <span class="marks">[3]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 3. Must be from the scenario.</p>
+          <ul><li>Enter / validate the runners' times</li><li>Sort the times / find the first three places</li><li>Work out the house points for a position</li><li>Add points to a house's total</li><li>Display the house totals</li><li>Print a certificate</li></ul>
+        </details>
+        <p>(b) Write a function <code>housePoints(position)</code> that returns the number of house points for a position. Any position other than 1, 2 or 3 gets 0 points. <span class="marks">[4]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 4.</p>
+          <ul><li>Function header with <code>position</code> as a parameter</li><li>Selection (if / elseif or switch) on <code>position</code></li><li>Correct points for 1, 2 and 3</li><li>0 for any other position</li><li>Returns the value (not printed)</li></ul>
+<pre class="code-scn"><code>function housePoints(position)
+    if position == 1 then
+        return 5
+    elseif position == 2 then
+        return 3
+    elseif position == 3 then
+        return 1
+    else
+        return 0
+    endif
+endfunction</code></pre>
+        </details>
+        <p>(c) Explain how <code>housePoints</code> could be reused. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 2.</p>
+          <ul><li>Called for every race / every runner, instead of repeating the code</li><li>Saved in a library and used in other programs, e.g. next year's sports day</li></ul>
+        </details>
+        <p>(d) Give <strong>two</strong> reasons why reusable program components are used in programs. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 2.</p>
+          <ul><li>One piece of code can be used many times / in many places / makes code more efficient</li><li>No need to write the same code several times</li><li>Less time to plan / design / code the program</li><li>Easier to find errors: fix once and it is corrected everywhere / less likely to have errors as the code isn't written several times</li><li>Makes the program easier to maintain</li></ul>
+        </details>
+      </div></li>
+
+      <li data-topic="pre"><span class="part">Q7</span><div>
+        <p>A program helps a drama teacher design the set for a school play. The user enters the width and depth of the stage, then the width, depth and position of each piece of scenery. The program then draws the stage and the scenery.</p>
+        <p>Suggest <strong>two</strong> preconditions that must be met before the program will draw the stage and scenery. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 2. Each precondition must be a condition that can be tested.</p>
+          <ul><li>The stage's width and depth must be greater than 0</li><li>Each piece of scenery must fit on the stage</li><li>The width and depth of the stage (and of each piece) must have been entered</li></ul>
+        </details>
+      </div></li>
+
+      <li data-topic="cache"><span class="part">Q8</span><div>
+        <p>A music streaming app caches songs on the phone.</p>
+        <p>(a) Describe what is meant by caching. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point, to a maximum of 2.</p>
+          <ul><li>Temporary storage of data / instructions that have been recently used&hellip;</li><li>&hellip;in fast memory, so they can be retrieved quickly if needed again</li></ul>
+        </details>
+        <p>(b) Give <strong>one</strong> benefit and <strong>one</strong> drawback of caching songs in the app. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark for a benefit, 1 mark for a drawback.</p>
+          <ul><li>Benefit: a song played again starts faster / doesn't need downloading again (less data used)</li><li>Drawback: only helps if the song is played again; cache space is limited; takes up storage on the phone</li></ul>
+        </details>
+        <p>(c) A sailing simulator trains people to steer a yacht. The sea, sky and coastline are drawn again every second. Describe how caching could be used in the simulator. <span class="marks">[2]</span></p>
+        <details><summary>Mark points</summary>
+          <p class="ms-rule">1 mark per point: one for what caching does, one for an example from the simulator.</p>
+          <ul><li>Data that has been used is stored in cache / RAM in case it is needed again</li><li>e.g. store the design of the sea / sky / clouds / coastline in cache</li></ul>
+        </details>
+      </div></li>
+    </ol>
+  </section>
+
+  <section class="subtopic" aria-labelledby="think-h">
+    <h2 id="think-h">Think about it</h2>
+    <ol>
+      <li data-topic="io">The library kiosk uses today's date, but nobody types it in. Is it still an input? Where does it come from?</li>
+      <li data-topic="pre">A precondition of binary search is that the list is sorted. What would go wrong if someone called it on an unsorted list? Should the search check first? Think about how long that check would take compared with the search itself.</li>
+      <li data-topic="reuse">You have used reusable components already: <code>input()</code>, <code>print()</code> and <code>str()</code> are subroutines someone else wrote and tested. What would programming be like without them?</li>
+      <li data-topic="pre">Your <a href="../stack/">stack</a> and <a href="../queue/">queue</a> code checks "is it full?" and "is it empty?" Are those checks preconditions, or part of the subroutine? How would you document them?</li>
+    </ol>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/cs-logo-full.svg" alt="Computer Science Department" width="188" height="40">
+    <p>Resources to support the OCR A-level Computer Science specification (H446). Always check the
+    <a href="https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/">official OCR specification</a> for the definitive content.</p>
+  </div>
+</footer>
+<script src="ahead.js"></script>
+<script src="../section-nav.js"></script>
+</body>
+</html>

@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../../assets/css/style.css">
 <link rel="stylesheet" href="../animation.css">
 <link rel="stylesheet" href="dijkstra.css">
+<link rel="stylesheet" href="../section-nav.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -22,13 +23,13 @@
     </nav>
   </div>
 </header>
-<main id="main" class="wrap c02">
+<main id="main" class="wrap c02" data-snav="watch:Watch and try it|learn:What to learn|code:Read and trace the code|exam:Exam questions">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-3-algorithms.html">2.3 Algorithms</a></li><li aria-current="page">Dijkstra&#x27;s shortest path</li></ol></nav>
 
   <h1><span class="spec-code">2.3.1</span> Dijkstra&#x27;s shortest path</h1>
   <p class="lead">Dijkstra&#x27;s algorithm finds the shortest distance from a start node to <strong>every</strong> other node in a weighted graph. It always visits the <strong>unvisited</strong> node with the smallest <strong>distance travelled</strong> so far, and checks whether going through that node gives a shorter route to its neighbours. Watch the table fill in row by row, just as you would fill it in for an exam question. Some graphs have one-way edges: you can only travel the way the arrow points. (Some books call the unvisited and visited lists the <em>open</em> and <em>closed</em> lists.) See also <a href="../a-star/">A* search</a>.</p>
 
-  <div class="anim-layout std-layout" id="anim-area">
+  <div data-topic="watch" class="anim-layout std-layout" id="anim-area">
     <section class="panel vis-panel" aria-labelledby="vis-h">
       <h2 id="vis-h" class="visually-hidden">Animation</h2>
       <div class="controls" role="group" aria-label="Animation controls">
@@ -86,7 +87,7 @@
     </section>
   </div>
 
-  <section class="panel setup-panel no-print" aria-labelledby="setup-h">
+  <section data-topic="watch" class="panel setup-panel no-print" aria-labelledby="setup-h">
     <h2 id="setup-h">Try it yourself</h2>
     <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward and <kbd>R</kbd> reset.</p>
 
@@ -138,7 +139,7 @@
     <div id="try-fill"></div>
   </section>
 
-  <section class="panel learn-panel" aria-labelledby="learn-h">
+  <section data-topic="learn" class="panel learn-panel" aria-labelledby="learn-h">
     <h2 id="learn-h">What to learn</h2>
     <p>These match your revision cards.</p>
     <div class="learn-grid">
@@ -184,7 +185,7 @@
     </div>
   </section>
 
-  <section class="panel read-code" aria-labelledby="code-h">
+  <section data-topic="code" class="panel read-code" aria-labelledby="code-h">
     <h2 id="code-h">Read and trace the code</h2>
     <p>You will not have to write Dijkstra&#x27;s algorithm in the exam, but you may be asked to read and trace code for it. OCR has not published Dijkstra&#x27;s code, so this is our own version in OCR style. Each node stores its <code>distance</code> (distance travelled) and <code>previous</code> node. <code>smallestDistance(unvisited)</code> gives the unvisited node with the smallest distance. <code>neighbours()</code> only gives nodes you can travel to, in alphabetical order.</p>
     <details class="code-box"><summary>Show the code</summary>
@@ -237,7 +238,7 @@
     </ol>
   </section>
 
-  <section class="panel exam-q" aria-labelledby="exam-h">
+  <section data-topic="exam" class="panel exam-q" aria-labelledby="exam-h">
     <h2 id="exam-h">Exam-style questions</h2>
     <p>These questions are written in the style of OCR&#x27;s exam papers. Answer each one first, then open the mark points.</p>
     <ol class="parts">
@@ -319,7 +320,7 @@
     </ol>
   </section>
 
-  <section class="subtopic" aria-labelledby="think-h">
+  <section data-topic="exam" class="subtopic" aria-labelledby="think-h">
     <h2 id="think-h">Think about it</h2>
     <ol>
       <li>Run Graph 1. How many nodes are visited? Now run the same kind of search with A* on the <a href="../a-star/">A* page</a>. Why does A* often visit fewer nodes than Dijkstra&#x27;s?</li>
@@ -342,5 +343,6 @@
 </footer>
 <script src="../lock-heights.js"></script>
 <script src="dijkstra.js"></script>
+<script src="../section-nav.js"></script>
 </body>
 </html>

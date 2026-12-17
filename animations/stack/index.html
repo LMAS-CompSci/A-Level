@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../../assets/css/style.css">
 <link rel="stylesheet" href="../animation.css">
 <link rel="stylesheet" href="stack.css">
+<link rel="stylesheet" href="../section-nav.css">
 </head>
 <body data-version="free">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -22,17 +23,17 @@
     </nav>
   </div>
 </header>
-<main id="main" class="wrap c02">
+<main id="main" class="wrap c02" data-snav="watch:Watch and try it|trace:Trace the stack|code:Choose and order the code|exam:Exam questions">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../component-02/index.html">Component 02</a></li><li><a href="../../component-02/2-3-algorithms.html">2.3 Algorithms</a></li><li aria-current="page">Stacks</li></ol></nav>
 
   <h1><span class="spec-code">2.3.1</span> Stacks</h1>
   <p class="lead">A <strong>stack</strong> is a <strong>last in, first out (LIFO)</strong> data structure: the last item pushed on is the first item popped off. It uses one pointer, <strong>top</strong>. Here the stack is stored in a <strong>static array</strong> with a fixed size, so it can become full (<strong>overflow</strong>) or be popped when empty (<strong>underflow</strong>).</p>
 
-  <div class="version-tabs" role="tablist" aria-label="How the stack is stored">
+  <div data-topic="watch" class="version-tabs" role="tablist" aria-label="How the stack is stored">
     <button type="button" role="tab" id="tab-static" class="version-tab" aria-selected="true" aria-controls="anim-area">Static array<span>Fixed size, so it can overflow</span></button>
     <button type="button" role="tab" id="tab-dyn" class="version-tab" aria-selected="false" aria-controls="dyn-area" tabindex="-1">Dynamic: linked nodes<span>Grows and shrinks as items are pushed and popped</span></button>
   </div>
-  <div class="anim-layout std-layout" id="anim-area" role="tabpanel" aria-labelledby="tab-static">
+  <div data-topic="watch" class="anim-layout std-layout" id="anim-area" role="tabpanel" aria-labelledby="tab-static">
     <section class="panel vis-panel" aria-labelledby="vis-h">
       <h2 id="vis-h" class="visually-hidden">Animation</h2>
       <div class="controls" role="group" aria-label="Animation controls">
@@ -96,7 +97,7 @@
     </section>
   </div>
 
-  <section class="panel setup-panel no-print" id="static-setup" aria-labelledby="setup-h">
+  <section data-topic="watch" class="panel setup-panel no-print" id="static-setup" aria-labelledby="setup-h">
     <h2 id="setup-h">Try it yourself</h2>
     <p class="kbd-help no-print">Keyboard: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> step back or forward, <kbd>R</kbd> reset, <kbd>C</kbd> hide or show the code. Type a value and press <strong>push</strong>, or press <strong>pop</strong> or <strong>peek</strong>. The stack keeps its contents between operations.</p>
     <div class="presets" role="group" aria-label="Start again">
@@ -108,7 +109,7 @@
     <p class="ms-note">Try popping an empty stack (underflow) and pushing onto a full one (overflow). Then switch what <strong>top</strong> points to and watch how the code changes.</p>
   </section>
 
-  <div id="dyn-wrap" hidden>
+  <div data-topic="watch" id="dyn-wrap" hidden>
   <div class="anim-layout std-layout" id="dyn-area" role="tabpanel" aria-labelledby="tab-dyn">
     <section class="panel vis-panel" aria-labelledby="d-vis-h">
       <h2 id="d-vis-h" class="visually-hidden">Dynamic stack animation</h2>
@@ -174,7 +175,7 @@
   </section>
   </div>
 
-  <section class="panel ws-panel" aria-labelledby="mv-h">
+  <section data-topic="watch" class="panel ws-panel" aria-labelledby="mv-h">
     <h2 id="mv-h">Move the pointer, not the items</h2>
     <div class="mistake">
       <h3>Common mistake</h3>
@@ -208,7 +209,7 @@
     </div>
   </section>
 
-  <section class="panel ws-panel" aria-labelledby="ws-h">
+  <section data-topic="trace" class="panel ws-panel" aria-labelledby="ws-h">
     <h2 id="ws-h">Exam practice: trace the stack</h2>
     <div class="order-switch" role="group" aria-label="What top points to in this trace">
       <span class="order-h">In this trace, top points to:</span>
@@ -226,7 +227,7 @@
     </div>
   </section>
 
-  <section class="panel ws-panel" aria-labelledby="spot-h">
+  <section data-topic="trace" class="panel ws-panel" aria-labelledby="spot-h">
     <h2 id="spot-h">Exam practice: read the code, then trace</h2>
     <p>Exam questions use both versions of the top pointer, and the array often still holds <strong>old values</strong> left behind by earlier pops. You can't tell where the stack ends just by looking at the array: use the <strong>pointer</strong> and the <strong>code</strong>. For each case, decide what the pointer points to, then trace the operations.</p>
     <div class="case-list" id="spot"></div>
@@ -237,7 +238,7 @@
     </div>
   </section>
 
-  <section class="panel ws-panel" aria-labelledby="calc-h">
+  <section data-topic="trace" class="panel ws-panel" aria-labelledby="calc-h">
     <h2 id="calc-h">Exam practice: a stack calculator</h2>
     <p>Theo writes a program that works out sums using a stack called <code>values</code>, which starts empty. The user enters one value at a time, and the program acts on each one:</p>
     <table class="trace rules">
@@ -321,7 +322,7 @@ until entry == <input type="text" class="gap" data-ans="&quot;R&quot;|R" size="5
     <p class="ws-result" id="calc-run-result" aria-live="polite"></p>
   </section>
 
-  <section class="panel ws-panel" aria-labelledby="sq-h">
+  <section data-topic="code" class="panel ws-panel" aria-labelledby="sq-h">
     <h2 id="sq-h">Exam practice: stack or queue?</h2>
     <p>For each situation, choose the data structure that fits best. Think: does the <strong>most recent</strong> item come out first (stack), or the item that has <strong>waited longest</strong> (queue)?</p>
     <table class="trace which" id="sq">
@@ -346,7 +347,7 @@ until entry == <input type="text" class="gap" data-ans="&quot;R&quot;|R" size="5
     <p class="ms-note">In an exam, justify your choice: say which item comes out next and why that suits the situation. For example, the back button needs the page you visited <strong>most recently</strong>, so a stack (LIFO) fits.</p>
   </section>
 
-  <section class="panel ws-panel" aria-labelledby="pz-h">
+  <section data-topic="code" class="panel ws-panel" aria-labelledby="pz-h">
     <h2 id="pz-h">Exam practice: put the code in order</h2>
     <p>The lines of the <strong>pop</strong> function (top points to the next free space) have been mixed up. Use the arrows to move each line into the right place, then press <strong>Check</strong>. Indentation is shown to help you.</p>
     <ol class="puzzle" id="puzzle"></ol>
@@ -357,7 +358,7 @@ until entry == <input type="text" class="gap" data-ans="&quot;R&quot;|R" size="5
     </div>
   </section>
 
-  <section class="panel exam-q" aria-labelledby="exam-h">
+  <section data-topic="exam" class="panel exam-q" aria-labelledby="exam-h">
     <h2 id="exam-h">Exam-style questions</h2>
     <p>These questions are written in the style of OCR's exam papers. Answer each one first, then open the mark points.</p>
     <ol class="parts">
@@ -566,7 +567,7 @@ endif</pre>
     </ol>
   </section>
 
-  <section class="subtopic" aria-labelledby="think-h">
+  <section data-topic="exam" class="subtopic" aria-labelledby="think-h">
     <h2 id="think-h">Think about it</h2>
     <ol>
       <li>Push, pop and peek each take the same number of steps however many items are in the stack. What is their time complexity? Why does a stack never need to search?</li>
@@ -590,5 +591,6 @@ endif</pre>
 <script src="../which-right.js"></script>
 <script src="stack.js"></script>
 <script src="dyn-stack.js"></script>
+<script src="../section-nav.js"></script>
 </body>
 </html>
