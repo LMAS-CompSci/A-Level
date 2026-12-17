@@ -505,4 +505,5 @@
       '<table class="trace cq-count"><thead><tr><th scope="col">n</th><th scope="col">Runs</th><th scope="col">' + (exp ? 'Change when n goes up by 1' : 'Change when n doubles') + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
   }
   codeShow();
+  window.BigO = { CX: CX, SHAPES: SHAPES, fmt: fmt };
 })();
